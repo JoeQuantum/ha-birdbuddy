@@ -1,25 +1,34 @@
-type: vertical-stack
-cards:
-  - type: markdown
-    title: Recent visitors
-    content: |-
-      {% set visits = state_attr('sensor.backyard_recent_visitor', 'visitors') %}
-      {% if visits %}
-      Visitor | Date | Local time
-      :--- | :--- | ---:
-      {% for v in visits -%}
-      {% set ts = as_timestamp(v.created_at, none) -%}
-      {{ v.species or 'Unidentified' }} | {{ ts | timestamp_custom('%a, %b %d | %H:%M') if ts is not none else '— | —' }}
-      {% endfor %}
-      {% else %}
-      Waiting for the first visit.
-      {% endif %}
-  - type: horizontal-stack
-    cards:
-      - type: tile
-        entity: sensor.backyard_feeder_state
-        name: Feeder
-        icon: mdi:bird
-      - type: tile
-        entity: binary_sensor.backyard_charging
-        name: Power
+type: markdown
+content: |-
+  {% set visits = state_attr('sensor.backyard_recent_visitor', 'visitors') %}
+  {% set photo = 'image.backyard_recent_visitor_image' %}
+  ## Recent visitors
+
+  {% if visits -%}
+  <table role="presentation" width="100%">
+  {% for v in visits[:5] -%}
+    {% set slot = photo if loop.first else photo ~ '_' ~ loop.index -%}
+    {% set src = state_attr(slot, 'entity_picture') if has_value(slot) else none -%}
+    {% set ts = as_timestamp(v.created_at, none) -%}
+    <tr>
+    <td width="74" height="55" align="center">
+    {%- if src and src.startswith('/api/image_proxy/') -%}
+      <img width="72" src="{{ src | e }}&amp;state={{ states(slot) | urlencode }}" alt="">
+    {%- else -%}
+      <ha-icon icon="mdi:bird"></ha-icon>
+    {%- endif -%}
+    </td>
+    <td width="12"></td>
+    <td><b>{{ (v.species or 'Unidentified') | e }}</b></td>
+    <td align="right" width="60">
+    {%- if ts is not none -%}
+      <b>{{ ts | timestamp_custom('%H:%M') }}</b><br>
+      <small>{{ ts | timestamp_custom('%b %d') }}</small>
+    {%- else -%}—{%- endif -%}
+    </td>
+    </tr>
+  {% endfor -%}
+  </table>
+  {% else %}
+  Waiting for the first visit.
+  {% endif %}
