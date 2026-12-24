@@ -44,8 +44,9 @@ Choose **Add card → Manual** and paste either YAML example above. Replace the
 
 - **Latest visitor** shows the species, feeder status and battery. Tap the
   expand icon to open the photo. The card hides until a preview is available.
-- **Visit log** shows up to five visits in local time. Enable **Recent
-  Visitor Image 2–5** for older thumbnails. Missing previews use a bird icon.
+- **Visit log** shows up to five visits in local time (AM/PM). Enable
+  **Recent Visitor Image 2–5** for earlier photos. A bird icon marks visits
+  without a preview.
 
 ## Automations
 
@@ -55,7 +56,7 @@ Copy an example into the automation YAML editor and replace its placeholders.
 - [New postcard](examples/notify_postcard.yaml) sends a preview to your phone
   when available. [Setup guide](docs/notifications.md)
 - [Monday recap](examples/weekly_recap.yaml) shows visits and species at
-  08:00 local time. [Find your entry ID](docs/reference.md#automation-setup)
+  8:00 AM local time. [Find your entry ID](docs/reference.md#automation-setup)
 
 ## Upgrading
 
