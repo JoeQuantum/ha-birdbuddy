@@ -5,6 +5,10 @@ explicit `selection_policy: server`. It does not reproduce the old
 `recognized`, `best_guess`, `mystery`, or numeric confidence policies. Review
 that difference before enabling automatic collection.
 
+Before migrating, complete the [backup and rollback checklist](diagnostics-and-restore.md#rollback-checklist).
+Keep stock 0.1.11 disconnected during recovery. Ordinary polling can attempt
+a cloud write even with every collection automation disabled.
+
 ## Check targeting and sharing
 
 Select the account explicitly when a feeder is shared. Before identification

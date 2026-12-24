@@ -1,6 +1,48 @@
 # Core 0.2.0 release validation
 
-## December 24, 2026 core refresh
+## December 24, 2026 readiness check for 0.2.0
+
+**GO for isolated read-only evaluation. NO-GO for general release.** A
+restorable household upgrade and automation migration remain unverified.
+The legacy rollback requires isolation. Physical actions and cloud writes
+remain outside the tested scope.
+
+The tested integration code was `3d8cfa9df8aec7dfd3bfe1838bded6d7dd21a614`.
+The immutable client pin was `6ed1f9e52e41110b68132e7d3ce455aa3f19225f`.
+All four environments matched the installed Git revision. The final
+documentation update leaves the component tree unchanged.
+
+| Home Assistant | Python | Passed | Component coverage | Pyright errors and warnings |
+| --- | --- | ---: | ---: | ---: |
+| 2025.1.4 | 3.12.13 | 584 | 95% | 0 |
+| 2026.7.1 | 3.14.4 | 584 | 95% | 0 |
+| 2026.12.3 | 3.14.4 | 584 | 95% | 0 |
+
+The current runtime emitted 13 dependency warnings in pytest. The separate
+runtime smoke imported 24 modules and validated empty YAML. Ruff, formatting
+and dependency checks passed. The client passed 449 tests with 93% coverage
+and repeated the suite from installed wheels on Python 3.10.20, 3.12.13
+and 3.14.4. Both distribution formats passed strict Twine checks.
+
+Introspection matched the committed schema byte for byte. All 26 client
+documents validated without deprecated selections. A separate parent
+allowed only 6 exact documents, including one sign-in and one renewal.
+The isolated HA child had no direct network access. Both auth operations,
+telemetry, two disjoint pages, mixed media detail and five decoded stills
+with cache hits passed. On restart the feed returned one HTTP 502. The read recovered and the poll completed. The gateway recorded 33 HTTP 200 responses and one 502.
+
+Synthetic 502s exercised sign-in and renewal independently. The next poll
+recovered without reusing an uncertain token or requesting reauthentication.
+An HTTP status alone cannot identify which intermediary or server failed.
+
+Fresh installs, paired upgrades, restarts, reloads, rollback and restore
+preserved registry identities and recorder integrity. After restart, one
+interrupted action remained unknown through recovery. Stock 0.1.11 tried
+four sighting conversions in two offline tests. All were blocked. The
+local recovery patch passed 105 tests and the offline recovery sequence.
+See the [rollback checklist](diagnostics-and-restore.md#rollback-checklist).
+
+## Earlier December 24, 2026 core refresh
 
 The 0.2.0 candidate pins client
 `9ac4a2228af5875252e033ddf672429a36e789c3` in the manifest and requirements.
@@ -76,6 +118,10 @@ Python and harness versions; full-suite results belong in the final release
 record in addition to this focused smoke evidence.
 
 ## Rollback procedure and limits
+
+**Keep stock 0.1.11 offline.** Polling can trigger a sighting conversion.
+Use the [rollback checklist](diagnostics-and-restore.md#rollback-checklist)
+before selecting a recovery version.
 
 1. Stop collection automations and back up the complete HA configuration and
    `.storage` before installing the candidate.

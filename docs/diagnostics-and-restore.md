@@ -41,6 +41,24 @@ exact supported Home Assistant runtime and installed client requirement. The
 it does not sign in or communicate with Bird Buddy. The release gate records its
 matrix and archive hash separately from hardware/account canary evidence.
 
+## Rollback checklist
+
+- [ ] Disable automations and outbound access before restoring files.
+      Stock 0.1.11 can attempt a sighting conversion during ordinary polling
+      even if collection automations are off. Keep it disconnected.
+- [ ] Preserve a consistent backup of configuration, recorder and all hidden
+      storage. Save the latest intake and uncertain actions before restoring
+      older data. Restoring an old snapshot can lose newer receipts.
+- [ ] For a 0.3.0 code rollback, prefer the tested 0.2.0 component with its
+      matching client. Disable calls to the insights service. For legacy
+      recovery use an isolated restore. The read-only recovery patch has
+      only been tested offline and disables collection and device commands.
+- [ ] Check the account binding, entry and registry identities, disabled states,
+      polling interval, visitor history and recorder. Compare intake checkpoints,
+      pending items and action evidence together before enabling any automation.
+- [ ] Review unknown actions in the app. Never clear a receipt just to retry.
+      Recheck the first update and restart for missing or duplicate events.
+
 ## Preserve state during upgrades and rollback
 
 Back up Home Assistant configuration and `.storage` before installing a candidate.

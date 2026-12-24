@@ -59,6 +59,19 @@ blueprint uses a finite queue and requires the user to choose the server policy.
 - Missing telemetry remains unknown; zero battery/temperature and false charging
   are preserved when actually returned.
 
+## Network recovery and compatibility
+
+A 502 during sign-in or renewal does not establish bad credentials. Wait for
+the next scheduled update. The client shares a cooldown across callers and
+uses a fresh sign-in after an uncertain token rotation. Ordinary reads use
+bounded backoff and respect Retry-After. A rejected or interrupted write
+is never resent automatically. Reconcile the action in Bird Buddy first.
+
+Forms and services use Home Assistant's active schema class on 2025.1.4,
+2026.7.1 and 2026.12.3. Existing field requirements and ranges still apply.
+Keep stock 0.1.11 offline during rollback. See the
+[recovery checklist](diagnostics-and-restore.md#rollback-checklist).
+
 ## Diagnostics and developer support
 
 The candidate includes bounded allowlist diagnostics, installation/restore guidance,
@@ -70,7 +83,7 @@ The core client is pinned to immutable revision
 
 ## Limits of this candidate
 
-The December changes were tested offline. A temporary HA 2026.11.1 read-only
+The earlier December checks used fixtures. A temporary HA 2026.11.1 read-only
 account canary covered Marketplace installation and token renewal on an earlier
 revision.
 Existing-home upgrades, live cloud collection/sharing, firmware installation and

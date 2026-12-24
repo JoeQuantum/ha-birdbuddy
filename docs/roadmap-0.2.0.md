@@ -4,7 +4,7 @@ This update supplements the [release handoff on main](https://github.com/JoeQuan
 and the [client roadmap](https://github.com/JoeQuantum/pybirdbuddy/blob/main/ROADMAP.md).
 It applies only to the BB-24 drafts [integration #11](https://github.com/JoeQuantum/ha-birdbuddy/pull/11)
 and [client #1](https://github.com/JoeQuantum/pybirdbuddy/pull/1).
-The new integration pin is [9ac4a22](https://github.com/JoeQuantum/pybirdbuddy/commit/9ac4a2228af5875252e033ddf672429a36e789c3).
+The new integration pin is [6ed1f9e](https://github.com/JoeQuantum/pybirdbuddy/commit/6ed1f9e52e41110b68132e7d3ce455aa3f19225f).
 
 ## Review scope
 
