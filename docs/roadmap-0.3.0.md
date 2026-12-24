@@ -2,8 +2,9 @@
 
 The [integration draft](https://github.com/JoeQuantum/ha-birdbuddy/pull/12)
 and [client draft](https://github.com/JoeQuantum/pybirdbuddy/pull/2) build on
-the [0.2.0 handoff](roadmap-0.2.0.md). Review core first. Check both bases
-and the immutable client pin again if either dependency moves.
+[stable 0.2.0](https://github.com/JoeQuantum/ha-birdbuddy/releases/tag/v0.2.0).
+Both drafts target `main`. Check the immutable client pin again if either
+dependency moves.
 
 ## Included in the drafts
 
