@@ -9,7 +9,7 @@
       "invalid_auth": "Invalid authentication",
       "unknown": "Unexpected error",
       "wrong_account": "These credentials belong to a different Bird Buddy account.",
-      "social_auth_unsupported": "This account requires social sign-in. Social sign-in is not supported by this integration."
+      "social_auth_unsupported": "This account requires sign-in through another provider. The integration only supports signing in with a Bird Buddy email address and password."
     },
     "step": {
       "user": {
@@ -72,7 +72,7 @@
       "feeder_state": {
         "state": {
           "deep_sleep": "Sleeping",
-          "factory_reset": "Reset to Factory",
+          "factory_reset": "Factory reset",
           "firmware_update": "Updating firmware",
           "off_grid": "Off-grid",
           "offline": "Offline",
@@ -103,7 +103,7 @@
   "issues": {
     "legacy_postcard_contract": {
       "title": "Update Bird Buddy postcard automations",
-      "description": "The report-token postcard workflow is no longer emitted. Use birdbuddy_new_postcard and postcard_id. Legacy strategy, confidence and sighting inputs have no verified equivalent; review the collection policy and explicitly choose selection_policy: server before enabling collection. Your automations have not been rewritten."
+      "description": "This integration no longer sends postcard events with a report token. Use birdbuddy_new_postcard and postcard_id. Legacy strategy, confidence and sighting inputs have no verified equivalent. Review the collection policy and explicitly choose selection_policy: server before enabling collection. Your automations have not been rewritten."
     },
     "deprecated_postcard_aliases": {
       "title": "Update Bird Buddy action field names",
@@ -111,7 +111,7 @@
     },
     "postcard_intake": {
       "title": "Bird Buddy postcard delivery needs attention",
-      "description": "Postcard processing reported {error_type}. Feeder telemetry can continue. Check diagnostics and the durable intake documentation before retrying failed events or uncertain collection actions. No uncertain action is automatically repeated."
+      "description": "Postcard processing reported {error_type}. Feeder data may still update. Check diagnostics before retrying failed events. If the outcome of an action is unclear, check the Bird Buddy app first. The integration never repeats such actions automatically."
     }
   }
 }

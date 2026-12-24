@@ -9,7 +9,7 @@
         }
       },
       "reauth_confirm": {
-        "title": "Bird Buddy hesabını yeniden doğrula",
+        "title": "Bird Buddy hesabınızı yeniden doğrulayın",
         "description": "Aynı Bird Buddy hesabının oturum açma bilgilerini girin.",
         "data": {
           "email": "E-posta",
@@ -22,7 +22,7 @@
       "invalid_auth": "Geçersiz kimlik doğrulama",
       "unknown": "Bilinmeyen bir hata oluştu.",
       "wrong_account": "Bu bilgiler başka bir Bird Buddy hesabına ait.",
-      "social_auth_unsupported": "Bu hesap için sosyal medya hesabıyla oturum açmak gerekiyor. Entegrasyon bu yöntemi desteklemiyor."
+      "social_auth_unsupported": "Bu hesap için başka bir sağlayıcı üzerinden oturum açmanız gerekiyor. Entegrasyon yalnızca Bird Buddy hesabınızın e-posta adresi ve parolasıyla oturum açmayı destekler."
     },
     "abort": {
       "already_configured": "Bu hesap zaten yapılandırılmış.",
@@ -68,12 +68,12 @@
         "state": {
           "deep_sleep": "Uykuda",
           "firmware_update": "Yazılım güncelleniyor",
-          "factory_reset": "Fabrika ayarlarına sıfırla",
+          "factory_reset": "Fabrika ayarlarına sıfırlama",
           "offline": "Çevrimdışı",
           "off_grid": "Şebekeden bağımsız",
           "online": "Çevrimiçi",
           "out_of_feeder": "Yemlik dışında",
-          "pending_factory_reset": "Fabrika sıfırlaması bekleniyor",
+          "pending_factory_reset": "Fabrika ayarlarına sıfırlama bekleniyor",
           "pending_removal": "Kaldırılması bekleniyor",
           "ready_to_stream": "Hazır",
           "streaming": "Yayın yapılıyor",
@@ -103,7 +103,7 @@
   "issues": {
     "legacy_postcard_contract": {
       "title": "Bird Buddy kartpostal otomasyonlarını güncelleyin",
-      "description": "Rapor belirteci içeren kartpostal olayı artık gönderilmiyor. birdbuddy_new_postcard ve postcard_id kullanın. Eski strateji, güven ve gözlem alanlarının doğrulanmış karşılıkları yoktur. Koleksiyona ekleme ilkesini gözden geçirin ve açıkça selection_policy: server seçin. Otomasyonlarınız değiştirilmedi."
+      "description": "Rapor belirteci içeren kartpostal olayı artık gönderilmiyor. birdbuddy_new_postcard ve postcard_id kullanın. Eski strateji, güven ve gözlem alanlarının doğrulanmış karşılıkları yoktur. Koleksiyona ekleme ilkesini gözden geçirin ve kartpostalları koleksiyona eklemeyi etkinleştirmeden önce açıkça selection_policy: server seçin. Otomasyonlarınız değiştirilmedi."
     },
     "deprecated_postcard_aliases": {
       "title": "Bird Buddy eylemlerinin alan adlarını güncelleyin",
@@ -111,7 +111,7 @@
     },
     "postcard_intake": {
       "title": "Bird Buddy kartpostal teslimini kontrol edin",
-      "description": "Kartpostallar işlenirken {error_type} hatası oluştu. Yemlik verileri gelmeye devam edebilir. Başarısız olayları veya sonucu belirsiz koleksiyona ekleme işlemlerini yeniden denemeden önce tanılama verilerini ve kalıcı olay depolama belgelerini inceleyin. Sonucu belirsiz işlemler otomatik olarak tekrarlanmaz."
+      "description": "Kartpostallar işlenirken {error_type} hatası oluştu. Yemlik verileri güncellenmeye devam edebilir. Başarısız olayları yeniden işlemeden önce tanılama verilerini inceleyin. Bir işlemin sonucu belirsizse önce Bird Buddy uygulamasından kontrol edin. Entegrasyon bu tür işlemleri hiçbir zaman otomatik olarak tekrarlamaz."
     }
   }
 }

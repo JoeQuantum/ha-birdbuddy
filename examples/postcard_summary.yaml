@@ -1,0 +1,41 @@
+# Add this mapping to scripts.yaml. Call the script directly to get its response.
+birdbuddy_postcard_summary:
+  alias: Bird Buddy postcard summary
+  # HA 2025.1.4 drops response data in queued scripts. Keep calls read-only.
+  mode: parallel
+  max: 3
+  fields:
+    config_entry_id:
+      required: true
+      selector:
+        config_entry:
+          integration: birdbuddy
+    account_id:
+      required: true
+      selector:
+        text: {}
+    feeder_id:
+      required: true
+      selector:
+        text: {}
+    postcard_id:
+      required: true
+      selector:
+        text: {}
+  sequence:
+    - service: birdbuddy.get_postcard_details
+      data:
+        config_entry_id: "{{ config_entry_id }}"
+        account_id: "{{ account_id }}"
+        feeder_id: "{{ feeder_id }}"
+        postcard_id: "{{ postcard_id }}"
+      response_variable: details
+    - variables:
+        summary:
+          visitor: >-
+            {{ details.species | selectattr('name', 'string')
+               | map(attribute='name') | join(', ') or 'Unidentified visitor' }}
+          media_count: "{{ details.media_count }}"
+          created_at: "{{ details.created_at }}"
+    - stop: Return the visit summary
+      response_variable: summary

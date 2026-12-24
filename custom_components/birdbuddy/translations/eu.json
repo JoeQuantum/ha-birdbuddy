@@ -22,7 +22,7 @@
       "invalid_auth": "Autentifikazio baliogabea",
       "unknown": "Errore ezezaguna gertatu da.",
       "wrong_account": "Kredentzial hauek beste Bird Buddy kontu batekoak dira.",
-      "social_auth_unsupported": "Kontu honek sare sozial baten bidez saioa hastea eskatzen du. Integrazioak ez du aukera hori onartzen."
+      "social_auth_unsupported": "Kontu honetan saioa hasteko beste hornitzaile bat erabili behar da. Integrazioak Bird Buddy kontuko helbide elektronikoarekin eta pasahitzarekin soilik onartzen du saioa hastea."
     },
     "abort": {
       "already_configured": "Kontu hau konfiguratuta dago dagoeneko.",
@@ -68,7 +68,7 @@
         "state": {
           "deep_sleep": "Lotan",
           "firmware_update": "Firmwarea eguneratzen",
-          "factory_reset": "Fabrikako ezarpenak berrezarrita",
+          "factory_reset": "Fabrikako ezarpenak berrezartzea",
           "offline": "Lineaz kanpo",
           "off_grid": "Saretik kanpo",
           "online": "Linean",
@@ -103,7 +103,7 @@
   "issues": {
     "legacy_postcard_contract": {
       "title": "Eguneratu Bird Buddy postalen automatizazioak",
-      "description": "Jada ez da txostenaren tokena duen postal-gertaerarik igortzen. Erabili birdbuddy_new_postcard eta postcard_id. Estrategia, konfiantza eta behaketa eremu zaharrek ez dute baliokide egiaztaturik. Berrikusi bilduman gordetzeko politika eta hautatu selection_policy: server esplizituki. Automatizazioak ez dira aldatu."
+      "description": "Jada ez da txostenaren tokena duen postal-gertaerarik igortzen. Erabili birdbuddy_new_postcard eta postcard_id. Estrategia, konfiantza eta behaketa eremu zaharrek ez dute baliokide egiaztaturik. Berrikusi bilduman gordetzeko politika eta hautatu selection_policy: server esplizituki postalak gordetzea aktibatu aurretik. Automatizazioak ez dira aldatu."
     },
     "deprecated_postcard_aliases": {
       "title": "Eguneratu Bird Buddy ekintzen eremuen izenak",
@@ -111,7 +111,7 @@
     },
     "postcard_intake": {
       "title": "Berrikusi Bird Buddy postalen entrega",
-      "description": "Errore hau gertatu da postalak prozesatzean: {error_type}. Jantokiaren datuak jasotzen jarrai dezakezu. Berrikusi diagnostikoak eta gertaeren biltegiratze iraunkorrari buruzko dokumentazioa huts egindako gertaerak edo emaitza zalantzagarria duten bildumako ekintzak berriro saiatu aurretik. Emaitza zalantzagarria duten ekintzak ez dira automatikoki errepikatzen."
+      "description": "{error_type} errorea gertatu da postalak prozesatzean. Jantokiaren datuak eguneratzen jarrai daitezke. Begiratu diagnostikoak huts egin duten gertaerak berriro prozesatu aurretik. Ekintza baten emaitza argi ez badago, egiaztatu lehenik Bird Buddy aplikazioan. Integrazioak ez ditu horrelako ekintzak automatikoki errepikatzen."
     }
   }
 }
