@@ -10,7 +10,10 @@ from birdbuddy.media import Collection, Media
 from birdbuddy.user import BirdBuddyUser
 from homeassistant.components.media_player.const import MediaClass
 from homeassistant.components.media_source.error import MediaSourceError, Unresolvable
-from homeassistant.components.media_source.models import MediaSourceItem
+from homeassistant.components.media_source.models import (
+    BrowseMediaSource,
+    MediaSourceItem,
+)
 from homeassistant.config_entries import ConfigEntryState
 
 from custom_components.birdbuddy.const import DOMAIN
@@ -92,7 +95,9 @@ async def test_root_omits_unloaded_accounts(hass):
     _account(hass, "unloaded", loaded=False)
     result = await source.async_browse_media(_item(hass))
     assert result.children is not None
-    assert [child.identifier for child in result.children] == [loaded.entry_id]
+    (child,) = result.children
+    assert isinstance(child, BrowseMediaSource)
+    assert child.identifier == loaded.entry_id
 
 
 @pytest.mark.parametrize("missing_entry", [False, True])
@@ -120,6 +125,7 @@ async def test_matching_ids_stay_in_selected_account(hass):
     one.client.collection.assert_not_awaited()
     browsed = await source.async_browse_media(_item(hass, first))
     assert browsed.children is not None
+    assert isinstance(browsed.children[0], BrowseMediaSource)
     assert browsed.children[0].identifier == first.entry_id + "#collection-shared-id"
     one.client.refresh_collections.assert_awaited_once()
     two.client.refresh_collections.assert_not_awaited()

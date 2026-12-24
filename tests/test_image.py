@@ -9,7 +9,6 @@ from unittest.mock import MagicMock, patch
 
 import pytest
 from homeassistant.components.image import ImageEntity
-from homeassistant.helpers.typing import UndefinedType
 
 from custom_components.birdbuddy.device import BirdBuddyDevice
 from custom_components.birdbuddy.image import BirdBuddyRecentVisitorImageEntity
@@ -81,12 +80,16 @@ def test_handle_coordinator_update_keeps_fresh_url() -> None:
     assert entity._attr_image_last_updated == IMAGE_TIME
 
 
-@pytest.mark.parametrize("url", [object.__new__(ImageEntity).image_url, None, ""])
+@pytest.mark.parametrize(
+    ("use_default", "value"), [(True, None), (False, None), (False, "")]
+)
 def test_handle_coordinator_update_noop_without_url(
-    url: str | None | UndefinedType,
+    use_default: bool,
+    value: str | None,
 ) -> None:
     """An unset URL must not be passed to the signed-URL expiry parser."""
     entity = _make_image_entity()
+    url = object.__new__(ImageEntity).image_url if use_default else value
     entity._attr_image_url = url
 
     with (
@@ -101,12 +104,16 @@ def test_handle_coordinator_update_noop_without_url(
     assert entity._attr_image_url is url
 
 
-@pytest.mark.parametrize("url", [object.__new__(ImageEntity).image_url, None, ""])
+@pytest.mark.parametrize(
+    ("use_default", "value"), [(True, None), (False, None), (False, "")]
+)
 def test_update_url_clears_without_media_or_url(
-    url: str | None | UndefinedType,
+    use_default: bool,
+    value: str | None,
 ) -> None:
     """A visitor without media explicitly clears all image state."""
     entity = _make_image_entity()
+    url = object.__new__(ImageEntity).image_url if use_default else value
     entity._attr_image_url = url
 
     with patch("custom_components.birdbuddy.image.is_media_expired") as mock_expired:

@@ -64,7 +64,7 @@ blueprint uses a finite queue and requires the user to choose the server policy.
 The candidate includes bounded allowlist diagnostics, installation/restore guidance,
 private durable storage, package integrity checks and a tested local archive recipe.
 The core client is pinned to immutable revision
-`9ac4a2228af5875252e033ddf672429a36e789c3`. Home Assistant compatibility lanes are
+`6ed1f9e52e41110b68132e7d3ce455aa3f19225f`. Home Assistant compatibility lanes are
 2025.1.4, 2026.7.1 and 2026.12.3, with exactly matched test harnesses. See
 [release validation](release-validation.md) for final results and artifact provenance.
 

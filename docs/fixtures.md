@@ -23,7 +23,7 @@ Each manifest entry records its purpose, root GraphQL type, origin and intention
 `schema_shapes.json` contains a projection of the live introspection fields/types needed for these responses, with the source hash and timestamp. `validate_fixture_shape()` checks field names, union/interface membership, selected-field nullability, enum values and basic scalar/list shapes. It permits absent unselected fields, as GraphQL requires. It is not a full response-to-query validator and does not establish permissions, required selections, actual sensor behavior or working backend operations.
 
 The December 24, 2026 review refreshed the projection against the
-[pinned client snapshot](https://github.com/JoeQuantum/pybirdbuddy/blob/9ac4a2228af5875252e033ddf672429a36e789c3/tests/fixtures/schema-provenance.json).
+[pinned client snapshot](https://github.com/JoeQuantum/pybirdbuddy/blob/6ed1f9e52e41110b68132e7d3ce455aa3f19225f/tests/fixtures/schema-provenance.json).
 The projection and operation inventory use the canonical fixture SHA-256.
 The original capture dates and source checksums still describe the historical
 examples. The callback test replays the public mixed-media shape twice, with
