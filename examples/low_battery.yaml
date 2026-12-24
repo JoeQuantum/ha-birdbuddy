@@ -1,0 +1,11 @@
+alias: Bird Buddy low battery
+triggers:
+  - trigger: numeric_state
+    entity_id: sensor.backyard_battery
+    below: 20
+actions:
+  - action: persistent_notification.create
+    data:
+      notification_id: birdbuddy_low_battery
+      title: Bird Buddy battery low
+      message: "Feeder battery is at {{ trigger.to_state.state }}%."

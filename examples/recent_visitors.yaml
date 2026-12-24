@@ -1,0 +1,42 @@
+type: markdown
+content: |-
+  {% set visits = state_attr('sensor.backyard_recent_visitor', 'visitors') %}
+  {% set photo = 'image.backyard_recent_visitor_image' %}
+  {% set placeholder -%}
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 72 46">
+      <rect width="72" height="46" fill="#dfebee"/>
+      <path fill="#264855" d="M9 37l14-13C17 19 16 11 17 5c10 3 17 8 22 16 5-12 15-13 20-5l6 3-8 3C49 40 33 41 20 35Z"/>
+      <path fill="#50808b" d="M17 5c13 5 21 13 23 23C25 29 16 19 17 5Z"/>
+      <circle cx="52" cy="17" r="1.7" fill="white"/>
+    </svg>
+  {%- endset %}
+  ## Recent visitors
+
+  {% if visits -%}
+  <table role="presentation" width="100%">
+  {% for v in visits[:5] -%}
+    {% set slot = photo if loop.first else photo ~ '_' ~ loop.index -%}
+    {% set src = state_attr(slot, 'entity_picture') if has_value(slot) else none -%}
+    {% set ts = as_timestamp(v.created_at, none) -%}
+    <tr>
+    <td width="74" height="55" align="center">
+    {%- if src and src.startswith('/api/image_proxy/') -%}
+      <img width="72" src="{{ src | e }}&amp;state={{ states(slot) | urlencode }}" alt="">
+    {%- else -%}
+      <img width="72" height="46" src="data:image/svg+xml,{{ placeholder | urlencode }}" alt="No preview">
+    {%- endif -%}
+    </td>
+    <td width="12"></td>
+    <td><b>{{ (v.species or 'Unidentified') | e }}</b></td>
+    <td align="right" width="78">
+    {%- if ts is not none -%}
+      <b>{{ (ts | timestamp_custom('%I:%M %p')).lstrip('0') }}</b><br>
+      <small>{{ ts | timestamp_custom('%b %d') }}</small>
+    {%- else -%}—{%- endif -%}
+    </td>
+    </tr>
+  {% endfor -%}
+  </table>
+  {% else %}
+  Waiting for the first visit.
+  {% endif %}

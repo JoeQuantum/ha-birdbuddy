@@ -1,0 +1,86 @@
+type: picture-elements
+image_entity: image.backyard_recent_visitor_image
+aspect_ratio: "4:3"
+visibility:
+  - condition: state
+    entity: image.backyard_recent_visitor_image
+    state_not: [unavailable, unknown]
+elements:
+  - type: state-label
+    entity: sensor.backyard_feeder_state
+    style:
+      top: 14px
+      left: 14px
+      transform: none
+      box-sizing: border-box
+      max-width: calc(100% - 154px)
+      overflow-x: auto
+      scrollbar-width: none
+      background: rgba(8, 24, 26, 0.78)
+      color: white
+      border-radius: 20px
+      padding: 0 6px 0 26px
+      font-weight: 500
+      font-size: clamp(11px, 3.5vw, 13px)
+  - type: icon
+    icon: mdi:bird
+    entity: sensor.backyard_feeder_state
+    tap_action:
+      action: more-info
+    style:
+      top: 32px
+      left: 33px
+      color: white
+      --mdc-icon-size: 18px
+  - type: state-label
+    entity: sensor.backyard_battery
+    style:
+      top: 14px
+      right: 14px
+      transform: none
+      background: rgba(8, 24, 26, 0.78)
+      color: white
+      border-radius: 20px
+      padding: 0 26px 0 6px
+      font-weight: 500
+      font-size: clamp(11px, 3.5vw, 13px)
+  - type: state-icon
+    entity: sensor.backyard_battery
+    state_color: false
+    style:
+      top: 32px
+      right: 33px
+      transform: translate(50%, -50%)
+      --state-icon-color: white
+      --mdc-icon-size: 18px
+  - type: icon
+    icon: mdi:arrow-expand
+    entity: image.backyard_recent_visitor_image
+    tap_action:
+      action: more-info
+    style:
+      bottom: 0
+      left: 0
+      transform: none
+      width: 100%
+      box-sizing: border-box
+      padding: 64px 16px 25px
+      display: flex
+      justify-content: flex-end
+      color: white
+      background: linear-gradient(transparent, rgba(4, 18, 23, 0.94))
+  - type: state-label
+    entity: sensor.backyard_recent_visitor
+    tap_action:
+      action: more-info
+      entity: image.backyard_recent_visitor_image
+    style:
+      left: 12px
+      bottom: 12px
+      max-width: calc(100% - 70px)
+      transform: none
+      overflow-x: auto
+      scrollbar-width: none
+      color: white
+      font-size: clamp(18px, 5vw, 26px)
+      font-weight: 600
