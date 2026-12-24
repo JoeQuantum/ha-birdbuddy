@@ -70,6 +70,37 @@ visible. No camera control or subscription entitlement is inferred.
 
 ### Feeder report boundaries
 
+#### Bounded report checks on December 24, 2026
+
+Two isolated HA sessions requested 15 and 14 reports respectively through
+the approved read-only gateway. Six requests in the first session and four
+in the second returned GraphQL errors over HTTP 200. The default account
+report and all eight insight resources succeeded in both sessions. The
+second session stopped further range probes after three consecutive errors.
+
+| Test | Observation | Interpretation |
+| --- | --- | --- |
+| Same hour in UTC and UTC+05:30 | The reported bounds and totals agreed in both sessions. Repeating the identical request used the cache. | This checks the chosen instants. It does not establish the vendor's daily timezone. |
+| Short windows | A centered ten-minute window worked. One-minute samples failed, as did a one-second and a one-millisecond sample. | Do not infer a minimum duration. Even two different one-hour windows gave different success outcomes. |
+| Fractional seconds | Two day windows returned both endpoints 456 and 876 microseconds earlier respectively. Millisecond-aligned endpoints matched. | Preserve the returned period. The samples are consistent with millisecond truncation. |
+| Historical windows | Thirty days and 366 days ending recently worked. Separate older week samples failed. | A long aggregate does not prove that the entire historical interval is retained. |
+| Adjacent windows | Combined and left windows worked. The right window failed in each session. | A feed timestamp is not proof of a visit instant. Start and end inclusion remain unknown. |
+| Empty periods | No successful zero-count report was observed. | Only an explicit count of zero establishes zero. Missing fields and errors must stay distinct. |
+
+The HA service accepts up to microsecond precision. Additional trailing
+zeroes are harmless. It rejects finer nonzero digits before Python can
+silently change a boundary, as well as timestamps that overflow on UTC
+conversion. The local 366-day cap uses elapsed UTC time. Equality, reversed
+periods and overlong requests are rejected before network access. Tests
+cover both seasonal clock changes, a one-microsecond interval, the exact cap,
+empty summaries, missing counts, and preserving vendor-adjusted endpoints.
+
+The feeder report has no pagination cursor. A projected list can be truncated
+locally. Inspect the completeness fields before drawing conclusions. Recovery
+must never substitute a wider report or silently return an older cached period.
+
+#### Caller contract
+
 A feeder report’s date range must supply both timezone-aware ISO datetimes, with
 end later than start and at most 366 days apart. That local limit does not promise
 historical retention. The weekly/yearly API does not accept a week/year argument.
@@ -82,8 +113,8 @@ service raises a safe error instead of returning another period or fabricated
 counts. Failed reads are not cached, and successful reports for other periods
 remain usable. Only authentication failures start reauthentication.
 
-Explicit ranges preserve timezone-aware instants and fractional seconds; the
-integration does not round them to calendar days or widen a failing interval.
+The client sends timezone-aware instants with microsecond precision.
+It never rounds them to calendar days or widens a failing interval.
 A short interval can fail even when a wider report for the same day succeeds.
 Equivalent UTC-offset encodings refer to the same instants, but the vendor's
 exact boundary inclusion and minimum supported duration are not established.

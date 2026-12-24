@@ -5,9 +5,27 @@ It adds `birdbuddy.get_account_insights`, a response-only action with eight
 explicit resources: hardware, preferences, species, named birds, weekly recap,
 yearly review, feeder report and remote connection metadata.
 
+## December migration checks
+
+Use the [migration checklist](migration-checklist.md) before installing.
+Stock 0.1.11 can attempt a cloud write while polling. Keep it disconnected
+throughout recovery. Disable legacy automations and manually replace downloaded
+blueprint copies. The [automation guide](automation-migration.md) covers old
+inputs, duplicate event channels, notification tags and the read-only
+summary script. On HA 2025.1.4 the queued script lost its response. The
+summary example limits parallel reads to three. Collection remains queued.
+
+Translations now distinguish pending commands from active operations and
+explain how to check uncertain actions. See the [locale audit](translation-audit.md).
+A sanitized household restore has not yet been verified.
+
+Report requests now reject UTC overflow and sub-microsecond precision loss.
+See [observed report limits](account-insights.md#bounded-report-checks-on-december-24-2026)
+before treating a returned period as exact.
+
 ## December 24 update
 
-This draft includes the core privacy and delivery fixes through HA 3d8cfa9.
+This draft includes the core privacy and delivery fixes through HA d9aeb71.
 The client is pinned to `c66acb7b42903e76977fb47ec99bba9044e74a45`.
 Annual reviews now expose the premium flag, highlights, mystery count and
 fallback media. Hardware includes the feed version and owner 4K capability.

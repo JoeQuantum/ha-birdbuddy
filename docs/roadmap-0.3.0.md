@@ -17,10 +17,11 @@ and the immutable client pin again if either dependency moves.
 
 ## Open before release
 
-1. Review the [offline checks](release-validation.md). Verify the actual
+1. Review the [migration and live checks](release-validation.md). Verify the actual
    household upgrade and rollback from a coherent backup only with approval.
    Check registry identities, disabled controls, intake history and automations.
-2. Confirm report boundary inclusion, minimum duration, timezone rules,
+2. Use the [observed report limits](account-insights.md#bounded-report-checks-on-december-24-2026).
+   Confirm boundary inclusion, minimum duration, timezone rules,
    empty-period behavior and retention with independent evidence. Keep the
    documented limits if these remain unresolved. Review the new translations
    with native speakers before publication.

@@ -1,5 +1,45 @@
 # Bird Buddy release validation
 
+## Migration and release review for 0.3.0 on December 24, 2026
+
+**GO for isolated read-only testing. NO-GO for general release.**
+An authorized, sanitized household restore and validation of the installed
+automations are still missing. The three new locales need fluent review. Treat the documented short-window, precision and retention observations as limitations.
+
+Tested HA code `d09c22abfdf2d674d96aa4608dbd968c23770203` with immutable
+client `c66acb7b42903e76977fb47ec99bba9044e74a45`. The following documentation
+update retains component tree `8211f96e0a4e0d1342e187a449f32df7a947ae71`.
+All installed Git pins matched the manifest and requirements.
+
+| HA | Python | Passed | Coverage | Pyright errors and warnings |
+| --- | --- | ---: | ---: | ---: |
+| 2025.1.4 | 3.12.13 | 682 | 95% | 0 |
+| 2026.7.1 | 3.14.4 | 682 | 95% | 0 |
+| 2026.12.3 | 3.14.4 | 682 | 95% | 0 |
+
+The current HA suite emitted 13 dependency warnings. Ruff, formatting,
+dependency checks and the standalone 25-module runtime smoke passed.
+The client passed 554 tests at 93% coverage from source and on installed
+wheels for Python 3.10.20, 3.12.13 and 3.14.4. Strict Twine checks passed.
+Public introspection matched the pinned schema. All 34 client documents
+validated without deprecated selections.
+
+**Synthetic evidence.** The isolated upgrade and recovery lab preserved
+17 registry rows, custom names, disabled settings, five image slots and a
+420-second interval. Incomplete copies, an unavailable client, process
+termination, dashboard references and pending event recovery were tested.
+A simulated pending event replayed once. Successful and uncertain receipts
+survived rollback. Stock 0.1.11 attempted four blocked sighting conversions.
+The local patch attempted none and passed its 105 offline tests.
+
+**Live read-only evidence.** The final lab verified sign-in, renewal, account
+and registry continuity, telemetry, two disjoint feed pages, mixed-media
+metadata and five decoded stills with cache hits. The parent gateway allowed
+only 14 exact documents. It recorded 55 GraphQL HTTP 200 responses. Four of fourteen report requests had GraphQL errors. The default report and all eight resources succeeded. See [report checks](account-insights.md#bounded-report-checks-on-december-24-2026).
+
+See the [household checklist](migration-checklist.md), [automation guide](automation-migration.md)
+and [translation audit](translation-audit.md). The results below are historical.
+
 ## December 24, 2026 readiness check for 0.3.0
 
 **GO for isolated read-only evaluation. NO-GO for general release.** A
