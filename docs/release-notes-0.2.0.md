@@ -4,6 +4,20 @@ This development candidate moves the fork to Bird Buddy's current postcard API a
 keeps its five-image carousel, visitor history, unidentified images, polling option,
 Last Sync sensor and existing config-entry/device/entity identifiers.
 
+## December migration checks
+
+Use the [migration checklist](migration-checklist.md) before installing.
+Stock 0.1.11 can attempt a cloud write while polling. Keep it disconnected
+throughout recovery. Disable legacy automations and manually replace downloaded
+blueprint copies. The [automation guide](automation-migration.md) covers old
+inputs, duplicate event channels, notification tags and the read-only
+summary script. On HA 2025.1.4 the queued script lost its response. The
+summary example limits parallel reads to three. Collection remains queued.
+
+Translations now distinguish pending commands from active operations and
+explain how to check uncertain actions. See the [locale audit](translation-audit.md).
+A sanitized household restore has not yet been verified.
+
 ## December update
 
 The client now requests a flat feed for polling and backfill. If the server

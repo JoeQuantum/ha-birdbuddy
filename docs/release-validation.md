@@ -1,5 +1,45 @@
 # Core 0.2.0 release validation
 
+## Migration and release review for 0.2.0 on December 24, 2026
+
+**GO for isolated read-only testing. NO-GO for general release.**
+An authorized, sanitized household restore and validation of the installed
+automations are still missing.
+
+Tested HA code `d9aeb71e889da264247d83deb3a11007ffbdba16` with immutable
+client `6ed1f9e52e41110b68132e7d3ce455aa3f19225f`. The following documentation
+update retains component tree `ad4b6a993889c48cc7726327b0d600e890921b5b`.
+All installed Git pins matched the manifest and requirements.
+
+| HA | Python | Passed | Coverage | Pyright errors and warnings |
+| --- | --- | ---: | ---: | ---: |
+| 2025.1.4 | 3.12.13 | 600 | 95% | 0 |
+| 2026.7.1 | 3.14.4 | 600 | 95% | 0 |
+| 2026.12.3 | 3.14.4 | 600 | 95% | 0 |
+
+The current HA suite emitted 13 dependency warnings. Ruff, formatting,
+dependency checks and the standalone 24-module runtime smoke passed.
+The client passed 449 tests at 93% coverage from source and on installed
+wheels for Python 3.10.20, 3.12.13 and 3.14.4. Strict Twine checks passed.
+Public introspection matched the pinned schema. All 26 client documents
+validated without deprecated selections.
+
+**Synthetic evidence.** The isolated upgrade and recovery lab preserved
+17 registry rows, custom names, disabled settings, five image slots and a
+420-second interval. Incomplete copies, an unavailable client, process
+termination, dashboard references and pending event recovery were tested.
+A simulated pending event replayed once. Successful and uncertain receipts
+survived rollback. Stock 0.1.11 attempted four blocked sighting conversions.
+The local patch attempted none and passed its 105 offline tests.
+
+**Live read-only evidence.** The final lab verified sign-in, renewal, account
+and registry continuity, telemetry, two disjoint feed pages, mixed-media
+metadata and five decoded stills with cache hits. The parent gateway allowed
+only 6 exact documents. It recorded 33 GraphQL HTTP 200 responses with no resolver errors.
+
+See the [household checklist](migration-checklist.md), [automation guide](automation-migration.md)
+and [translation audit](translation-audit.md). The results below are historical.
+
 ## December 24, 2026 readiness check for 0.2.0
 
 **GO for isolated read-only evaluation. NO-GO for general release.** A
