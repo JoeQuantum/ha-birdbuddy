@@ -17,6 +17,7 @@ from custom_components.birdbuddy.const import DOMAIN
 from custom_components.birdbuddy.insights_service import (
     INSIGHT_KINDS,
     SERVICE_GET_ACCOUNT_INSIGHTS,
+    validate_insight_request,
 )
 from tests.coordinator_helpers import (
     accounts_factory as accounts_factory,
@@ -158,6 +159,17 @@ async def test_each_kind_routes_only_compatible_parameters(
             "start": "2026-01-01T00:00:00Z",
             "end": "2027-01-03T00:00:00Z",
         },
+        *[
+            {"kind": "feeder_report", "start": start, "end": end}
+            for start, end in [
+                ("0001-01-01T00:00:00+01:00", "0001-01-02T00:00:00Z"),
+                ("9999-12-30T00:00:00Z", "9999-12-31T23:59:00-07:00"),
+                ("2026-01-01T00:00:00.0000001Z", "2026-01-01T00:00:01Z"),
+                ("2026-01-01T00:00:00Z", "2026-01-01T00:00:00,00000101Z"),
+                ("2026-01-01T00:00:00Z", "2027-01-02T00:00:00.000001Z"),
+                ("2026-11-01T01:30:00-08:00", "2026-11-01T01:30:00-07:00"),
+            ]
+        ],
     ],
 )
 async def test_invalid_or_unused_inputs_are_rejected_before_adapter_creation(
@@ -667,4 +679,67 @@ async def test_same_period_on_two_feeders_recovers_independently(
     recovered = await call(hass, second)
     assert recovered["data"]["visitAggregateMetrics"]["totalNumberOfVisits"] == 0
     assert requests == ["feeder-a", "feeder-b", "feeder-b"]
+    account.assert_no_mutations()
+
+
+@pytest.mark.parametrize(
+    ("start", "end", "elapsed"),
+    [
+        ("2026-11-01T01:30:00-07:00", "2026-11-01T01:30:00-08:00", timedelta(hours=1)),
+        ("2026-03-08T01:30:00-08:00", "2026-03-08T03:30:00-07:00", timedelta(hours=1)),
+        ("2026-01-01T05:30:00+05:30", "2027-01-02T00:00:00Z", timedelta(days=366)),
+        (
+            "2026-01-01T00:00:00.123456000Z",
+            "2026-01-01T00:00:00.123457Z",
+            timedelta(microseconds=1),
+        ),
+    ],
+)
+def test_report_limit_uses_instants_not_wall_time(start, end, elapsed):
+    """Equivalent offset encodings and clock changes preserve elapsed UTC time."""
+    request = validate_insight_request(
+        {"kind": "feeder_report", "start": start, "end": end}
+    )
+    assert request.start is not None and request.end is not None
+    assert request.end - request.start == elapsed
+
+
+@pytest.mark.parametrize("count", [None, 0])
+async def test_empty_report_metrics_keep_vendor_period_and_absence(
+    hass, accounts_factory, count
+):
+    """An empty summary cannot turn a missing visit count into zero."""
+    account = accounts_factory()
+    await account.poll()
+    request = {
+        "kind": "feeder_report",
+        "start": "2026-06-01T00:00:00.123456Z",
+        "end": "2026-06-01T00:01:00.123456Z",
+    }
+    period = {
+        "startDate": "2026-06-01T00:00:00.123Z",
+        "endDate": "2026-06-01T00:01:00.123Z",
+    }
+    metrics = {"speciesVisitSummaries": []}
+    if count is not None:
+        metrics["totalNumberOfVisits"] = count
+    account.client._make_request.side_effect = None
+    account.client._make_request.return_value = {
+        "me": {"user": {"id": "account-a"}},
+        "userFeederReport": {
+            "userId": "account-a",
+            "feederIds": [],
+            "reportPeriod": period,
+            "visitAggregateMetrics": metrics,
+        },
+    }
+    result = await call(hass, request)
+    assert result["status"] == "available"
+    assert result["data"]["reportPeriod"] == period
+    returned = result["data"]["visitAggregateMetrics"]
+    assert returned["speciesVisitSummaries"] == []
+    assert returned.get("totalNumberOfVisits") == count
+    assert result["pagination"] == {"supported": False, "next_cursor": None}
+    assert await call(hass, request) == result
+    account.client._make_request.assert_awaited_once()
     account.assert_no_mutations()

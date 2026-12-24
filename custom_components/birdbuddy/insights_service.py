@@ -3,6 +3,7 @@
 from collections.abc import Mapping
 from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
+import re
 from typing import Any
 
 from birdbuddy.exceptions import AuthenticationFailedError
@@ -67,6 +68,12 @@ def _identifier(data: Mapping[str, Any], name: str) -> str | None:
 
 def _datetime(value: object) -> datetime:
     if isinstance(value, str):
+        # fromisoformat silently drops precision beyond microseconds. A
+        # changed boundary can select another interval and cache the wrong read.
+        if re.search(r"[.,]\d{6}\d*[1-9]", value):
+            raise ServiceValidationError(
+                "Report timestamps cannot represent sub-microsecond instants"
+            )
         try:
             value = datetime.fromisoformat(value.replace("Z", "+00:00"))
         except ValueError:
@@ -120,7 +127,12 @@ def validate_insight_request(data: Mapping[str, Any]) -> InsightRequest:
         if "start" not in data or "end" not in data:
             raise ServiceValidationError("start and end must be supplied together")
         start, end = _datetime(data["start"]), _datetime(data["end"])
-        duration = end.astimezone(UTC) - start.astimezone(UTC)
+        try:
+            duration = end.astimezone(UTC) - start.astimezone(UTC)
+        except OverflowError:
+            raise ServiceValidationError(
+                "Report timestamps must be representable in UTC"
+            ) from None
         if not timedelta(0) < duration <= timedelta(days=366):
             raise ServiceValidationError(
                 "Report range must be positive and at most 366 days"
