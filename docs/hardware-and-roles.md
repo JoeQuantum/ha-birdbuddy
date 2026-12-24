@@ -1,6 +1,6 @@
 # Hardware and account-role evidence
 
-This matrix records offline compatibility evidence as of **2026-11-13**.
+This matrix records offline compatibility evidence as of **2026-12-24**.
 No devices were authenticated, controlled, or updated during this review.
 No model, firmware, subscription, or role combination is certified by a live
 hardware test here. A supported GraphQL value establishes recognition, not
@@ -76,7 +76,7 @@ must never be relabeled as a real device capture. Public owner examples were
 resanitized from an upstream test capture, not captured from the user's account.
 
 The source contract is the schema captured without authentication at
-`2026-11-13T19:09:10Z`, plus the pinned client query documents. The upstream
+`2026-12-24T17:22:32.231869Z`, plus the pinned client query documents. The upstream
 [hardware issue](https://github.com/jhansche/ha-birdbuddy/issues/120) and
 [shared-account issue](https://github.com/jhansche/ha-birdbuddy/issues/32)
 provide context, not certification for this fork.

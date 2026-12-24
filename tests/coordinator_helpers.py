@@ -21,6 +21,8 @@ from tests.ha_compat import common as ha_test_common
 def card(item_id="card-a", *, feeder="feeder-a", kind="FeedItemNewPostcard"):
     raw = load_fixture("postcard_complete.json")
     raw.update(id=item_id, __typename=kind)
+    if kind == "FeedItemNewPostcard":
+        raw["canBeShared"] = True
     raw["feeder"]["id"] = feeder
     return raw
 

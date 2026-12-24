@@ -5,6 +5,20 @@ explicit `selection_policy: server`. It does not reproduce the old
 `recognized`, `best_guess`, `mystery`, or numeric confidence policies. Review
 that difference before enabling automatic collection.
 
+## Check targeting and sharing
+
+Select the account explicitly when a feeder is shared. Before identification
+or collection, the integration checks the postcard's feeder against an active
+owner or member role. A media URL alone cannot authorize an action. If access
+has changed, refresh the account and check the selected feeder before retrying.
+Sharing requires both a boolean opt-in and an affirmative server permission.
+For identification followed by collection, permission is checked again between
+the two writes. If the second step is uncertain, review the postcard in Bird
+Buddy before acknowledging a retry. Never loop on an uncertain result.
+
+A grouped response pauses intake at the last safe checkpoint. Allow polling to
+resume from a flat response. Do not reset storage to clear the error.
+
 ## Upgrade an installed blueprint
 
 1. Disable automations created from the old collection blueprint. Save a copy

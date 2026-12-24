@@ -1,12 +1,30 @@
 # Core 0.2.0 release validation
 
-This record separates offline candidate validation from the subsequent temporary
-HA read-only canary. Neither is evidence of a published release or production
-deployment.
-The candidate pairs integration **0.2.0** with immutable client commit
-`593bf8df89ef04291a79004df9bfd89c30d1889d`. The offline checks below did not
-authenticate or perform collection, inference, sharing, device control or
-firmware installation. The later live read-only canary has its own scope below.
+## December 24, 2026 core refresh
+
+The 0.2.0 candidate pins client
+`9ac4a2228af5875252e033ddf672429a36e789c3` in the manifest and requirements.
+Each isolated HA environment reported the same installed Git revision and
+passed dependency checks. The only Bird Buddy network request for the refresh
+was public, unauthenticated GraphQL introspection. All account, postcard and
+hardware behavior was exercised with offline data.
+
+| HA runtime | Python | Full suite | Component coverage |
+| --- | --- | ---: | ---: |
+| 2025.1.4 | 3.12.13 | 584 passed | 95% |
+| 2026.7.1 | 3.14.4 | 584 passed | 95% |
+| 2026.12.3 | 3.14.4 | 584 passed | 95% |
+
+Ruff, formatting, Pyright and the independent HA 2026.12.3 smoke check passed.
+All 24 modules imported and empty YAML configuration validated. The client
+passed 436 tests from source and installed wheels on Python 3.10.20 and 3.14.4.
+Client coverage was 92% on the Python 3.12 development run. Both distribution
+formats passed Twine checks. See [API capabilities](api-capabilities.md)
+for the schema comparison and [roadmap](roadmap-0.2.0.md) for release gates.
+
+The November candidate used client
+`593bf8df89ef04291a79004df9bfd89c30d1889d`. The temporary HA canary below
+applies only to the earlier revisions.
 
 ## Upgrade and storage checks
 
@@ -114,7 +132,7 @@ HA 2026.11 replaces HACS with the built-in
 validates that current install path. It does not validate a legacy HACS-to-
 Marketplace migration with existing user data.
 
-## Final offline review
+## November offline review
 
 The follow-up PR review fixed three shared failure paths: account shutdown now
 cancels and drains Media Browser reads; core service errors omit raw backend

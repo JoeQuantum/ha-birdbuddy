@@ -20,7 +20,7 @@ from custom_components.birdbuddy.switch import (
     BirdBuddyAudioSwitch,
     BirdBuddyOffGridSwitch,
 )
-from tests.ha_compat import common as ha_test_common
+from tests.ha_compat import common as ha_test_common, device_fields
 
 
 def _feeder(role="FeederForOwner", **extra):
@@ -325,7 +325,7 @@ def test_pending_device_info_reads_only_identity_fields():
         new_callable=PropertyMock,
         side_effect=AssertionError("pending device queried private metadata"),
     ):
-        info = feeder.device_info
+        info = device_fields(feeder.device_info)
     assert info.get("identifiers") == {(DOMAIN, "f1")}
     assert info.get("name") == "Fixture feeder"
     assert "sw_version" not in info

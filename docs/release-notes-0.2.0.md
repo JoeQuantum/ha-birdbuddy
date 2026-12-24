@@ -4,6 +4,15 @@ This development candidate moves the fork to Bird Buddy's current postcard API a
 keeps its five-image carousel, visitor history, unidentified images, polling option,
 Last Sync sensor and existing config-entry/device/entity identifiers.
 
+## December update
+
+The client now requests a flat feed for polling and backfill. If the server
+returns daily groups, intake keeps the last safe checkpoint and waits for a
+flat response. Mixed visits retain ordered photos and videos. Events stay
+below 30,000 encoded bytes. Identification and collection require a matching
+active feeder role. Sharing also requires explicit permission on the postcard.
+See the [core roadmap update](roadmap-0.2.0.md) for remaining release gates.
+
 ## Automation migration
 
 New postcard delivery uses `birdbuddy_new_postcard` schema version 1. Events include
@@ -55,14 +64,15 @@ blueprint uses a finite queue and requires the user to choose the server policy.
 The candidate includes bounded allowlist diagnostics, installation/restore guidance,
 private durable storage, package integrity checks and a tested local archive recipe.
 The core client is pinned to immutable revision
-`593bf8df89ef04291a79004df9bfd89c30d1889d`. Home Assistant compatibility lanes are
-2025.1.4, 2026.7.1 and 2026.11.1, with exactly matched test harnesses. See
+`9ac4a2228af5875252e033ddf672429a36e789c3`. Home Assistant compatibility lanes are
+2025.1.4, 2026.7.1 and 2026.12.3, with exactly matched test harnesses. See
 [release validation](release-validation.md) for final results and artifact provenance.
 
 ## Limits of this candidate
 
-This development candidate has offline validation and a temporary HA 2026.11.1
-read-only account canary, including Marketplace installation and token renewal.
+The December changes were tested offline. A temporary HA 2026.11.1 read-only
+account canary covered Marketplace installation and token renewal on an earlier
+revision.
 Existing-home upgrades, live cloud collection/sharing, firmware installation and
 physical hardware compatibility remain unverified. A release decision must
 retain those limits. Heartbeat

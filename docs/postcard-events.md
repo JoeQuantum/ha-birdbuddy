@@ -33,8 +33,8 @@ All timestamps that are available are ISO 8601 UTC strings.
 
 ## Size and complete details
 
-Home Assistant 2025.1.4, 2026.7.1, and 2026.11.1 recorder each limit encoded
-event data to 32,768 bytes. The integration budgets 30,000 bytes using HA's
+Home Assistant 2025.1.4, 2026.7.1, and 2026.12.3 recorder each limit encoded
+event data to 32,768 bytes. The integration budgets 29,999 bytes using HA's
 `json_bytes` encoder, so Unicode and long signed URLs are counted as bytes.
 Tests also pass the result through recorder's real event-data serializer.
 

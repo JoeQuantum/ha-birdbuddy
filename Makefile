@@ -26,4 +26,4 @@ check: lint typecheck test
 
 # Install requirements.smoke.txt in a separate environment before this target.
 smoke:
-	"$(VENV)/bin/python" scripts/ha_runtime_smoke.py --expected-ha 2026.11.1
+	"$(VENV)/bin/python" scripts/ha_runtime_smoke.py --expected-ha 2026.12.3

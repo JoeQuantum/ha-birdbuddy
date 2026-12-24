@@ -14,14 +14,14 @@
     "requirements": "requirements.test-modern.txt"
   },
   "current": {
-    "homeassistant": "2026.11.1",
-    "harness": "2026.11.1",
+    "homeassistant": "2026.12.3",
+    "harness": "2026.12.3",
     "harness_distribution": "pytest-homeassistant",
     "python": "3.14.4",
     "requirements": "requirements.test-current.txt"
   },
   "current_smoke": {
-    "homeassistant": "2026.11.1",
+    "homeassistant": "2026.12.3",
     "python": "3.14.4",
     "requirements": "requirements.smoke.txt"
   }

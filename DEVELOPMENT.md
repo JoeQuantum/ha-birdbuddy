@@ -10,8 +10,8 @@ Bird Buddy responses; they do not establish physical hardware compatibility.
 | --- | --- | --- | --- |
 | Minimum full suite | 2025.1.4 | 3.12.13 | 0.13.205 |
 | Modern full suite | 2026.7.1 | 3.14.4 | 0.13.345 |
-| Current full suite | 2026.11.1 | 3.14.4 | Official `pytest-homeassistant` 2026.11.1 |
-| Current import/config smoke | 2026.11.1 | 3.14.4 | Not used |
+| Current full suite | 2026.12.3 | 3.14.4 | Official `pytest-homeassistant` 2026.12.3 |
+| Current import/config smoke | 2026.12.3 | 3.14.4 | Not used |
 
 `tests/ha_targets.json` records these targets. Tests check the requirements,
 CI matrix, HACS minimum and development Python version against that table.
@@ -71,7 +71,7 @@ Bird Buddy operations.
 
 ## Temporary live validation
 
-A separate HA 2026.11.1 development instance has exercised the exact core and
+A separate HA 2026.11.1 development instance exercised the November core and
 optional candidates with a real email/password account. The checks cover
 Marketplace installation, core-to-optional upgrade, persisted account and registry
 identities, restart/reload/unload, diagnostics, recorder history, postcard details,
@@ -106,15 +106,21 @@ minimum when the oldest supported lane changes. Development-tool pins and
 GitHub Actions updates are separate from that decision.
 
 The legacy `pytest-homeassistant-custom-component` harness stopped at HA
-2026.10.4. Overriding that pin for HA 2026.11.1 fails because it imports removed
+2026.10.4. Overriding that pin for HA 2026.12.3 fails because it imports removed
 private HA helpers. The replacement is the official, exactly matched
-[`pytest-homeassistant==2026.11.1`](https://pypi.org/project/pytest-homeassistant/2026.11.1/)
+[`pytest-homeassistant[bluetooth]==2026.12.3`](https://pypi.org/project/pytest-homeassistant/2026.12.3/)
 package maintained in Home Assistant Core. The current full-suite lane uses
 that package directly; it does not override dependencies, patch the harness
 or suppress incompatible tests. The older lanes retain their matching legacy
 packages.
 
-Primary migration instructions:
+The official harness uses its Bluetooth extra to install the versions it
+tests against. The modern lane pins habluetooth 6.26.2 from HA 2026.7.1's
+Bluetooth manifest because its harness patches the removed recover_adapter
+helper. The DeviceInfo test adapter preserves the difference between omitted
+fields and explicit nulls on both dict and dataclass versions.
 
-- [Official package documentation at HA 2026.11.1](https://github.com/home-assistant/core/blob/2026.11.1/packages/pytest-homeassistant/README.md)
+Migration references
+
+- [Official package documentation at HA 2026.12.3](https://github.com/home-assistant/core/blob/2026.12.3/packages/pytest-homeassistant/README.md)
 - [Legacy harness migration notice](https://github.com/MatthewFlamm/pytest-homeassistant-custom-component/blob/a5d0326f2bff12642358a2296807c7dd8067cdbc/README.md)

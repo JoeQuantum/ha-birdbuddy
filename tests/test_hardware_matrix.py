@@ -23,6 +23,7 @@ from custom_components.birdbuddy.switch import (
 )
 from custom_components.birdbuddy.update import BirdBuddyUpdate
 from tests.fixtures import load_fixture, load_manifest
+from tests.ha_compat import device_fields
 
 
 @pytest.mark.parametrize("version", ["V1", "V1_PRO", "V2", "V2_NOOK"])
@@ -38,7 +39,7 @@ def test_schema_hardware_metadata_is_independent_from_firmware(version, housing,
     payload = load_fixture("account_owner_hardware.json")["feeders"][0]
     payload.update(version=version, housingType=housing, firmwareVersion="fixture-2.0")
     feeder = BirdBuddyDevice(payload)
-    info = feeder.device_info
+    info = device_fields(feeder.device_info)
     assert info.get("identifiers") == {(DOMAIN, "feeder-a")}
     assert info.get("hw_version") == version
     assert info.get("sw_version") == "fixture-2.0"
@@ -59,10 +60,11 @@ def test_unknown_hardware_and_housing_preserve_device_identity(unknown):
     )
     assert feeder.device_version is FeederDeviceVersion.UNKNOWN
     assert feeder.housing_type is FeederHousingType.UNKNOWN
-    assert feeder.device_info.get("identifiers") == {(DOMAIN, "future-feeder")}
-    assert feeder.device_info.get("model") == "Bird Buddy"
-    assert feeder.device_info.get("hw_version") is None
-    assert feeder.device_info.get("model_id") is None
+    info = device_fields(feeder.device_info)
+    assert info.get("identifiers") == {(DOMAIN, "future-feeder")}
+    assert info.get("model") == "Bird Buddy"
+    assert info.get("hw_version") is None
+    assert info.get("model_id") is None
 
 
 @pytest.mark.parametrize(

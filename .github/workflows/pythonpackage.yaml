@@ -29,7 +29,7 @@ jobs:
             requirements: requirements.test-modern.txt
           - target: current
             python: "3.14.4"
-            ha: "2026.11.1"
+            ha: "2026.12.3"
             requirements: requirements.test-current.txt
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
@@ -59,7 +59,7 @@ jobs:
         run: make lint typecheck
 
   current-runtime-smoke:
-    name: Import smoke - HA 2026.11.1 (no harness)
+    name: Import smoke - HA 2026.12.3 (no harness)
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7

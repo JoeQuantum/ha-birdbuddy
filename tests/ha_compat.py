@@ -6,6 +6,7 @@ HA uses the package maintained in home-assistant/core. Never install both.
 
 from __future__ import annotations
 
+from dataclasses import fields, is_dataclass
 from importlib import import_module
 from importlib.metadata import PackageNotFoundError, version
 
@@ -32,3 +33,16 @@ PYTEST_PLUGINS = (
 )
 
 common = import_module(f"{HARNESS_MODULE}.common")
+
+
+def device_fields(info: object) -> dict[str, object]:
+    """Return supplied DeviceInfo fields across the HA 2026.12 dataclass change."""
+    if isinstance(info, dict):
+        return dict(info)
+    assert is_dataclass(info)
+    undefined = import_module("homeassistant.helpers.typing").Undefined
+    return {
+        field.name: value
+        for field in fields(info)
+        if (value := getattr(info, field.name)) is not undefined
+    }

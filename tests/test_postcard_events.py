@@ -211,7 +211,7 @@ def test_invalid_or_unrepresentable_delivery_context_is_never_silently_rewritten
         build_postcard_event(visit, **ACCOUNT, **context)
 
 
-@pytest.mark.parametrize("budget", [0, 30_001, 50])
+@pytest.mark.parametrize("budget", [0, 30_000, 30_001, 50])
 def test_invalid_budget_or_unrepresentable_envelope_fails_explicitly(budget):
     visit = normalize_visit(load_fixture("postcard_complete.json"))
     with pytest.raises(ValueError, match="budget"):
