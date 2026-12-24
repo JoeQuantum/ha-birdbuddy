@@ -1,7 +1,7 @@
-# Translation audit for 0.2.0
+# Translation audit for 0.3.0
 
-The four shipped locales each cover all 49 entries in `strings.json`.
-Home Assistant loaded all 196 localized values on 2025.1.4, 2026.7.1 and
+The seven shipped locales each cover all 49 entries in `strings.json`.
+Home Assistant loaded all 343 localized values on 2025.1.4, 2026.7.1 and
 2026.12.3. The check includes setup, reauthentication, polling options,
 entity states, the device trigger and all three Repairs messages.
 
@@ -11,6 +11,14 @@ entity states, the device trigger and all three Repairs messages.
 | German (de) | Consistent sign-in terminology. Readiness no longer implies a visitor. Distinguish a removed camera from a pending removal. |
 | Dutch (nl) | Pending removal and reset no longer imply that work has started. Readiness no longer implies recording. Check the preferred term for the feeder. |
 | Swedish (sv) | Consistent metric levels and postcard terminology. Check the in-app power mode labels and the wording for pending reset. |
+| Spanish (es) | Check regional wording for collection, the policy choice before enabling it and the distinction between pending reset and reset. |
+| Basque (eu) | Check the terminology for feeder, postcard storage and provider sign-in. Confirm that the policy choice precedes collection. |
+| Turkish (tr) | Factory reset is a status instead of an imperative. Check the power mode names, reauthentication register and collection wording. |
+
+The Spanish, Basque and Turkish migration messages now explicitly place the
+policy choice before enabling collection. Native-speaker review of those
+three new locales is still open. The optional insights action is described
+in English in the service definition.
 
 ## Checks before publication
 

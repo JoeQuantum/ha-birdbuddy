@@ -1,0 +1,117 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Bird Buddy oturum açma bilgilerinizi girin",
+        "data": {
+          "email": "E-posta",
+          "password": "Parola"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Bird Buddy hesabınızı yeniden doğrulayın",
+        "description": "Aynı Bird Buddy hesabının oturum açma bilgilerini girin.",
+        "data": {
+          "email": "E-posta",
+          "password": "Parola"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Bağlanılamadı",
+      "invalid_auth": "Geçersiz kimlik doğrulama",
+      "unknown": "Bilinmeyen bir hata oluştu.",
+      "wrong_account": "Bu bilgiler başka bir Bird Buddy hesabına ait.",
+      "social_auth_unsupported": "Bu hesap için başka bir sağlayıcı üzerinden oturum açmanız gerekiyor. Entegrasyon yalnızca Bird Buddy hesabınızın e-posta adresi ve parolasıyla oturum açmayı destekler."
+    },
+    "abort": {
+      "already_configured": "Bu hesap zaten yapılandırılmış.",
+      "reauth_successful": "Hesap yeniden doğrulandı."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Bird Buddy seçenekleri",
+        "data": {
+          "polling_interval": "Sorgulama aralığı (dakika)"
+        },
+        "data_description": {
+          "polling_interval": "Hesap sorgulama aralığı 1 ile 20 dakika arasındadır. Varsayılan değer 10 dakikadır. Yemlik verileri gelmeye devam ederken kartpostal işleme başarısız olabilir."
+        }
+      }
+    }
+  },
+  "entity": {
+    "select": {
+      "power_profile": {
+        "state": {
+          "frenzy_mode": "Yoğun Mod",
+          "standard_mode": "Standart Mod",
+          "power_saver_mode": "Güç Tasarrufu Modu",
+          "ultra_frenzy_mode": "Ultra Yoğun Mod"
+        }
+      },
+      "metric_state": {
+        "state": {
+          "low": "Düşük",
+          "medium": "Orta",
+          "high": "Yüksek"
+        }
+      }
+    },
+    "sensor": {
+      "last_sync": {
+        "name": "Son eşitleme"
+      },
+      "feeder_state": {
+        "state": {
+          "deep_sleep": "Uykuda",
+          "firmware_update": "Yazılım güncelleniyor",
+          "factory_reset": "Fabrika ayarlarına sıfırlama",
+          "offline": "Çevrimdışı",
+          "off_grid": "Şebekeden bağımsız",
+          "online": "Çevrimiçi",
+          "out_of_feeder": "Yemlik dışında",
+          "pending_factory_reset": "Fabrika ayarlarına sıfırlama bekleniyor",
+          "pending_removal": "Kaldırılması bekleniyor",
+          "ready_to_stream": "Hazır",
+          "streaming": "Yayın yapılıyor",
+          "taking_postcards": "Kartpostal çekiliyor",
+          "unknown": "Bilinmiyor"
+        }
+      },
+      "metric_state": {
+        "state": {
+          "low": "Düşük",
+          "medium": "Orta",
+          "high": "Yüksek"
+        }
+      }
+    },
+    "switch": {
+      "audio_enabled": {
+        "name": "Ses Etkin"
+      }
+    }
+  },
+  "device_automation": {
+    "trigger_type": {
+      "new_postcard": "Yeni bir kartpostal hazır"
+    }
+  },
+  "issues": {
+    "legacy_postcard_contract": {
+      "title": "Bird Buddy kartpostal otomasyonlarını güncelleyin",
+      "description": "Rapor belirteci içeren kartpostal olayı artık gönderilmiyor. birdbuddy_new_postcard ve postcard_id kullanın. Eski strateji, güven ve gözlem alanlarının doğrulanmış karşılıkları yoktur. Koleksiyona ekleme ilkesini gözden geçirin ve kartpostalları koleksiyona eklemeyi etkinleştirmeden önce açıkça selection_policy: server seçin. Otomasyonlarınız değiştirilmedi."
+    },
+    "deprecated_postcard_aliases": {
+      "title": "Bird Buddy eylemlerinin alan adlarını güncelleyin",
+      "description": "postcard.id yerine postcard_id, share_media yerine share kullanın. Eski adlar 0.2 ve 0.3 sürümlerinde kullanılabilir. Bu adların {removal_version} sürümünde kaldırılması planlanıyor. selection_policy: server ayarını açıkça belirtin."
+    },
+    "postcard_intake": {
+      "title": "Bird Buddy kartpostal teslimini kontrol edin",
+      "description": "Kartpostallar işlenirken {error_type} hatası oluştu. Yemlik verileri güncellenmeye devam edebilir. Başarısız olayları yeniden işlemeden önce tanılama verilerini inceleyin. Bir işlemin sonucu belirsizse önce Bird Buddy uygulamasından kontrol edin. Entegrasyon bu tür işlemleri hiçbir zaman otomatik olarak tekrarlamaz."
+    }
+  }
+}

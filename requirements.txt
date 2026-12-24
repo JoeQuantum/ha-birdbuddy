@@ -2,4 +2,4 @@
 # Home Assistant itself is provided by the user's installation. Test harnesses
 # select their own exact HA version in requirements.test*.txt.
 python-graphql-client==0.4.3
-pybirdbuddy @ git+https://github.com/JoeQuantum/pybirdbuddy@6ed1f9e52e41110b68132e7d3ce455aa3f19225f
+pybirdbuddy @ git+https://github.com/JoeQuantum/pybirdbuddy@c66acb7b42903e76977fb47ec99bba9044e74a45

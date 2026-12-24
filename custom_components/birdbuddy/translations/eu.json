@@ -1,0 +1,117 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Sartu Bird Buddy-ko saioa hasteko kredentzialak",
+        "data": {
+          "email": "Helbide elektronikoa",
+          "password": "Pasahitza"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Autentifikatu berriro Bird Buddy kontua",
+        "description": "Sartu Bird Buddy kontu beraren kredentzialak.",
+        "data": {
+          "email": "Helbide elektronikoa",
+          "password": "Pasahitza"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Ezin izan da konektatu",
+      "invalid_auth": "Autentifikazio baliogabea",
+      "unknown": "Errore ezezaguna gertatu da.",
+      "wrong_account": "Kredentzial hauek beste Bird Buddy kontu batekoak dira.",
+      "social_auth_unsupported": "Kontu honetan saioa hasteko beste hornitzaile bat erabili behar da. Integrazioak Bird Buddy kontuko helbide elektronikoarekin eta pasahitzarekin soilik onartzen du saioa hastea."
+    },
+    "abort": {
+      "already_configured": "Kontu hau konfiguratuta dago dagoeneko.",
+      "reauth_successful": "Kontua berriro autentifikatu da."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Bird Buddy aukerak",
+        "data": {
+          "polling_interval": "Kontsulten arteko tartea (minutuak)"
+        },
+        "data_description": {
+          "polling_interval": "Kontua 1 eta 20 minutu arteko tarteetan kontsultatzen da. Balio lehenetsia 10 minutu da. Postalak prozesatzeak huts egin dezake, jantokiaren datuak jasotzen jarraitu arren."
+        }
+      }
+    }
+  },
+  "entity": {
+    "select": {
+      "power_profile": {
+        "state": {
+          "frenzy_mode": "Frenesi modua",
+          "standard_mode": "Modu estandarra",
+          "power_saver_mode": "Energia aurrezteko modua",
+          "ultra_frenzy_mode": "Ultra frenesi modua"
+        }
+      },
+      "metric_state": {
+        "state": {
+          "low": "Baxua",
+          "medium": "Ertaina",
+          "high": "Altua"
+        }
+      }
+    },
+    "sensor": {
+      "last_sync": {
+        "name": "Azken sinkronizazioa"
+      },
+      "feeder_state": {
+        "state": {
+          "deep_sleep": "Lotan",
+          "firmware_update": "Firmwarea eguneratzen",
+          "factory_reset": "Fabrikako ezarpenak berrezartzea",
+          "offline": "Lineaz kanpo",
+          "off_grid": "Saretik kanpo",
+          "online": "Linean",
+          "out_of_feeder": "Jantokitik kanpo",
+          "pending_factory_reset": "Fabrikako ezarpenak berrezartzeko zain",
+          "pending_removal": "Kentzeko zain",
+          "ready_to_stream": "Prest",
+          "streaming": "Transmititzen",
+          "taking_postcards": "Postalak ateratzen",
+          "unknown": "Ezezaguna"
+        }
+      },
+      "metric_state": {
+        "state": {
+          "low": "Baxua",
+          "medium": "Ertaina",
+          "high": "Altua"
+        }
+      }
+    },
+    "switch": {
+      "audio_enabled": {
+        "name": "Audioa gaituta"
+      }
+    }
+  },
+  "device_automation": {
+    "trigger_type": {
+      "new_postcard": "Postal berri bat prest dago"
+    }
+  },
+  "issues": {
+    "legacy_postcard_contract": {
+      "title": "Eguneratu Bird Buddy postalen automatizazioak",
+      "description": "Jada ez da txostenaren tokena duen postal-gertaerarik igortzen. Erabili birdbuddy_new_postcard eta postcard_id. Estrategia, konfiantza eta behaketa eremu zaharrek ez dute baliokide egiaztaturik. Berrikusi bilduman gordetzeko politika eta hautatu selection_policy: server esplizituki postalak gordetzea aktibatu aurretik. Automatizazioak ez dira aldatu."
+    },
+    "deprecated_postcard_aliases": {
+      "title": "Eguneratu Bird Buddy ekintzen eremuen izenak",
+      "description": "Erabili postcard_id postcard.id eremuaren ordez, eta share share_media eremuaren ordez. Izen zaharrak 0.2 eta 0.3 bertsioetan erabil daitezke. {removal_version} bertsioan kentzea aurreikusten da. Adierazi beti selection_policy: server."
+    },
+    "postcard_intake": {
+      "title": "Berrikusi Bird Buddy postalen entrega",
+      "description": "{error_type} errorea gertatu da postalak prozesatzean. Jantokiaren datuak eguneratzen jarrai daitezke. Begiratu diagnostikoak huts egin duten gertaerak berriro prozesatu aurretik. Ekintza baten emaitza argi ez badago, egiaztatu lehenik Bird Buddy aplikazioan. Integrazioak ez ditu horrelako ekintzak automatikoki errepikatzen."
+    }
+  }
+}

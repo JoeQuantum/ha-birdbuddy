@@ -5,6 +5,17 @@ explicit `selection_policy: server`. It does not reproduce the old
 `recognized`, `best_guess`, `mystery`, or numeric confidence policies. Review
 that difference before enabling automatic collection.
 
+## Moving from 0.2.0 to 0.3.0
+
+Keep the existing config entry, storage and automation IDs. No insight is
+enabled automatically. Existing collection blueprints keep their explicit
+server policy and private defaults. To request optional data, call
+`birdbuddy.get_account_insights` with a response variable and the intended
+account. See [yearly review examples](account-insights.md#annual-highlights-and-counts).
+Handle missing fields before comparing totals. Check `get_postcard_details`
+for an optional `moment` when displaying a postcard. Treat a missing highlight
+as an ordinary visit. Never infer a new sighting from a ranking.
+
 Before migrating, complete the [backup and rollback checklist](diagnostics-and-restore.md#rollback-checklist).
 Keep stock 0.1.11 disconnected during recovery. Ordinary polling can attempt
 a cloud write even with every collection automation disabled.

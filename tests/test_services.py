@@ -648,3 +648,34 @@ async def test_recheck_access_between_identification_and_collection(
         assert stored(account)["actions"]["card-a"]["status"] == "succeeded"
     account.client.identify_postcard.assert_awaited_once_with("card-a")
     account.client.share_medias.assert_not_called()
+
+
+@pytest.mark.parametrize(
+    "kind", ["PostcardMomentFirstSnow", "PostcardMomentFirstSquabble", "FutureMoment"]
+)
+async def test_moment_is_explicit_detail_only(hass, accounts_factory, kind):
+    account = accounts_factory()
+    await account.poll()
+    events = []
+    hass.bus.async_listen(EVENT_NEW_POSTCARD, events.append)
+    raw = card()
+    raw["moment"] = {
+        "__typename": kind,
+        "highlightMedia": None,
+        "peckingOrder": None,
+        "species": [],
+        "token": "private",
+    }
+    account.snapshot = [raw]
+    await account.poll()
+    await hass.async_block_till_done()
+    (event,) = events
+    assert "moment" not in event.data
+    detail = await call(hass, "get_postcard_details", {"postcard_id": raw["id"]})
+    assert detail["moment"]["kind"] == kind
+    assert "token" not in detail["moment"]
+    assert detail["media_count"] == 3
+    if kind == "PostcardMomentFirstSquabble":
+        assert detail["moment"]["pecking_order"] is None
+        assert detail["moment"]["highlight_media_id"] is None
+    account.assert_no_mutations()

@@ -195,6 +195,10 @@ async def async_get_postcard_details(
     visit = await client.get_feed_item(postcard_id)
     if visit.item_id != postcard_id:
         raise ValueError("Postcard response identity does not match the request")
-    return postcard_details(
+    details = postcard_details(
         visit, config_entry_id=config_entry_id, account_id=account_id
     )
+    # Ranking lists are detail-only. Never attach them to recorder events.
+    if (moment := visit.moment) is not None:
+        details["moment"] = moment
+    return details

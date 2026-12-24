@@ -2,17 +2,18 @@
 
 The migration baseline is 0.1.11 with pybirdbuddy v0.0.25. The November
 2026 plan recorded 30 completed tasks, three in progress, four deferred and
-one blocked. The candidates below remain drafts at migration.
+one blocked. Core has shipped. Optional insights remains in draft.
 
-| Stage | Integration | Client | Branch in both repositories |
+| Stage | Integration | Client | Release or draft branch |
 | --- | --- | --- | --- |
-| BB-24 core 0.2.0 | [#11](https://github.com/JoeQuantum/ha-birdbuddy/pull/11) | [#1](https://github.com/JoeQuantum/pybirdbuddy/pull/1) | `codex/birdbuddy-modernize` |
+| BB-24 core 0.2.0 | [#11](https://github.com/JoeQuantum/ha-birdbuddy/pull/11) | [#1](https://github.com/JoeQuantum/pybirdbuddy/pull/1) | [v0.2.0](https://github.com/JoeQuantum/ha-birdbuddy/releases/tag/v0.2.0) |
 | BB-38 optional 0.3.0 | [#12](https://github.com/JoeQuantum/ha-birdbuddy/pull/12) | [#2](https://github.com/JoeQuantum/pybirdbuddy/pull/2) | `codex/birdbuddy-api-insights` |
 
-Review core first. The optional drafts target the core branches. Confirm
-base branches and [client pins](https://github.com/JoeQuantum/pybirdbuddy/blob/main/ROADMAP.md)
-again after any merge. See docs/release-validation.md and the release notes
-on the candidate branches.
+Both optional drafts target `main`. Verify the immutable client revision
+in the [manifest](custom_components/birdbuddy/manifest.json) against
+[requirements.txt](requirements.txt) after any merge. See the
+[validation history](docs/release-validation.md) and the
+[optional roadmap](docs/roadmap-0.3.0.md).
 
 ## Evidence and next checks
 

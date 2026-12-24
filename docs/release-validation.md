@@ -1,4 +1,122 @@
-# Core 0.2.0 release validation
+# Bird Buddy release validation
+
+## Core release and optional draft
+
+[Home Assistant v0.2.0](https://github.com/JoeQuantum/ha-birdbuddy/releases/tag/v0.2.0)
+shipped on December 24 with the household migration risk disclosed. The core
+assessments below predate publication. A real household restore and live
+device actions remain unverified. Keep stock 0.1.11 disconnected during
+recovery. The 0.3.0 insights release remains a draft.
+
+## Migration and release review for 0.3.0 on December 24, 2026
+
+**GO for isolated read-only testing. NO-GO for general release.**
+An authorized, sanitized household restore and validation of the installed
+automations are still missing. The three new locales need fluent review. Treat the documented short-window, precision and retention observations as limitations.
+
+Tested HA code `d09c22abfdf2d674d96aa4608dbd968c23770203` with immutable
+client `c66acb7b42903e76977fb47ec99bba9044e74a45`. The following documentation
+update retains component tree `8211f96e0a4e0d1342e187a449f32df7a947ae71`.
+All installed Git pins matched the manifest and requirements.
+
+| HA | Python | Passed | Coverage | Pyright errors and warnings |
+| --- | --- | ---: | ---: | ---: |
+| 2025.1.4 | 3.12.13 | 682 | 95% | 0 |
+| 2026.7.1 | 3.14.4 | 682 | 95% | 0 |
+| 2026.12.3 | 3.14.4 | 682 | 95% | 0 |
+
+The current HA suite emitted 13 dependency warnings. Ruff, formatting,
+dependency checks and the standalone 25-module runtime smoke passed.
+The client passed 554 tests at 93% coverage from source and on installed
+wheels for Python 3.10.20, 3.12.13 and 3.14.4. Strict Twine checks passed.
+Public introspection matched the pinned schema. All 34 client documents
+validated without deprecated selections.
+
+**Synthetic evidence.** The isolated upgrade and recovery lab preserved
+17 registry rows, custom names, disabled settings, five image slots and a
+420-second interval. Incomplete copies, an unavailable client, process
+termination, dashboard references and pending event recovery were tested.
+A simulated pending event replayed once. Successful and uncertain receipts
+survived rollback. Stock 0.1.11 attempted four blocked sighting conversions.
+The local patch attempted none and passed its 105 offline tests.
+
+**Live read-only evidence.** The final lab verified sign-in, renewal, account
+and registry continuity, telemetry, two disjoint feed pages, mixed-media
+metadata and five decoded stills with cache hits. The parent gateway allowed
+only 14 exact documents. It recorded 55 GraphQL HTTP 200 responses. Four of fourteen report requests had GraphQL errors. The default report and all eight resources succeeded. See [report checks](account-insights.md#bounded-report-checks-on-december-24-2026).
+
+See the [household checklist](migration-checklist.md), [automation guide](automation-migration.md)
+and [translation audit](translation-audit.md). The results below are historical.
+
+## December 24, 2026 readiness check for 0.3.0
+
+**GO for isolated read-only evaluation. NO-GO for general release.** A
+restorable household upgrade and automation migration remain unverified.
+The legacy rollback requires isolation. Physical actions and cloud writes
+remain outside the tested scope. Native translation review and independent report range evidence remain open.
+
+The tested integration code was `45be14d44904dd32801ff7157c1faa471881f0cb`.
+The immutable client pin was `c66acb7b42903e76977fb47ec99bba9044e74a45`.
+All four environments matched the installed Git revision. The final
+documentation update leaves the component tree unchanged.
+
+| Home Assistant | Python | Passed | Component coverage | Pyright errors and warnings |
+| --- | --- | ---: | ---: | ---: |
+| 2025.1.4 | 3.12.13 | 651 | 95% | 0 |
+| 2026.7.1 | 3.14.4 | 651 | 95% | 0 |
+| 2026.12.3 | 3.14.4 | 651 | 95% | 0 |
+
+The current runtime emitted 13 dependency warnings in pytest. The separate
+runtime smoke imported 25 modules and validated empty YAML. Ruff, formatting
+and dependency checks passed. The client passed 554 tests with 93% coverage
+and repeated the suite from installed wheels on Python 3.10.20, 3.12.13
+and 3.14.4. Both distribution formats passed strict Twine checks.
+
+Introspection matched the committed schema byte for byte. All 34 client
+documents validated without deprecated selections. A separate parent
+allowed only 14 exact documents, including one sign-in and one renewal.
+The isolated HA child had no direct network access. Both auth operations,
+telemetry, two disjoint pages, mixed media detail and five decoded stills
+with cache hits passed. All eight insight resources returned data on demand. Repeating the annual review used the cache. Polling requested no insights. All 44 GraphQL responses returned HTTP 200. No optional moment appeared in the live sample.
+
+Synthetic 502s exercised sign-in and renewal independently. The next poll
+recovered without reusing an uncertain token or requesting reauthentication.
+An HTTP status alone cannot identify which intermediary or server failed.
+
+Fresh installs, paired upgrades, restarts, reloads, rollback and restore
+preserved registry identities and recorder integrity. After restart, one
+interrupted action remained unknown through recovery. Stock 0.1.11 tried
+four sighting conversions in two offline tests. All were blocked. The
+local recovery patch passed 105 tests and the offline recovery sequence.
+See the [rollback checklist](diagnostics-and-restore.md#rollback-checklist).
+
+## Earlier December 24, 2026 optional 0.3.0 refresh
+
+All four isolated HA environments installed client
+`e0159363d30b17e7d31c2509500fe9c10393270c` from Git. The manifest,
+requirements and installed revision agree. Dependency checks passed.
+
+| HA runtime | Python | Full suite | Component coverage |
+| --- | --- | ---: | ---: |
+| 2025.1.4 | 3.12.13 | 651 passed | 95% |
+| 2026.7.1 | 3.14.4 | 651 passed | 95% |
+| 2026.12.3 | 3.14.4 | 651 passed | 95% |
+
+The current runtime emitted 13 dependency warnings. Ruff, formatting,
+Pyright and an independent harness-free smoke test passed. All 25 modules
+imported and the empty YAML configuration validated. Tests included upgrade,
+unload and restart recovery, mixed media, isolation between accounts and
+feeders, failure recovery, partial annual results and translation parity.
+
+The client passed 541 tests on each of Python 3.10.20 and 3.14.4 from
+source and again from installed wheels. Source coverage was 93%. Wheel and
+source distribution contents and Twine checks passed. All 35 GraphQL
+documents validated against the public schema without deprecated selections.
+The schema recheck used unauthenticated introspection. No live accounts,
+physical devices or household backups were used for this refresh.
+
+See the [optional roadmap](roadmap-0.3.0.md) for outstanding release checks.
+The core results and earlier development canary below are historical evidence.
 
 ## Migration and release review for 0.2.0 on December 24, 2026
 
