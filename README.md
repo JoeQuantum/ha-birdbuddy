@@ -1,40 +1,51 @@
-# Bird Buddy — Home Assistant Integration
+# Bird Buddy Plus
 
-A community fork of [jhansche/ha-birdbuddy](https://github.com/jhansche/ha-birdbuddy),
-maintained by [@JoeQuantum](https://github.com/JoeQuantum). Original integration
-credit belongs to [Joe Hansche](https://github.com/jhansche).
+[![Latest release](https://img.shields.io/github/v/release/JoeQuantum/ha-birdbuddy)](https://github.com/JoeQuantum/ha-birdbuddy/releases/latest)
+[![Home Assistant 2025.1.4 or newer](https://img.shields.io/badge/Home%20Assistant-2025.1.4%2B-007DA5)](#compatibility-and-upgrading)
+[![HACS validation](https://github.com/JoeQuantum/ha-birdbuddy/actions/workflows/hacs.yaml/badge.svg?branch=main)](https://github.com/JoeQuantum/ha-birdbuddy/actions/workflows/hacs.yaml)
+[![Hassfest validation](https://github.com/JoeQuantum/ha-birdbuddy/actions/workflows/hassfest.yaml/badge.svg?branch=main)](https://github.com/JoeQuantum/ha-birdbuddy/actions/workflows/hassfest.yaml)
 
-This integration uses the [forked pybirdbuddy client](https://github.com/JoeQuantum/pybirdbuddy).
-The runtime dependency is pinned to an immutable commit in
-[manifest.json](custom_components/birdbuddy/manifest.json); development tests
-exercise the same client contract.
+See who visited your Bird Buddy feeder, check its battery and get a notification
+when a new postcard arrives, all in Home Assistant.
 
-## Compatibility and upgrading
+- **Watch your feeder.** See its status, charging state and latest visitor.
+  Browse collected photos and videos under **Media → Bird Buddy**.
+- **Automate postcards.** Send a preview to your phone or choose when to
+  collect postcards. Identification and sharing are separate choices.
+- **Explore your visits.** [Version 0.3.0](https://github.com/JoeQuantum/ha-birdbuddy/releases/tag/v0.3.0)
+  adds weekly recaps, annual highlights, named birds and feeder reports.
+  Insights run on demand and add no background polling.
 
-Requires Home Assistant **2025.1.4 or newer**. See the tested minimum, modern and
-current versions in [DEVELOPMENT.md](DEVELOPMENT.md). Tests use recorded and
-synthetic responses; physical hardware support has separate
-[evidence and limits](docs/hardware-and-roles.md).
+[Install](#installation-and-setup) · [Upgrade](#compatibility-and-upgrading) ·
+[Build a dashboard](#dashboard-example) · [Try an automation](#automation-examples)
 
-This fork uses the same `birdbuddy` domain as upstream. Keep only one copy of
-the integration installed. Back up your configuration before replacing an
-existing installation; preserve its config entry and registry data where
-possible to retain device and entity identities.
+<!-- markdownlint-disable MD013 -->
 
-**Review collection automations before upgrading.** The old
-`birdbuddy_new_postcard_sighting` report-token workflow is no longer emitted.
-Current collection requires an explicit `selection_policy: server`; it has no
-verified equivalence to recognized-only, best-guess, mystery or numeric
-confidence rules. Disable old collection automations and follow the
-[automation migration guide](docs/automation-migration.md). Home Assistant
-Repairs explains deprecated inputs. Your automations are not rewritten.
+| [Latest visitor and battery](examples/latest_visitor.yaml) | [Recent visits and feeder status](examples/recent_visitors.yaml) |
+| --- | --- |
+| ![Latest visitor card showing a Northern Cardinal and 82% battery](docs/images/latest-visitor.jpg) | ![Recent visitors card showing five visits, including an unidentified visitor, and a charging feeder](docs/images/recent-visitors.jpg) |
+
+<!-- markdownlint-enable MD013 -->
+
+*Home Assistant 2026.12.3 dashboard screenshots with sample data and an
+AI-generated cardinal image. The card titles link to the YAML.*
 
 ## Installation and setup
 
-You need a Bird Buddy account with email/password authentication. Google,
-Facebook and other social sign-in methods are not implemented. An invited
-email/password member account may expose fewer fields and no owner controls;
-do not reset or re-pair hardware merely to install this integration.
+**[Marketplace submission #17174](https://github.com/hacs/default/pull/17174)
+is awaiting review.** Until the default listing is approved, add the repository
+by link using the instructions for your Home Assistant version below.
+
+Install **Bird Buddy Plus** from this repository, then look for **Bird Buddy**
+under **Devices & Services**. This community fork of
+[jhansche/ha-birdbuddy](https://github.com/jhansche/ha-birdbuddy) keeps the
+original name and `birdbuddy` domain to preserve existing entry identifiers.
+The two integrations cannot be installed together. Already using Bird Buddy?
+[Read the upgrade steps first](#compatibility-and-upgrading).
+
+You need a Bird Buddy account with **email and password**. Google, Facebook
+and other social sign-ins are unsupported. Invited members may see fewer
+fields and lack owner controls. There is no need to reset or re-pair a feeder.
 
 ### Marketplace (Home Assistant 2026.11 and newer)
 
@@ -44,8 +55,8 @@ installation is no longer used. See the
 
 1. Open **Settings → Marketplace → Add from link** and enter
    `https://github.com/JoeQuantum/ha-birdbuddy`.
-2. Complete the GitHub connection when prompted; custom repositories require it.
-3. Install Bird Buddy and restart Home Assistant when prompted.
+2. Connect GitHub when prompted to allow custom repositories.
+3. Install **Bird Buddy Plus** and restart Home Assistant when prompted.
 4. Open **Settings → Devices & Services → Add Integration → Bird Buddy** and
    enter your Bird Buddy email and password.
 
@@ -56,7 +67,7 @@ Back up your configuration before upgrading either Home Assistant or Bird Buddy.
 
 1. Add `https://github.com/JoeQuantum/ha-birdbuddy` as a HACS custom repository,
    category **Integration**.
-2. Install Bird Buddy and restart Home Assistant when prompted.
+2. Install **Bird Buddy Plus** and restart Home Assistant when prompted.
 3. Open **Settings → Devices & Services → Add Integration → Bird Buddy**.
 4. Enter your Bird Buddy email and password.
 
@@ -70,10 +81,106 @@ through **Settings → Devices & Services**.
 
 [![Set up Bird Buddy](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=birdbuddy)
 
-Expired authentication opens a reauthentication flow for the existing account.
-Use that same Bird Buddy account: account UUID checks prevent silently moving
-an existing entry to another account. An account with no feeders can remain
-configured and discover accepted feeders later.
+### Account access
+
+If your login expires, sign in again with the same Bird Buddy account.
+Home Assistant checks the account ID before updating the existing entry.
+You can set up an account without feeders and accept feeders later.
+
+## Compatibility and upgrading
+
+Bird Buddy Plus requires **Home Assistant 2025.1.4 or newer**. The v0.3.0
+integration suite passed on **2025.1.4**, **2026.7.1** and **2026.12.3**.
+See the [test matrix](DEVELOPMENT.md) and
+[hardware and account limits](docs/hardware-and-roles.md).
+
+**Languages** include Basque, Dutch, English, German, Spanish, Swedish and
+Turkish. Some entity names, action descriptions and blueprint instructions
+remain in English. Basque, Spanish and Turkish still need
+[native-speaker review](docs/translation-audit.md).
+
+Back up Home Assistant before upgrading. Keep the existing integration entry,
+entity and device registries, and stored event history. A full restore from a
+real household backup remains unverified.
+
+- **From 0.2.0**, update the integration and restart Home Assistant. Keep your
+  automations. Account insights stay idle until you request them.
+- **From 0.1.x**, disable old collection automations first. The integration
+  no longer emits `birdbuddy_new_postcard_sighting`. Review the
+  [automation migration guide](docs/automation-migration.md) and reimport
+  downloaded blueprints before enabling collection. The new event is
+  `birdbuddy_new_postcard`. Collection requires `selection_policy: server`,
+  which does not reproduce the old recognized-only, best-guess, mystery or
+  confidence rules. Repairs flags deprecated inputs. Your automations are
+  never rewritten automatically.
+
+> **Rolling back from 0.3.0?** Start with the
+> [rollback checklist](docs/diagnostics-and-restore.md#rollback-checklist).
+> Disable automations and outbound access. Back up your configuration,
+> recorder and current `.storage`, including pending work and action receipts.
+> Restore [0.2.0](https://github.com/JoeQuantum/ha-birdbuddy/releases/tag/v0.2.0)
+> with its matching client and leave account insights calls disabled.
+> **Keep stock 0.1.11 offline.** Ordinary polling can attempt to change a
+> sighting even with automations disabled. Local restores cannot undo cloud changes.
+
+## Dashboard example
+
+The two cards above use only built-in Home Assistant cards. To try either one,
+edit a dashboard, choose **Add card → Manual** and paste the linked YAML.
+Replace the example entity IDs with the ones on your feeder's device page.
+
+- [Latest visitor](examples/latest_visitor.yaml) pairs the primary image with
+  the species and battery level. Keep the image entity enabled so Home Assistant
+  can refresh expiring previews.
+- [Recent visits](examples/recent_visitors.yaml) reads the `visitors` attribute
+  of `sensor.backyard_recent_visitor`. Replace that ID inside the template too.
+  The card shows up to five visits in local time and labels unknown species
+  **Unidentified**.
+
+For a carousel, enable image positions 2–5 and add those entities to a carousel
+card of your choice. Third-party cards are installed separately.
+
+## Automation examples
+
+### Get a low battery reminder
+
+Paste this into a new automation's YAML editor and replace
+`sensor.backyard_battery`. Home Assistant posts a local notification when
+the battery crosses below 20%. Further drops below 20% leave it unchanged.
+
+```yaml
+alias: Bird Buddy low battery
+triggers:
+  - trigger: numeric_state
+    entity_id: sensor.backyard_battery
+    below: 20
+actions:
+  - action: persistent_notification.create
+    data:
+      notification_id: birdbuddy_low_battery
+      title: Bird Buddy battery low
+      message: "Feeder battery is at {{ trigger.to_state.state }}%."
+```
+
+### Receive a weekly recap
+
+Copy the [Monday morning automation](examples/weekly_recap.yaml) into the YAML
+editor. Replace `YOUR_BIRD_BUDDY_CONFIG_ENTRY_ID` with your entry ID. To find
+it, open **Developer Tools → Template** and render
+`{{ config_entry_id('sensor.backyard_battery') }}` using your battery entity.
+
+At 08:00 local time each Monday, the automation updates one Home Assistant
+notification with the week Bird Buddy returned, visit count and species count.
+An explicit zero displays as zero. A missing recap or count skips the update.
+
+### Send a postcard to your phone
+
+Use the [mobile notification automation](examples/notify_postcard.yaml).
+Replace the configuration entry ID, feeder ID and `notify.mobile_app_your_phone`
+with your own values. The automation reads fresh details, includes a preview
+when available and handles unidentified and video-only visits. It uses a stable
+notification tag and never identifies, collects or shares a postcard.
+See [notification setup and delivery limits](docs/notifications.md).
 
 ## Polling and devices
 
@@ -136,28 +243,6 @@ and species collection. Cloud collection through the app or explicit service
 is separate from downloading files. See the [local archive recipe](docs/local-archive.md)
 to save every selected image and video to an explicit local destination.
 
-### Dashboard example
-
-Replace these example entity IDs with your feeder's IDs:
-
-```yaml
-type: vertical-stack
-cards:
-  - type: picture-entity
-    entity: image.backyard_recent_visitor_image
-    name: Latest visitor
-  - type: entities
-    entities:
-      - sensor.backyard_recent_visitor
-      - sensor.backyard_battery
-      - sensor.backyard_feeder_state
-      - switch.backyard_audio
-```
-
-For a carousel, enable image positions 2–5 and add those image entities to your
-chosen dashboard card. The integration supplies the images; third-party card
-installation and compatibility are independent.
-
 ## Events and delivery
 
 `birdbuddy_new_postcard` is the collection-safe event for newly observed
@@ -183,11 +268,6 @@ adapter retains `item_id`, `type`, `created_at`, `feeder_id`, `media_url` and
 for video-only visits. The adapter and equivalent `postcard.id` / `share_media`
 action aliases remain through releases **0.2 and 0.3**, with removal planned
 for **0.4.0**. Legacy strategy/sighting data has no compatibility mapping.
-
-The tested [notification example](examples/notify_postcard.yaml) handles
-recognized, unidentified and video-only postcards using fresh details and
-stable notification tags. Read the [notification guide](docs/notifications.md)
-for queue, image and duplicate-delivery limits.
 
 ## Actions
 
@@ -217,16 +297,33 @@ collect or share automatically.
 
 ### Optional account insights
 
-`birdbuddy.get_account_insights` exposes hardware and feature metadata, Smart Energy
-running state, species/preferences, named birds, vendor analytics and remote
-connection metadata. Choose a resource and account explicitly. It uses bounded
-caches and makes no additional background polls or changes to your account.
-Use `yearly_review` with `highlight_limit` from 1 to 24 for annual highlights.
-The annual total includes mystery visits. Snow and squabble metadata is
-available separately through `birdbuddy.get_postcard_details`.
-Read the [resource and response contract](docs/account-insights.md) for examples,
-limits and unavailable results. These queries are schema- and fixture-tested;
-live account availability and device support remain unverified.
+In **Developer Tools → Actions**, choose `birdbuddy.get_account_insights`,
+select your account and try `weekly_recap`. Scripts and automations need a
+`response_variable`. This read-only action caches results for a limited time.
+It creates no entities and never changes account settings.
+
+- Use `weekly_recap`, `yearly_review` or `feeder_report` for visit statistics.
+  For annual highlights, set `highlight_limit` from 1 to 24. The annual total
+  already includes mystery visits.
+- Use `named_birds`, `species` or `preferences` to look up individual birds,
+  a species by ID or your account preferences.
+- Use `hardware` for capabilities and Smart Energy status. `remote_connections`
+  reads connection metadata without opening a camera session.
+
+For first snow or a first squabble, check the optional `moment` returned by
+`birdbuddy.get_postcard_details`.
+
+All eight resources returned data in two isolated, read-only Home Assistant
+sessions for the tested account. Results can vary by account, device and
+subscription. Physical commands and live cloud writes remain unverified.
+
+**Report limits.** For a custom feeder report, supply both `start` and `end`
+with time zones, at most 366 days apart. Some short and historical ranges
+returned GraphQL errors even with HTTP 200. Treat failed reports as unavailable.
+Only an explicit count of zero means zero visits. Check the returned period
+before comparing counts. Exact retention and boundary rules remain unknown.
+See the [insight examples](docs/account-insights.md) and
+[report limits](docs/account-insights.md#feeder-report-boundaries).
 
 ### Collect a chosen postcard
 
@@ -267,3 +364,9 @@ Include integration/HA versions and sanitized diagnostics, not passwords,
 report tokens, private locations or signed media URLs. See
 [development checks](DEVELOPMENT.md), [fixture provenance](docs/fixtures.md) and
 [diagnostics and restore](docs/diagnostics-and-restore.md).
+
+[Joe Hansche](https://github.com/jhansche) created the original integration.
+[@JoeQuantum](https://github.com/JoeQuantum) maintains this community fork and
+its [Python client](https://github.com/JoeQuantum/pybirdbuddy). The
+[manifest](custom_components/birdbuddy/manifest.json) pins the client to an
+immutable commit. Development tests use the same client version.

@@ -1,0 +1,16 @@
+type: vertical-stack
+cards:
+  - type: picture-entity
+    entity: image.backyard_recent_visitor_image
+    name: Latest visitor
+    show_state: false
+    aspect_ratio: "16:9"
+  - type: horizontal-stack
+    cards:
+      - type: tile
+        entity: sensor.backyard_recent_visitor
+        name: Species
+        icon: mdi:bird
+      - type: tile
+        entity: sensor.backyard_battery
+        name: Battery

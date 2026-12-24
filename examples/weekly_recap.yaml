@@ -1,0 +1,26 @@
+alias: Bird Buddy weekly recap
+triggers:
+  - trigger: time
+    at: "08:00:00"
+conditions:
+  - condition: time
+    weekday: [mon]
+actions:
+  - action: birdbuddy.get_account_insights
+    data:
+      kind: weekly_recap
+      config_entry_id: YOUR_BIRD_BUDDY_CONFIG_ENTRY_ID
+    response_variable: recap
+  - condition: template
+    value_template: >-
+      {{ recap.status == 'available'
+         and recap.data.isoWeek is string
+         and recap.data.generalVisitStats.totalVisits is integer
+         and recap.data.speciesVisitStats.distinctSpeciesCount is integer }}
+  - action: persistent_notification.create
+    data:
+      notification_id: birdbuddy_weekly
+      title: "Bird Buddy · {{ recap.data.isoWeek }}"
+      message: >-
+        {{ recap.data.generalVisitStats.totalVisits }} visits,
+        {{ recap.data.speciesVisitStats.distinctSpeciesCount }} species

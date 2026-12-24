@@ -1,0 +1,25 @@
+type: vertical-stack
+cards:
+  - type: markdown
+    title: Recent visitors
+    content: |-
+      {% set visits = state_attr('sensor.backyard_recent_visitor', 'visitors') %}
+      {% if visits %}
+      Visitor | Date | Local time
+      :--- | :--- | ---:
+      {% for v in visits -%}
+      {% set ts = as_timestamp(v.created_at, none) -%}
+      {{ v.species or 'Unidentified' }} | {{ ts | timestamp_custom('%a, %b %d | %H:%M') if ts is not none else '— | —' }}
+      {% endfor %}
+      {% else %}
+      Waiting for the first visit.
+      {% endif %}
+  - type: horizontal-stack
+    cards:
+      - type: tile
+        entity: sensor.backyard_feeder_state
+        name: Feeder
+        icon: mdi:bird
+      - type: tile
+        entity: binary_sensor.backyard_charging
+        name: Power
