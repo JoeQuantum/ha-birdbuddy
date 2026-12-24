@@ -9,7 +9,7 @@
       "invalid_auth": "Ongeldige authenticatie",
       "unknown": "Onverwachte fout",
       "wrong_account": "Deze inloggegevens horen bij een ander Bird Buddy-account.",
-      "social_auth_unsupported": "Dit account vereist aanmelden via een sociale aanbieder. Deze integratie ondersteunt die aanmeldmethode niet."
+      "social_auth_unsupported": "Voor dit account moet je via een andere aanbieder inloggen. De integratie ondersteunt alleen inloggen met het e-mailadres en wachtwoord van je Bird Buddy-account."
     },
     "step": {
       "user": {
@@ -17,7 +17,7 @@
           "email": "E-mail",
           "password": "Wachtwoord"
         },
-        "title": "Voer de login gegevens van je Bird Buddy in"
+        "title": "Voer je inloggegevens voor Bird Buddy in"
       },
       "reauth_confirm": {
         "title": "Bird Buddy opnieuw verifiëren",
@@ -56,17 +56,17 @@
       "feeder_state": {
         "state": {
           "deep_sleep": "Aan het slapen",
-          "factory_reset": "Reset naar fabrieksinstellingen",
+          "factory_reset": "Fabrieksreset",
           "firmware_update": "Bijwerken van de firmware",
           "off_grid": "Off-grid",
           "offline": "Offline",
           "online": "Online",
-          "out_of_feeder": "Camera is buiten de feeder",
-          "pending_factory_reset": "Bezig met reset naar fabrieksinstellingen",
-          "pending_removal": "Bezig met verwijderen",
-          "ready_to_stream": "Gereed voor opnamen",
+          "out_of_feeder": "Camera buiten de voerautomaat",
+          "pending_factory_reset": "In afwachting van fabrieksreset",
+          "pending_removal": "In afwachting van verwijdering",
+          "ready_to_stream": "Gereed",
           "streaming": "Streaming (video)",
-          "taking_postcards": "Opnames aan het maken",
+          "taking_postcards": "Bezig met het maken van ansichtkaarten",
           "unknown": "Onbekend"
         }
       },
@@ -111,7 +111,7 @@
     },
     "postcard_intake": {
       "title": "De bezorging van Bird Buddy-ansichtkaarten vereist aandacht",
-      "description": "De verwerking van ansichtkaarten meldde {error_type}. De telemetrie van de feeder kan doorgaan. Controleer de diagnostiek en de documentatie over blijvende gebeurtenisopslag voordat je mislukte gebeurtenissen of verzamelacties met een onzekere uitkomst opnieuw probeert. Acties met een onzekere uitkomst worden niet automatisch herhaald."
+      "description": "Bij het verwerken van ansichtkaarten is de fout {error_type} gemeld. Gegevens van de voerautomaat kunnen nog steeds worden bijgewerkt. Controleer de diagnostiek voordat je mislukte gebeurtenissen opnieuw verwerkt. Is het resultaat van een actie onduidelijk, controleer dit dan eerst in de Bird Buddy-app. De integratie herhaalt zulke acties nooit automatisch."
     }
   }
 }

@@ -8,22 +8,22 @@
       "cannot_connect": "Verbindung fehlgeschlagen",
       "invalid_auth": "Ungültige Authentifizierung",
       "unknown": "Unerwarteter Fehler",
-      "wrong_account": "Diese Zugangsdaten gehören zu einem anderen Bird-Buddy-Konto.",
-      "social_auth_unsupported": "Dieses Konto erfordert eine Anmeldung über einen sozialen Anbieter. Diese Anmeldung wird von dieser Integration nicht unterstützt."
+      "wrong_account": "Diese Anmeldedaten gehören zu einem anderen Bird Buddy-Konto.",
+      "social_auth_unsupported": "Dieses Konto erfordert die Anmeldung über einen anderen Anbieter. Die Integration unterstützt nur die Anmeldung mit E-Mail-Adresse und Passwort des Bird Buddy-Kontos."
     },
     "step": {
       "user": {
         "data": {
-          "email": "Email",
+          "email": "E-Mail-Adresse",
           "password": "Passwort"
         },
         "title": "Bitte gib deine Bird Buddy-Anmeldedaten ein"
       },
       "reauth_confirm": {
         "title": "Bird Buddy erneut authentifizieren",
-        "description": "Gib die Zugangsdaten für dasselbe Bird-Buddy-Konto ein.",
+        "description": "Gib die Anmeldedaten für dasselbe Bird Buddy-Konto ein.",
         "data": {
-          "email": "Email",
+          "email": "E-Mail-Adresse",
           "password": "Passwort"
         }
       }
@@ -56,17 +56,17 @@
       "feeder_state": {
         "state": {
           "deep_sleep": "Schlafend",
-          "factory_reset": "Zurücksetzen auf Werkseinstellung",
+          "factory_reset": "Zurücksetzen auf Werkseinstellungen",
           "firmware_update": "Aktualisierung der Firmware",
           "off_grid": "Vom Netz getrennt",
           "offline": "Offline",
           "online": "Online",
-          "out_of_feeder": "Aus dem Vogelfütterer",
-          "pending_factory_reset": "Werksrückstellung steht an",
-          "pending_removal": "Ausstehende Entnahme",
-          "ready_to_stream": "Bereit für Besuch",
+          "out_of_feeder": "Kamera außerhalb der Futterstation",
+          "pending_factory_reset": "Zurücksetzen auf Werkseinstellungen ausstehend",
+          "pending_removal": "Entfernung ausstehend",
+          "ready_to_stream": "Bereit",
           "streaming": "Streaming",
-          "taking_postcards": "Fotos machen",
+          "taking_postcards": "Postkarten werden aufgenommen",
           "unknown": "Unbekannt"
         }
       },
@@ -111,7 +111,7 @@
     },
     "postcard_intake": {
       "title": "Die Bird Buddy-Postkartenzustellung benötigt Aufmerksamkeit",
-      "description": "Die Postkartenverarbeitung meldete {error_type}. Die Feeder-Telemetrie kann weiterlaufen. Prüfe die Diagnose und die Dokumentation zur dauerhaften Ereignisverarbeitung, bevor du fehlgeschlagene Ereignisse oder Sammelaktionen mit unklarem Ergebnis wiederholst. Aktionen mit unklarem Ergebnis werden nicht automatisch wiederholt."
+      "description": "Bei der Verarbeitung von Postkarten wurde der Fehler {error_type} gemeldet. Die Daten der Futterstation können weiterhin aktualisiert werden. Prüfe die Diagnose, bevor du fehlgeschlagene Ereignisse erneut verarbeitest. Ist das Ergebnis einer Aktion unklar, prüfe es zuerst in der Bird Buddy-App. Die Integration wiederholt solche Aktionen nie automatisch."
     }
   }
 }

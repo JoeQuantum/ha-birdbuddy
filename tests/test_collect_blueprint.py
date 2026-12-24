@@ -6,6 +6,8 @@ import logging
 from pathlib import Path
 from typing import Any, cast
 
+from birdbuddy.exceptions import NoResponseError
+from birdbuddy.postcards import CollectedPostcard, CollectionReceipt
 from homeassistant.components import automation
 from homeassistant.components.blueprint.models import Blueprint, BlueprintInputs
 from homeassistant.core import callback
@@ -15,7 +17,15 @@ from homeassistant.setup import async_setup_component
 from homeassistant.util.yaml import load_yaml
 import pytest
 
+from custom_components.birdbuddy import _setup_services
 from custom_components.birdbuddy.postcard_policy import validate_collection_request
+from tests.coordinator_helpers import (
+    accounts_factory as accounts_factory,
+    card,
+    hass_config_dir as hass_config_dir,
+    hass_storage as hass_storage,
+    isolated_storage_directory as isolated_storage_directory,
+)
 from tests.ha_compat import common as ha_test_common
 
 BLUEPRINT = (
@@ -284,3 +294,44 @@ async def test_one_failed_or_cancelled_call_releases_the_queue(hass, failure):
         await hass.async_block_till_done()
     assert calls == ["fails", "succeeds"]
     assert entity.action_script.runs == 0
+
+
+@pytest.mark.parametrize("lost_reply", [False, True])
+async def test_replayed_postcard_does_not_repeat_collection(
+    hass, accounts_factory, lost_reply
+):
+    """Check the real blueprint and service together with an offline account."""
+    account = accounts_factory(snapshot=[card()])
+    device = dr.async_get(hass).async_get_or_create(
+        config_entry_id=account.entry.entry_id,
+        identifiers={("birdbuddy", "feeder-a")},
+        name="Fixture feeder",
+    )
+    config = _substitute(
+        {
+            "config_entry_id": account.entry.entry_id,
+            "feeder_device": device.id,
+            "selection_policy": "server",
+        }
+    )
+    _setup_services(hass)
+    assert await async_setup_component(hass, "automation", {"automation": [config]})
+    await hass.async_start()
+    await hass.async_block_till_done()
+    await account.poll()
+    collect = account.client.collect_postcard
+    if lost_reply:
+        collect.side_effect = NoResponseError()
+    else:
+        collect.side_effect = None
+        collect.return_value = CollectedPostcard(
+            card("collected-a", kind="FeedItemCollectedPostcard"),
+            receipt=CollectionReceipt("card-a"),
+        )
+    for _ in range(2):
+        hass.bus.async_fire("birdbuddy_new_postcard", _event(account.entry, "card-a"))
+        await hass.async_block_till_done()
+    collect.assert_awaited_once_with("card-a", share=False, identify=False)
+    assert account.coordinator.intake.unknown_action_count == int(lost_reply)
+    account.client.identify_postcard.assert_not_called()
+    account.client.share_medias.assert_not_called()

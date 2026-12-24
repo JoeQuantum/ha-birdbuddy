@@ -3,9 +3,9 @@
     "select": {
       "metric_state": {
         "state": {
-          "high": "Högt",
+          "high": "Hög",
           "low": "Låg",
-          "medium": "Medium"
+          "medium": "Medel"
         }
       },
       "power_profile": {
@@ -31,15 +31,15 @@
           "pending_removal": "Väntande borttagning",
           "ready_to_stream": "Klar",
           "streaming": "Strömmar video",
-          "taking_postcards": "Tar bild",
+          "taking_postcards": "Tar vykortsbilder",
           "unknown": "Okänt"
         }
       },
       "metric_state": {
         "state": {
-          "high": "Högt",
+          "high": "Hög",
           "low": "Låg",
-          "medium": "Medium"
+          "medium": "Medel"
         }
       },
       "last_sync": {
@@ -75,7 +75,7 @@
       "cannot_connect": "Kunde inte ansluta",
       "invalid_auth": "Ogiltiga inloggningsuppgifter",
       "unknown": "Oväntat fel",
-      "social_auth_unsupported": "Det här kontot kräver inloggning via en social leverantör. Integrationen stöder inte den inloggningsmetoden."
+      "social_auth_unsupported": "Det här kontot kräver inloggning via en annan leverantör. Integrationen stöder bara inloggning med e-postadressen och lösenordet för ditt Bird Buddy-konto."
     },
     "abort": {
       "reauth_successful": "Autentiseringen lyckades",
@@ -111,7 +111,7 @@
     },
     "postcard_intake": {
       "title": "Leveransen av Bird Buddy-vykort behöver åtgärdas",
-      "description": "Vykortsbearbetningen rapporterade {error_type}. Fågelmatarens telemetri kan fortsätta. Kontrollera diagnostiken och dokumentationen om beständig händelselagring innan du försöker igen med misslyckade händelser eller insamlingsåtgärder med osäkert resultat. Åtgärder med osäkert resultat upprepas inte automatiskt."
+      "description": "Felet {error_type} rapporterades när vykorten bearbetades. Fågelmatarens data kan fortfarande uppdateras. Kontrollera diagnostiken innan du bearbetar misslyckade händelser igen. Om resultatet av en åtgärd är oklart ska du först kontrollera det i Bird Buddy-appen. Integrationen upprepar aldrig sådana åtgärder automatiskt."
     }
   }
 }
