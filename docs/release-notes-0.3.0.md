@@ -7,7 +7,7 @@ yearly review, feeder report and remote connection metadata.
 
 ## December 24 update
 
-This draft includes the core privacy and delivery fixes through HA 47de8a7.
+This draft includes the core privacy and delivery fixes through HA 3d8cfa9.
 The client is pinned to `c66acb7b42903e76977fb47ec99bba9044e74a45`.
 Annual reviews now expose the premium flag, highlights, mystery count and
 fallback media. Hardware includes the feed version and owner 4K capability.
@@ -18,6 +18,19 @@ Basque, Spanish and Turkish translations adapt upstream
 [HA 304d92e](https://github.com/jhansche/ha-birdbuddy/tree/304d92e/custom_components/birdbuddy/translations)
 and add account reauthentication, polling options, Last Sync and Repairs.
 See the [release roadmap](roadmap-0.3.0.md) for remaining checks.
+
+## Network recovery and compatibility
+
+A 502 during sign-in or renewal does not establish bad credentials. Wait for
+the next scheduled update. The client shares a cooldown across callers and
+uses a fresh sign-in after an uncertain token rotation. Ordinary reads use
+bounded backoff and respect Retry-After. A rejected or interrupted write
+is never resent automatically. Reconcile the action in Bird Buddy first.
+
+Forms and services use Home Assistant's active schema class on 2025.1.4,
+2026.7.1 and 2026.12.3. Existing field requirements and ranges still apply.
+Keep stock 0.1.11 offline during rollback. See the
+[recovery checklist](diagnostics-and-restore.md#rollback-checklist).
 
 ## Using the service
 

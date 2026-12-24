@@ -16,6 +16,10 @@ Handle missing fields before comparing totals. Check `get_postcard_details`
 for an optional `moment` when displaying a postcard. Treat a missing highlight
 as an ordinary visit. Never infer a new sighting from a ranking.
 
+Before migrating, complete the [backup and rollback checklist](diagnostics-and-restore.md#rollback-checklist).
+Keep stock 0.1.11 disconnected during recovery. Ordinary polling can attempt
+a cloud write even with every collection automation disabled.
+
 ## Check targeting and sharing
 
 Select the account explicitly when a feeder is shared. Before identification
