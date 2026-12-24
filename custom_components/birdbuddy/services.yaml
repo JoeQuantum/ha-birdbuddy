@@ -263,3 +263,12 @@ get_account_insights:
           max: 100
           step: 1
           mode: box
+    highlight_limit:
+      name: Annual highlight limit
+      description: Only for yearly_review. Request 1 to 24 annual highlights from Bird Buddy. Defaults to 24. The local list limit also applies.
+      selector:
+        number:
+          min: 1
+          max: 24
+          step: 1
+          mode: box

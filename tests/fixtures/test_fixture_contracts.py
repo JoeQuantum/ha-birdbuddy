@@ -150,3 +150,22 @@ def test_schema_projection_and_inventory_share_a_source():
     )
     roots = {row["operation"] for row in inventory["operations"]}
     assert len(roots) == len(inventory["operations"]) == 167
+    types = projection["types"]
+    assert (
+        "mysteryVisitorVisitCount"
+        in types["YearInReviewForUserSpeciesVisitStats"]["fields"]
+    )
+    assert "mediaHighlights" in types["YearInReviewForUser"]["fields"]
+    assert "feedVersion" in types["Settings"]["fields"]
+    assert "video4kQualitySupported" in types["FeederForOwner"]["fields"]
+    for quality in ("FeederVideoQuality", "MediaVideoQuality"):
+        assert "K_4" in types[quality]["enum_values"]
+    assert {"PostcardMomentFirstSnow", "PostcardMomentFirstSquabble"} <= set(
+        types["PostcardMoment"]["possible_types"]
+    )
+    docs = {
+        ref
+        for row in inventory["operations"]
+        for ref in row.get("document_references", [])
+    }
+    assert len({ref for ref in docs if ref.startswith("insights.")}) == 8

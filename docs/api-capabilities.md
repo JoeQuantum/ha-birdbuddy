@@ -39,8 +39,10 @@ baseline; the implementation status below is the current development decision.
 Unauthenticated introspection on December 24 added 11 types, 29 input or
 output fields, seven enum values and three union memberships relative to
 November 13. The 167 root signatures and their deprecation states are unchanged.
-All 26 client documents and the offline media-policy query validated against
-the [snapshot](https://github.com/JoeQuantum/pybirdbuddy/blob/9ac4a2228af5875252e033ddf672429a36e789c3/tests/fixtures/schema-provenance.json).
+The December recheck matched the 0.2.0 snapshot byte for byte. All 26 core
+documents, eight optional queries and the offline media-policy query validated
+without deprecated selections against
+the [snapshot](https://github.com/JoeQuantum/pybirdbuddy/blob/e0159363d30b17e7d31c2509500fe9c10393270c/tests/fixtures/schema-provenance.json).
 The inventory lists their root references under `document_references`.
 
 Polling and historical backfill explicitly request `filter: {layout: FLAT}`.

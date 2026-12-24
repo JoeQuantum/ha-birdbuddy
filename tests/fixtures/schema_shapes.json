@@ -1,6 +1,6 @@
 {
   "source": "Unauthenticated public Bird Buddy GraphQL introspection",
-  "retrieved_at": "2026-12-24T17:22:32.231869+00:00",
+  "retrieved_at": "2026-12-24T17:43:33.051030+00:00",
   "source_sha256": "4dcaf536a05e90c53fcbd209de27b96752206663f2c8d5c6ae2c65bb3f851de0",
   "purpose": "Selected-response fixture shape validation, not permissions, required selections or live behavior",
   "types": {
@@ -1782,6 +1782,19 @@
         "TAKING_POSTCARDS"
       ]
     },
+    "FeederVideoQuality": {
+      "kind": "ENUM",
+      "fields": {},
+      "possible_types": [],
+      "enum_values": [
+        "K_2",
+        "K_2_ULTRA",
+        "K_4",
+        "P_720",
+        "P_1080",
+        "SLOW_MOTION"
+      ]
+    },
     "InferenceAdvancedReanalyzeAvailability": {
       "kind": "ENUM",
       "fields": {},
@@ -2447,6 +2460,17 @@
       "possible_types": [],
       "enum_values": []
     },
+    "MediaVideoQuality": {
+      "kind": "ENUM",
+      "fields": {},
+      "possible_types": [],
+      "enum_values": [
+        "K_2",
+        "K_2_ULTRA",
+        "K_4",
+        "SLOW_MOTION"
+      ]
+    },
     "PageInfo": {
       "kind": "OBJECT",
       "fields": {
@@ -2477,6 +2501,120 @@
           "kind": "SCALAR",
           "name": "String",
           "ofType": null
+        }
+      },
+      "possible_types": [],
+      "enum_values": []
+    },
+    "PostcardMoment": {
+      "kind": "UNION",
+      "fields": {},
+      "possible_types": [
+        "PostcardMomentChapterUnlocked",
+        "PostcardMomentFirstSnow",
+        "PostcardMomentFirstSquabble",
+        "PostcardMomentNewSpecies"
+      ],
+      "enum_values": []
+    },
+    "PostcardMomentFirstSnow": {
+      "kind": "OBJECT",
+      "fields": {
+        "highlightMedia": {
+          "kind": "INTERFACE",
+          "name": "Media",
+          "ofType": null
+        }
+      },
+      "possible_types": [],
+      "enum_values": []
+    },
+    "PostcardMomentFirstSquabble": {
+      "kind": "OBJECT",
+      "fields": {
+        "highlightMedia": {
+          "kind": "INTERFACE",
+          "name": "Media",
+          "ofType": null
+        },
+        "peckingOrder": {
+          "kind": "OBJECT",
+          "name": "PostcardMomentPeckingOrder",
+          "ofType": null
+        },
+        "species": {
+          "kind": "NON_NULL",
+          "name": null,
+          "ofType": {
+            "name": null,
+            "kind": "LIST",
+            "ofType": {
+              "name": null,
+              "kind": "NON_NULL",
+              "ofType": {
+                "name": "Species",
+                "kind": "INTERFACE",
+                "ofType": null
+              }
+            }
+          }
+        }
+      },
+      "possible_types": [],
+      "enum_values": []
+    },
+    "PostcardMomentHighlight": {
+      "kind": "INTERFACE",
+      "fields": {
+        "highlightMedia": {
+          "kind": "INTERFACE",
+          "name": "Media",
+          "ofType": null
+        }
+      },
+      "possible_types": [
+        "PostcardMomentFirstSnow",
+        "PostcardMomentFirstSquabble"
+      ],
+      "enum_values": []
+    },
+    "PostcardMomentPeckingOrder": {
+      "kind": "OBJECT",
+      "fields": {
+        "attribution": {
+          "kind": "NON_NULL",
+          "name": null,
+          "ofType": {
+            "name": "String",
+            "kind": "SCALAR",
+            "ofType": null
+          }
+        },
+        "isNearby": {
+          "kind": "NON_NULL",
+          "name": null,
+          "ofType": {
+            "name": "Boolean",
+            "kind": "SCALAR",
+            "ofType": null
+          }
+        },
+        "species": {
+          "kind": "NON_NULL",
+          "name": null,
+          "ofType": {
+            "name": null,
+            "kind": "LIST",
+            "ofType": {
+              "name": null,
+              "kind": "NON_NULL",
+              "ofType": {
+                "name": "Species",
+                "kind": "INTERFACE",
+                "ofType": null
+              }
+            }
+          }
         }
       },
       "possible_types": [],
@@ -3007,6 +3145,190 @@
           "ofType": {
             "name": "SignInType",
             "kind": "ENUM",
+            "ofType": null
+          }
+        }
+      },
+      "possible_types": [],
+      "enum_values": []
+    },
+    "YearInReviewForUser": {
+      "kind": "OBJECT",
+      "fields": {
+        "accountInfo": {
+          "kind": "NON_NULL",
+          "name": null,
+          "ofType": {
+            "name": "YearInReviewForUserAccountInfo",
+            "kind": "OBJECT",
+            "ofType": null
+          }
+        },
+        "dailyVisitStats": {
+          "kind": "NON_NULL",
+          "name": null,
+          "ofType": {
+            "name": "YearInReviewForUserDailyVisitStats",
+            "kind": "OBJECT",
+            "ofType": null
+          }
+        },
+        "generalVisitStats": {
+          "kind": "NON_NULL",
+          "name": null,
+          "ofType": {
+            "name": "YearInReviewForUserGeneralVisitStats",
+            "kind": "OBJECT",
+            "ofType": null
+          }
+        },
+        "mediaHighlights": {
+          "kind": "NON_NULL",
+          "name": null,
+          "ofType": {
+            "name": null,
+            "kind": "LIST",
+            "ofType": {
+              "name": null,
+              "kind": "NON_NULL",
+              "ofType": {
+                "name": "Media",
+                "kind": "INTERFACE",
+                "ofType": null
+              }
+            }
+          }
+        },
+        "monthlyVisitStats": {
+          "kind": "NON_NULL",
+          "name": null,
+          "ofType": {
+            "name": "YearInReviewForUserMonthlyVisitStats",
+            "kind": "OBJECT",
+            "ofType": null
+          }
+        },
+        "namedBirdVisitStats": {
+          "kind": "OBJECT",
+          "name": "YearInReviewForUserNamedBirdVisitStats",
+          "ofType": null
+        },
+        "otherAnimalVisitStats": {
+          "kind": "OBJECT",
+          "name": "YearInReviewForUserOtherAnimalVisitStats",
+          "ofType": null
+        },
+        "rareGuestVisitStats": {
+          "kind": "OBJECT",
+          "name": "YearInReviewForUserRareGuestVisitStats",
+          "ofType": null
+        },
+        "speciesVisitStats": {
+          "kind": "NON_NULL",
+          "name": null,
+          "ofType": {
+            "name": "YearInReviewForUserSpeciesVisitStats",
+            "kind": "OBJECT",
+            "ofType": null
+          }
+        },
+        "year": {
+          "kind": "NON_NULL",
+          "name": null,
+          "ofType": {
+            "name": "Int",
+            "kind": "SCALAR",
+            "ofType": null
+          }
+        }
+      },
+      "possible_types": [],
+      "enum_values": []
+    },
+    "YearInReviewForUserAccountInfo": {
+      "kind": "OBJECT",
+      "fields": {
+        "isPremium": {
+          "kind": "NON_NULL",
+          "name": null,
+          "ofType": {
+            "name": "Boolean",
+            "kind": "SCALAR",
+            "ofType": null
+          }
+        }
+      },
+      "possible_types": [],
+      "enum_values": []
+    },
+    "YearInReviewForUserMysteryVisitor": {
+      "kind": "OBJECT",
+      "fields": {
+        "medias": {
+          "kind": "NON_NULL",
+          "name": null,
+          "ofType": {
+            "name": null,
+            "kind": "LIST",
+            "ofType": {
+              "name": null,
+              "kind": "NON_NULL",
+              "ofType": {
+                "name": "Media",
+                "kind": "INTERFACE",
+                "ofType": null
+              }
+            }
+          }
+        }
+      },
+      "possible_types": [],
+      "enum_values": []
+    },
+    "YearInReviewForUserSpeciesVisitStats": {
+      "kind": "OBJECT",
+      "fields": {
+        "distinctSpecies": {
+          "kind": "NON_NULL",
+          "name": null,
+          "ofType": {
+            "name": null,
+            "kind": "LIST",
+            "ofType": {
+              "name": null,
+              "kind": "NON_NULL",
+              "ofType": {
+                "name": "YearInReviewForUserSpeciesVisit",
+                "kind": "OBJECT",
+                "ofType": null
+              }
+            }
+          }
+        },
+        "distinctSpeciesPercentile": {
+          "kind": "NON_NULL",
+          "name": null,
+          "ofType": {
+            "name": "Int",
+            "kind": "SCALAR",
+            "ofType": null
+          }
+        },
+        "mysteryVisitor": {
+          "kind": "NON_NULL",
+          "name": null,
+          "ofType": {
+            "name": "YearInReviewForUserMysteryVisitor",
+            "kind": "OBJECT",
+            "ofType": null
+          }
+        },
+        "mysteryVisitorVisitCount": {
+          "kind": "NON_NULL",
+          "name": null,
+          "ofType": {
+            "name": "Int",
+            "kind": "SCALAR",
             "ofType": null
           }
         }

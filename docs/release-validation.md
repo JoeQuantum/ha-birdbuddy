@@ -1,4 +1,32 @@
-# Core 0.2.0 release validation
+# Bird Buddy release validation
+
+## December 24, 2026 optional 0.3.0 refresh
+
+All four isolated HA environments installed client
+`e0159363d30b17e7d31c2509500fe9c10393270c` from Git. The manifest,
+requirements and installed revision agree. Dependency checks passed.
+
+| HA runtime | Python | Full suite | Component coverage |
+| --- | --- | ---: | ---: |
+| 2025.1.4 | 3.12.13 | 651 passed | 95% |
+| 2026.7.1 | 3.14.4 | 651 passed | 95% |
+| 2026.12.3 | 3.14.4 | 651 passed | 95% |
+
+The current runtime emitted 13 dependency warnings. Ruff, formatting,
+Pyright and an independent harness-free smoke test passed. All 25 modules
+imported and the empty YAML configuration validated. Tests included upgrade,
+unload and restart recovery, mixed media, isolation between accounts and
+feeders, failure recovery, partial annual results and translation parity.
+
+The client passed 541 tests on each of Python 3.10.20 and 3.14.4 from
+source and again from installed wheels. Source coverage was 93%. Wheel and
+source distribution contents and Twine checks passed. All 35 GraphQL
+documents validated against the public schema without deprecated selections.
+The schema recheck used unauthenticated introspection. No live accounts,
+physical devices or household backups were used for this refresh.
+
+See the [optional roadmap](roadmap-0.3.0.md) for outstanding release checks.
+The core results and earlier development canary below are historical evidence.
 
 ## December 24, 2026 core refresh
 

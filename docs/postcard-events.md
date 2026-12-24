@@ -31,6 +31,16 @@ Each media object contains `id`, `kind`, `created_at`, `content_url`, and
 still has its video in `medias`; it does not become an empty image result.
 All timestamps that are available are ISO 8601 UTC strings.
 
+## Optional moment in postcard details
+
+The response from `birdbuddy.get_postcard_details` may include `moment`.
+For `PostcardMomentFirstSnow` or `PostcardMomentFirstSquabble`,
+`highlight_media_id` identifies a selected asset and can be null after
+deletion. A squabble may include `species` and a nullable `pecking_order`.
+Keep the supplied order, attribution and `is_nearby` flag together.
+An unfamiliar type returns its `kind` alone. Routine events omit this
+metadata so ranking lists cannot crowd out media or alter visitor history.
+
 ## Size and complete details
 
 Home Assistant 2025.1.4, 2026.7.1, and 2026.12.3 recorder each limit encoded

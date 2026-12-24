@@ -396,6 +396,14 @@
       "schema_only_is_runtime_validation": false,
       "document_references": [
         "feeder.FIRMWARE_STATE",
+        "insights.FEEDER_REPORT",
+        "insights.HARDWARE",
+        "insights.NAMED_BIRDS",
+        "insights.PREFERENCES",
+        "insights.REMOTE_CONNECTIONS",
+        "insights.SPECIES",
+        "insights.WEEKLY",
+        "insights.YEARLY",
         "me.COLLECTIONS",
         "me.FEED",
         "me.ME"
@@ -648,7 +656,10 @@
       "rationale": "Species identity/search/reference data is optional; no new classifier or recognition guarantee is implied.",
       "server_deprecated": false,
       "client_status": "unwrapped",
-      "schema_only_is_runtime_validation": false
+      "schema_only_is_runtime_validation": false,
+      "document_references": [
+        "insights.SPECIES"
+      ]
     },
     {
       "operation": "Query.speciesByIds",
@@ -700,7 +711,10 @@
       "rationale": "Validate explicit account/feeder periods, quotas and unavailable cases before low-frequency analytics.",
       "server_deprecated": false,
       "client_status": "unwrapped",
-      "schema_only_is_runtime_validation": false
+      "schema_only_is_runtime_validation": false,
+      "document_references": [
+        "insights.FEEDER_REPORT"
+      ]
     },
     {
       "operation": "Query.weeklyRecapForUser",
@@ -713,7 +727,10 @@
       "rationale": "Validate explicit account/feeder periods, quotas and unavailable cases before low-frequency analytics.",
       "server_deprecated": false,
       "client_status": "unwrapped",
-      "schema_only_is_runtime_validation": false
+      "schema_only_is_runtime_validation": false,
+      "document_references": [
+        "insights.WEEKLY"
+      ]
     },
     {
       "operation": "Query.yearInReviewForUser",
@@ -726,7 +743,10 @@
       "rationale": "Validate explicit account/feeder periods, quotas and unavailable cases before low-frequency analytics.",
       "server_deprecated": false,
       "client_status": "unwrapped",
-      "schema_only_is_runtime_validation": false
+      "schema_only_is_runtime_validation": false,
+      "document_references": [
+        "insights.YEARLY"
+      ]
     },
     {
       "operation": "Mutation.alexaAuthCode",

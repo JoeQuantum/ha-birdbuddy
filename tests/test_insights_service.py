@@ -109,6 +109,8 @@ async def test_each_kind_routes_only_compatible_parameters(
         method.assert_awaited_once_with("species-a")
     elif kind == "feeder_report":
         method.assert_awaited_once_with(feeder_id=None, start=None, end=None, limit=12)
+    elif kind == "yearly_review":
+        method.assert_awaited_once_with(limit=12, highlight_limit=24)
     else:
         method.assert_awaited_once_with(limit=12)
     for other in set(INSIGHT_KINDS) - {kind}:
@@ -130,6 +132,11 @@ async def test_each_kind_routes_only_compatible_parameters(
         {"kind": "named_birds", "userId": "foreign"},
         {"kind": "named_birds", "device_id": "device-a"},
         {"kind": "hardware", "limit": True},
+        {"kind": "weekly_recap", "highlight_limit": 12},
+        {"kind": "yearly_review", "highlight_limit": 0},
+        {"kind": "yearly_review", "highlight_limit": True},
+        {"kind": "yearly_review", "highlight_limit": 25},
+        {"kind": "yearly_review", "highlight_limit": "12"},
         {"kind": "hardware", "limit": "50"},
         {"kind": "hardware", "limit": 0},
         {"kind": "hardware", "limit": 101},
@@ -583,3 +590,81 @@ async def test_inconsistent_sdk_response_is_not_returned(
     with pytest.raises(HomeAssistantError) as error:
         await call(hass, {"kind": "hardware"})
     assert "do-not-return" not in str(error.value)
+
+
+@pytest.mark.parametrize("limit", [1, 24])
+async def test_annual_highlights_use_real_client_and_remain_read_only(
+    hass, accounts_factory, limit
+):
+    account = accounts_factory()
+    await account.poll()
+    account.client._make_request.side_effect = None
+    account.client._make_request.return_value = {
+        "me": {"user": {"id": "account-a"}},
+        "yearInReviewForUser": {
+            "__typename": "YearInReviewForUserSuccess",
+            "data": {
+                "year": 2026,
+                "accountInfo": {"isPremium": False},
+                "mediaHighlights": [],
+                "speciesVisitStats": {
+                    "mysteryVisitorVisitCount": 0,
+                    "mysteryVisitor": {"medias": []},
+                },
+            },
+        },
+    }
+    data = {"kind": "yearly_review", "highlight_limit": limit}
+    result = await call(hass, data)
+    assert result["status"] == "available"
+    assert result["complete"] is False
+    assert result["data"]["accountInfo"]["isPremium"] is False
+    assert result["data"]["mediaHighlights"] == []
+    assert result["data"]["speciesVisitStats"]["mysteryVisitorVisitCount"] == 0
+    assert result == await call(hass, data)
+    account.client._make_request.assert_awaited_once()
+    kwargs = account.client._make_request.call_args.kwargs
+    assert kwargs["variables"] == {"userId": "account-a", "highlightLimit": limit}
+    assert "mediaHighlights(limit: $highlightLimit)" in kwargs["query"]
+    account.assert_no_mutations()
+
+
+async def test_same_period_on_two_feeders_recovers_independently(
+    hass, accounts_factory
+):
+    account = accounts_factory(feeders=("feeder-a", "feeder-b"))
+    await account.poll()
+    requests = []
+
+    async def read(*, query, variables):
+        feeder = variables["feederId"]
+        requests.append(feeder)
+        if feeder == "feeder-b" and requests.count(feeder) == 1:
+            raise GraphqlError({"message": "temporary"})
+        return {
+            "me": {"user": {"id": "account-a"}},
+            "userFeederReport": {
+                "userId": "account-a",
+                "feederIds": [feeder],
+                "visitAggregateMetrics": {
+                    "totalNumberOfVisits": 0 if feeder == "feeder-b" else 4
+                },
+            },
+        }
+
+    account.client._make_request.side_effect = read
+    first = {
+        "kind": "feeder_report",
+        "feeder_id": "feeder-a",
+        "start": "2026-01-01T00:00:00Z",
+        "end": "2026-01-02T00:00:00Z",
+    }
+    second = first | {"feeder_id": "feeder-b"}
+    cached = await call(hass, first)
+    with pytest.raises(HomeAssistantError, match="GraphqlError"):
+        await call(hass, second)
+    assert await call(hass, first) == cached
+    recovered = await call(hass, second)
+    assert recovered["data"]["visitAggregateMetrics"]["totalNumberOfVisits"] == 0
+    assert requests == ["feeder-a", "feeder-b", "feeder-b"]
+    account.assert_no_mutations()

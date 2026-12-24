@@ -5,6 +5,22 @@ It adds `birdbuddy.get_account_insights`, a response-only action with eight
 explicit resources: hardware, preferences, species, named birds, weekly recap,
 yearly review, feeder report and remote connection metadata.
 
+## December 24 update
+
+This draft includes the core privacy and delivery fixes through HA 47de8a7.
+The client is pinned to `e0159363d30b17e7d31c2509500fe9c10393270c`.
+Annual reviews now expose the premium flag, highlights, mystery count and
+fallback media. Hardware includes the feed version and owner 4K capability.
+Postcard detail can include first snow or first squabble with an optional
+ranking. Polling, event sizes and collection policy keep their core contracts.
+
+Basque, Spanish and Turkish translations adapt upstream
+[HA 304d92e](https://github.com/jhansche/ha-birdbuddy/tree/304d92e/custom_components/birdbuddy/translations)
+and add account reauthentication, polling options, Last Sync and Repairs.
+See the [release roadmap](roadmap-0.3.0.md) for remaining checks.
+
+## Using the service
+
 Select an account and resource when calling the action. Ordinary feeder polling
 does not request these resources. The adapter is created lazily, checks account
 identity before and after reads, and uses bounded account/language-scoped caches.
@@ -37,8 +53,8 @@ rules. Existing event/action compatibility aliases remain available through 0.3,
 with removal planned for 0.4. Smart Energy writes, camera controls, push delivery
 and camera sessions retain their [evidence gates](api-capabilities.md).
 
-Repository validation uses the schema captured on 2026-11-13 and synthetic
-fixtures. A temporary HA 2026.11.1 instance also passed Marketplace installation,
+Repository validation uses the schema captured on 2026-12-24 and synthetic
+fixtures. An earlier revision on a temporary HA 2026.11.1 instance passed Marketplace installation,
 upgrade from the core candidate, lifecycle, read-only insight and token-renewal
 checks. See [release validation](release-validation.md) for exact revisions and
 scope. Existing-home upgrade, physical actions and vendor report-limit gates

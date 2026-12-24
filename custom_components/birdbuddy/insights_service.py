@@ -2,7 +2,7 @@
 
 from collections.abc import Mapping
 from dataclasses import dataclass
-from datetime import datetime, timedelta
+from datetime import UTC, datetime, timedelta
 from typing import Any
 
 from birdbuddy.exceptions import AuthenticationFailedError
@@ -47,6 +47,7 @@ class InsightRequest:
     start: datetime | None
     end: datetime | None
     limit: int
+    highlight_limit: int
 
 
 def _identifier(data: Mapping[str, Any], name: str) -> str | None:
@@ -89,6 +90,7 @@ def validate_insight_request(data: Mapping[str, Any]) -> InsightRequest:
         "start",
         "end",
         "limit",
+        "highlight_limit",
     }
     if set(data).difference(allowed):
         raise ServiceValidationError("Unsupported account-insight parameter")
@@ -109,12 +111,18 @@ def validate_insight_request(data: Mapping[str, Any]) -> InsightRequest:
     limit = data.get("limit", 50)
     if type(limit) is not int or not 1 <= limit <= 100:
         raise ServiceValidationError("limit must be an integer from 1 to 100")
+    if kind != "yearly_review" and "highlight_limit" in data:
+        raise ServiceValidationError("highlight_limit is only valid for yearly_review")
+    highlight_limit = data.get("highlight_limit", 24)
+    if type(highlight_limit) is not int or not 1 <= highlight_limit <= 24:
+        raise ServiceValidationError("highlight_limit must be an integer from 1 to 24")
     start = end = None
     if "start" in data or "end" in data:
         if "start" not in data or "end" not in data:
             raise ServiceValidationError("start and end must be supplied together")
         start, end = _datetime(data["start"]), _datetime(data["end"])
-        if not timedelta(0) < end - start <= timedelta(days=366):
+        duration = end.astimezone(UTC) - start.astimezone(UTC)
+        if not timedelta(0) < duration <= timedelta(days=366):
             raise ServiceValidationError(
                 "Report range must be positive and at most 366 days"
             )
@@ -127,6 +135,7 @@ def validate_insight_request(data: Mapping[str, Any]) -> InsightRequest:
         start,
         end,
         limit,
+        highlight_limit,
     )
 
 
@@ -155,12 +164,15 @@ async def _read(adapter: AccountInsights, request: InsightRequest) -> dict[str, 
             end=request.end,
             limit=request.limit,
         )
+    if request.kind == "yearly_review":
+        return await adapter.yearly_review(
+            limit=request.limit, highlight_limit=request.highlight_limit
+        )
     readers = {
         "hardware": adapter.hardware,
         "preferences": adapter.preferences,
         "named_birds": adapter.named_birds,
         "weekly_recap": adapter.weekly_recap,
-        "yearly_review": adapter.yearly_review,
         "remote_connections": adapter.remote_connections,
     }
     return await readers[request.kind](limit=request.limit)

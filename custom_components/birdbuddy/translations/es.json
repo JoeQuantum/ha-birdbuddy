@@ -1,0 +1,117 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Introduce tus credenciales de inicio de sesión de Bird Buddy",
+        "data": {
+          "email": "Correo electrónico",
+          "password": "Contraseña"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Volver a autenticar Bird Buddy",
+        "description": "Introduce las credenciales de la misma cuenta de Bird Buddy.",
+        "data": {
+          "email": "Correo electrónico",
+          "password": "Contraseña"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "No se ha podido conectar",
+      "invalid_auth": "Autenticación no válida",
+      "unknown": "Se ha producido un error desconocido.",
+      "wrong_account": "Estas credenciales pertenecen a otra cuenta de Bird Buddy.",
+      "social_auth_unsupported": "Esta cuenta requiere iniciar sesión con una red social. La integración no admite ese método."
+    },
+    "abort": {
+      "already_configured": "Esta cuenta ya está configurada.",
+      "reauth_successful": "Se ha vuelto a autenticar la cuenta correctamente."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Opciones de Bird Buddy",
+        "data": {
+          "polling_interval": "Intervalo de consulta (minutos)"
+        },
+        "data_description": {
+          "polling_interval": "Consulta la cuenta cada 1 a 20 minutos. El intervalo predeterminado es de 10 minutos. El procesamiento de postales puede fallar aunque se sigan recibiendo datos del comedero."
+        }
+      }
+    }
+  },
+  "entity": {
+    "select": {
+      "power_profile": {
+        "state": {
+          "frenzy_mode": "Modo frenesí",
+          "standard_mode": "Modo estándar",
+          "power_saver_mode": "Modo de ahorro de energía",
+          "ultra_frenzy_mode": "Modo ultrafrenesí"
+        }
+      },
+      "metric_state": {
+        "state": {
+          "low": "Bajo",
+          "medium": "Medio",
+          "high": "Alto"
+        }
+      }
+    },
+    "sensor": {
+      "last_sync": {
+        "name": "Última sincronización"
+      },
+      "feeder_state": {
+        "state": {
+          "deep_sleep": "En reposo",
+          "firmware_update": "Actualizando firmware",
+          "factory_reset": "Restablecido a valores de fábrica",
+          "offline": "Sin conexión",
+          "off_grid": "Fuera de la red",
+          "online": "En línea",
+          "out_of_feeder": "Fuera del comedero",
+          "pending_factory_reset": "Restablecimiento de fábrica pendiente",
+          "pending_removal": "Pendiente de eliminación",
+          "ready_to_stream": "Listo",
+          "streaming": "Transmitiendo",
+          "taking_postcards": "Tomando postales",
+          "unknown": "Desconocido"
+        }
+      },
+      "metric_state": {
+        "state": {
+          "low": "Bajo",
+          "medium": "Medio",
+          "high": "Alto"
+        }
+      }
+    },
+    "switch": {
+      "audio_enabled": {
+        "name": "Audio activado"
+      }
+    }
+  },
+  "device_automation": {
+    "trigger_type": {
+      "new_postcard": "Hay una nueva postal lista"
+    }
+  },
+  "issues": {
+    "legacy_postcard_contract": {
+      "title": "Actualiza las automatizaciones de postales de Bird Buddy",
+      "description": "Ya no se emite el evento de postales con el token del informe. Usa birdbuddy_new_postcard y postcard_id. Las opciones anteriores de estrategia, confianza y avistamiento no tienen equivalentes verificados. Revisa la política de colección y elige selection_policy: server de forma explícita. Tus automatizaciones no se han modificado."
+    },
+    "deprecated_postcard_aliases": {
+      "title": "Actualiza los nombres de los campos de las acciones de Bird Buddy",
+      "description": "Sustituye postcard.id por postcard_id y share_media por share. Los nombres anteriores seguirán disponibles en las versiones 0.2 y 0.3 y está previsto eliminarlos en {removal_version}. Indica siempre selection_policy: server."
+    },
+    "postcard_intake": {
+      "title": "Revisa la entrega de postales de Bird Buddy",
+      "description": "Se ha producido el error {error_type} al procesar las postales. El comedero puede seguir enviando datos. Consulta el diagnóstico y la documentación sobre el almacenamiento de eventos antes de reintentar eventos fallidos o acciones de colección de resultado incierto. Las acciones de resultado incierto nunca se repiten automáticamente."
+    }
+  }
+}

@@ -27,7 +27,7 @@ Authentication failures start the selected account’s reauthentication flow.
 | `species` | Stable species ID, localized/scientific name, taxonomy, icon and selected exact-species name flags | Required `species_id`; omit `limit` | 24 hours |
 | `named_birds` | Individual IDs/nicknames, recognition state, relationship/personality, species, vendor visit statistics and sample thumbnails | Optional `limit` | 15 minutes |
 | `weekly_recap` | Vendor-selected ISO week/year, visit/observation counts, daily/feeder/species summaries, mystery visits and streaks | Optional `limit` | 1 hour |
-| `yearly_review` | Vendor-selected year, counts/percentiles, monthly/species and individual-bird summaries | Optional `limit` | 1 hour |
+| `yearly_review` | Vendor-selected year, counts/percentiles, monthly/species and individual-bird summaries, mystery visits and highlights | Optional `limit`, `highlight_limit` | 1 hour |
 | `feeder_report` | Account or selected feeder report, authoritative period and visit metrics | Optional `feeder_id`, paired `start`/`end`, `limit` | 1 hour |
 | `remote_connections` | Expiring remote connection metadata, tier/type and connected/unlocked flags | Optional `limit` | 5 minutes |
 
@@ -36,6 +36,39 @@ selected nested lists locally; these API fields offer no page cursor. Explicit
 `limit` is rejected for a single-species lookup. Unused parameters are rejected:
 `species_id` is only for `species`; `feeder_id`, `start`, and `end` are only for
 `feeder_report`. There is no device selector or arbitrary user-ID input.
+
+### Annual highlights and counts
+
+```yaml
+- action: birdbuddy.get_account_insights
+  data:
+    kind: yearly_review
+    config_entry_id: YOUR_BIRD_BUDDY_CONFIG_ENTRY_ID
+    highlight_limit: 6
+  response_variable: birdbuddy_year
+```
+
+Only `yearly_review` accepts `highlight_limit`, an integer from 1 to 24.
+The server defaults to 24. This parameter selects the maximum number of
+`data.mediaHighlights` and participates in the cache key. The local `limit`
+can truncate that result further. Check `complete` and `truncated_fields`.
+
+Read `data.accountInfo.isPremium` as returned. In `data.speciesVisitStats`,
+`mysteryVisitorVisitCount` already contributes to `generalVisitStats.totalVisits`.
+Adding it again double-counts visits. Unknowns are excluded from distinct species.
+`mysteryVisitor.medias` may contain recent fallback photos or a cover from another
+year. Retain their original dates. An empty list, missing field, zero count,
+unavailable report and failed request each carry different information.
+
+### Feed and camera metadata
+
+`hardware` returns `data.settings.feedVersion`. A premium inbox can group
+postcards, but intake and backfill continue requesting a flat feed. Only owner
+records can supply `video4kQualitySupported`. Treat this boolean separately
+from the selected `videoQuality`, including `K_4`. Unknown enum values remain
+visible. No camera control or subscription entitlement is inferred.
+
+### Feeder report boundaries
 
 A feeder report’s date range must supply both timezone-aware ISO datetimes, with
 end later than start and at most 366 days apart. That local limit does not promise
@@ -134,7 +167,7 @@ this ID comparison. The filter only controls this automation's notification; it
 does not discard a postcard, change global ignored-species preferences or promise
 that the vendor recognizes every squirrel or other visitor correctly.
 
-The queries validate against the schema captured on 2026-11-13. Repository tests
+The queries validate against the schema captured on 2026-12-24. Repository tests
 use synthetic fixtures and mocked requests, including report failures and
 capability enums. These offline checks do not establish account entitlement,
 physical hardware behavior, report retention, or current availability. Standalone

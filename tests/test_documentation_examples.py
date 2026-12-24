@@ -100,7 +100,7 @@ def _leaves(data, prefix=""):
     return result
 
 
-@pytest.mark.parametrize("language", ["en", "de", "nl", "sv"])
+@pytest.mark.parametrize("language", ["en", "de", "nl", "sv", "es", "eu", "tr"])
 def test_translations_cover_every_shipped_key_and_preserve_placeholders(language):
     root = ROOT / "custom_components/birdbuddy"
     canonical = _leaves(json.loads((root / "strings.json").read_text()))

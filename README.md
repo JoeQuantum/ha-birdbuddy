@@ -221,6 +221,9 @@ collect or share automatically.
 running state, species/preferences, named birds, vendor analytics and remote
 connection metadata. Choose a resource and account explicitly. It uses bounded
 caches and makes no additional background polls or changes to your account.
+Use `yearly_review` with `highlight_limit` from 1 to 24 for annual highlights.
+The annual total includes mystery visits. Snow and squabble metadata is
+available separately through `birdbuddy.get_postcard_details`.
 Read the [resource and response contract](docs/account-insights.md) for examples,
 limits and unavailable results. These queries are schema- and fixture-tested;
 live account availability and device support remain unverified.
