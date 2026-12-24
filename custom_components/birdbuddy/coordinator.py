@@ -401,6 +401,41 @@ class BirdBuddyDataUpdateCoordinator(DataUpdateCoordinator[BirdBuddy]):
                 "Postcard does not identify the selected feeder"
             )
 
+    def _verify_postcard_access(self, visit: Visit, *, share: bool) -> None:
+        """Require current membership and an explicit feeder on the detail read."""
+        self.verify_account_identity()
+        raw = visit.raw
+        feeder = raw.get("feeder")
+        role = feeder.get("__typename") if isinstance(feeder, dict) else None
+        current = self.client.feeders.get(visit.feeder_id or "")
+        if (
+            visit.attribution != "feeder"
+            or role not in ("FeederForOwner", "FeederForMember")
+            or current is None
+            or current.get("__typename") != role
+        ):
+            raise ServiceValidationError(
+                "Postcard requires a matching active feeder membership"
+            )
+        if share and raw.get("canBeShared") is not True:
+            raise ServiceValidationError("Postcard sharing permission is unavailable")
+
+    async def _begin_postcard_action(
+        self, visit: Visit, item_id: str, intent: dict[str, Any]
+    ) -> None:
+        """Do not issue a write if access changes while persisting its intent."""
+        intake = self._require_intake()
+        share = intent.get("share", False)
+        self._verify_postcard_access(visit, share=share)
+        await intake.async_begin_action(item_id, intent)
+        try:
+            self._verify_postcard_access(visit, share=share)
+        except (AuthenticationFailedError, ServiceValidationError) as err:
+            await intake.async_finish_action(
+                item_id, "failed", error_type=type(err).__name__
+            )
+            raise
+
     async def _finish_failed_action(
         self, item_id: str, err: BaseException, *, compound: bool = False
     ) -> None:
@@ -448,7 +483,8 @@ class BirdBuddyDataUpdateCoordinator(DataUpdateCoordinator[BirdBuddy]):
                 self.validate_visit_target(visit.feeder_id, asdict(request))
                 if visit.kind != "FeedItemNewPostcard":
                     raise ServiceValidationError("Only a new postcard can be collected")
-                await intake.async_begin_action(
+                await self._begin_postcard_action(
+                    visit,
                     request.postcard_id,
                     {
                         "operation": "collect",
@@ -457,10 +493,24 @@ class BirdBuddyDataUpdateCoordinator(DataUpdateCoordinator[BirdBuddy]):
                     },
                 )
                 try:
+                    if request.identify:
+                        # Inference is a separate write. Its response lacks sharing
+                        # permission, so obtain a new detail before collection.
+                        await self.client.identify_postcard(request.postcard_id)
+                        self.verify_account_identity()
+                        latest = await self.client.get_feed_item(request.postcard_id)
+                        if (
+                            latest.kind != visit.kind
+                            or latest.feeder_id != visit.feeder_id
+                        ):
+                            raise ServiceValidationError(
+                                "Postcard changed after identification"
+                            )
+                        self._verify_postcard_access(latest, share=request.share)
                     result = await self.client.collect_postcard(
                         request.postcard_id,
                         share=request.share,
-                        identify=request.identify,
+                        identify=False,
                     )
                     self.verify_account_identity()
                     if result.receipt is None:
@@ -518,7 +568,9 @@ class BirdBuddyDataUpdateCoordinator(DataUpdateCoordinator[BirdBuddy]):
                     raise ServiceValidationError(
                         "Only a new postcard can be identified"
                     )
-                await intake.async_begin_action(item_id, {"operation": "identify"})
+                await self._begin_postcard_action(
+                    visit, item_id, {"operation": "identify"}
+                )
                 try:
                     result = await self.client.identify_postcard(item_id)
                     self.verify_account_identity()

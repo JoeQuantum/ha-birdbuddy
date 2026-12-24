@@ -98,6 +98,8 @@ def test_declared_minimum_and_development_python_match_targets() -> None:
         target = TARGETS[name]
         pin = _requirements(target["requirements"])[target["harness_distribution"]]
         assert str(pin.specifier) == f"=={target['harness']}"
+        if name == "current":
+            assert "bluetooth" in pin.extras
     current = TARGETS["current_smoke"]
     smoke = _requirements(current["requirements"])
     assert str(smoke["homeassistant"].specifier) == f"=={current['homeassistant']}"

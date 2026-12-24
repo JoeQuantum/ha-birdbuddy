@@ -2,7 +2,7 @@
 
 # Official HA-owned harness, matched exactly to the current runtime.
 # Do not co-install pytest-homeassistant-custom-component in this environment.
-pytest-homeassistant==2026.11.1
+pytest-homeassistant[bluetooth]==2026.12.3
 
 # Helpers used by this repository, no longer supplied by the old harness.
 pytest-cov==7.1.0

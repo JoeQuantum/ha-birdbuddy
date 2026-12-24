@@ -2,4 +2,4 @@
 
 # Exact current-runtime import smoke test; intentionally no HA test harness.
 # Passing this lane is not equivalent to the full integration test suite.
-homeassistant==2026.11.1
+homeassistant==2026.12.3

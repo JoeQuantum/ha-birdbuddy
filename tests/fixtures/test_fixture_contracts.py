@@ -1,6 +1,7 @@
 """Guard the reusable data corpus, without asserting broken runtime behavior."""
 
 import json
+from pathlib import Path
 
 import pytest
 
@@ -132,3 +133,20 @@ def test_privacy_guard_detects_unreviewed_credentials_and_external_urls():
         {"accessToken": "dummy", "contentUrl": "https://cdn.example.com/a"}
     )
     assert len(errors) == 2
+
+
+def test_schema_projection_and_inventory_share_a_source():
+    fixtures = Path(__file__).parent
+    projection = json.loads((fixtures / "schema_shapes.json").read_text())
+    inventory = json.loads(
+        (fixtures.parents[1] / "docs/api-operation-dispositions.json").read_text()
+    )
+    assert projection["source_sha256"] == inventory["catalog_schema_sha256"]
+    assert projection["retrieved_at"] == _MANIFEST["schema_retrieved_at"]
+    assert projection["retrieved_at"][:10] == inventory["review_date"]
+    assert "FLAT" in projection["types"]["FeedLayout"]["enum_values"]
+    assert (
+        "FeedItemPostcardGroup" in projection["types"]["AnyFeedItem"]["possible_types"]
+    )
+    roots = {row["operation"] for row in inventory["operations"]}
+    assert len(roots) == len(inventory["operations"]) == 167

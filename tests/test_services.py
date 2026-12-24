@@ -281,6 +281,9 @@ async def test_action_failure_records_uncertainty_without_replay(
 ):
     account = accounts_factory(snapshot=[card()])
     await account.poll()
+    if identify:
+        account.client.identify_postcard.side_effect = None
+        account.client.identify_postcard.return_value = PostcardAnalysis(card())
     account.client.collect_postcard.side_effect = error
     with pytest.raises(HomeAssistantError):
         await call(hass, "collect_postcard", request(account, identify=identify))
@@ -537,3 +540,111 @@ async def test_uninitialized_intake_refuses_actions_before_cloud_access(
         await call(hass, "collect_postcard", request(account))
     account.client.get_feed_item.assert_not_called()
     account.assert_no_mutations()
+
+
+@pytest.mark.parametrize("service", ["collect_postcard", "identify_postcard"])
+@pytest.mark.parametrize("change", ["removed", "pending", "role_changed", "url_only"])
+async def test_actions_require_current_matching_membership(
+    hass, accounts_factory, service, change
+):
+    raw = card()
+    account = accounts_factory(snapshot=[raw])
+    await account.poll()
+    if change == "removed":
+        account.client._feeders.clear()
+    elif change == "pending":
+        raw["feeder"]["__typename"] = "FeederForMemberPending"
+    elif change == "role_changed":
+        raw["feeder"]["__typename"] = "FeederForMember"
+    else:
+        raw["feeder"] = None
+    data = (
+        request(account) if service == "collect_postcard" else {"postcard_id": "card-a"}
+    )
+    with pytest.raises(ServiceValidationError):
+        await call(hass, service, data)
+    assert not stored(account)["actions"]
+    account.assert_no_mutations()
+
+
+@pytest.mark.parametrize("permission", [None, False, "true", 1])
+async def test_sharing_requires_positive_boolean_permission(
+    hass, accounts_factory, permission
+):
+    account = accounts_factory(snapshot=[dict(card(), canBeShared=permission)])
+    await account.poll()
+    with pytest.raises(ServiceValidationError, match="sharing permission"):
+        await call(hass, "collect_postcard", request(account, share=True))
+    assert not stored(account)["actions"]
+    account.assert_no_mutations()
+
+
+async def test_membership_lost_during_persistence_blocks_send(hass, accounts_factory):
+    account = accounts_factory(snapshot=[card()])
+    await account.poll()
+    intake = account.coordinator.intake
+    begin = intake.async_begin_action
+
+    async def revoke(*args, **kwargs):
+        await begin(*args, **kwargs)
+        account.client._feeders.clear()
+
+    with patch.object(intake, "async_begin_action", side_effect=revoke):
+        with pytest.raises(ServiceValidationError, match="membership"):
+            await call(hass, "collect_postcard", request(account, share=True))
+    assert stored(account)["actions"]["card-a"]["status"] == "failed"
+    account.assert_no_mutations()
+
+
+async def test_matching_member_can_collect_without_sharing(hass, accounts_factory):
+    raw = card()
+    raw["feeder"]["__typename"] = "FeederForMember"
+    raw["canBeShared"] = False
+    account = accounts_factory(snapshot=[raw])
+    account.client._feeders["feeder-a"]["__typename"] = "FeederForMember"
+    await account.poll()
+    successful_collection(account)
+    await call(hass, "collect_postcard", request(account))
+    account.client.collect_postcard.assert_awaited_once_with(
+        "card-a", share=False, identify=False
+    )
+
+
+@pytest.mark.parametrize("change", ["permission", "target", "removed", None])
+async def test_recheck_access_between_identification_and_collection(
+    hass, accounts_factory, change
+):
+    raw = card()
+    account = accounts_factory(snapshot=[raw], feeders=("feeder-a", "feeder-b"))
+    await account.poll()
+
+    async def identify(item_id):
+        assert stored(account)["actions"][item_id]["intent"]["identify"] is True
+        if change == "permission":
+            raw["canBeShared"] = False
+        elif change == "target":
+            raw["feeder"]["id"] = "feeder-b"
+        elif change == "removed":
+            account.client._feeders.clear()
+        return PostcardAnalysis(card(item_id))
+
+    account.client.identify_postcard.side_effect = identify
+    account.client.collect_postcard.side_effect = None
+    account.client.collect_postcard.return_value = CollectedPostcard(
+        card("collected-a", kind="FeedItemCollectedPostcard"),
+        receipt=CollectionReceipt("card-a", share_requested=True),
+    )
+    data = request(account, identify=True, share=True)
+    if change:
+        with pytest.raises(ServiceValidationError):
+            await call(hass, "collect_postcard", data)
+        assert stored(account)["actions"]["card-a"]["status"] == "unknown"
+        account.client.collect_postcard.assert_not_called()
+    else:
+        await call(hass, "collect_postcard", data)
+        account.client.collect_postcard.assert_awaited_once_with(
+            "card-a", share=True, identify=False
+        )
+        assert stored(account)["actions"]["card-a"]["status"] == "succeeded"
+    account.client.identify_postcard.assert_awaited_once_with("card-a")
+    account.client.share_medias.assert_not_called()

@@ -189,3 +189,69 @@ async def test_legacy_listener_gets_a_repair_instead_of_sighting_mutations(
     )
     assert not events[EVENT_NEW_POSTCARD_SIGHTING]
     account.assert_no_mutations()
+
+
+@pytest.mark.parametrize("recognized", [True, False])
+async def test_mixed_media_event_and_visitor_callback(
+    hass, accounts_factory, recognized
+):
+    hass.set_state(CoreState.running)
+    account = accounts_factory()
+    events = listen(hass)
+    await account.poll()
+    raw = load_fixture("public_postcard_analysis.json")
+    raw["feeder"]["id"] = "feeder-a"
+    if not recognized:
+        raw["sightingReportPreview"]["sightings"] = []
+    updates = []
+
+    def capture(visitor):
+        if visitor.latest_media:
+            updates.append(
+                (
+                    visitor.latest_media.id,
+                    visitor.latest_species.name if visitor.latest_species else None,
+                )
+            )
+
+    unsubscribe = account.coordinator.visitors["feeder-a"].register_callback(capture)
+    account.snapshot = [raw]
+    await account.poll()
+    await account.poll()
+    await hass.async_block_till_done()
+    unsubscribe()
+    expected = "California Scrub-Jay" if recognized else None
+    assert updates == [(raw["medias"][0]["id"], expected)]
+    for kind in (EVENT_NEW_POSTCARD, EVENT_NEW_FEED_ITEM):
+        (event,) = events[kind]
+        assert [m["id"] for m in event.data["medias"]] == [
+            m["id"] for m in raw["medias"]
+        ]
+        assert [m["kind"] for m in event.data["medias"]] == ["MediaImage"] * 5 + [
+            "MediaVideo"
+        ]
+        assert [s["name"] for s in event.data["species"]] == (
+            [expected] if recognized else []
+        )
+    account.assert_no_mutations()
+
+
+async def test_grouped_response_keeps_checkpoint_until_flat_retry(
+    hass, accounts_factory
+):
+    hass.set_state(CoreState.running)
+    account = accounts_factory()
+    events = listen(hass)
+    await account.poll()
+    before = account.client.export_feed_checkpoint()
+    account.snapshot = [card("group", kind="FeedItemPostcardGroup")]
+    await account.poll()
+    assert account.coordinator.feed_error_type == "PaginationError"
+    assert account.client.export_feed_checkpoint() == before
+    assert not events[EVENT_NEW_POSTCARD]
+    account.snapshot = [card()]
+    await account.poll()
+    await account.poll()
+    await hass.async_block_till_done()
+    assert [e.data["postcard_id"] for e in events[EVENT_NEW_POSTCARD]] == ["card-a"]
+    account.assert_no_mutations()

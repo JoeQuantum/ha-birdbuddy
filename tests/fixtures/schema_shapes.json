@@ -1,7 +1,7 @@
 {
   "source": "Unauthenticated public Bird Buddy GraphQL introspection",
-  "retrieved_at": "2026-11-13T19:09:10Z",
-  "source_sha256": "73ef0188e2c3161c9ad4b89debf4969335465f974b390912b5b15b55513a5f4a",
+  "retrieved_at": "2026-12-24T17:22:32.231869+00:00",
+  "source_sha256": "4dcaf536a05e90c53fcbd209de27b96752206663f2c8d5c6ae2c65bb3f851de0",
   "purpose": "Selected-response fixture shape validation, not permissions, required selections or live behavior",
   "types": {
     "AnyCollection": {
@@ -29,6 +29,7 @@
         "FeedItemMysteryVisitorNotRecognized",
         "FeedItemMysteryVisitorResolved",
         "FeedItemNewPostcard",
+        "FeedItemPostcardGroup",
         "FeedItemReferralCodeUsed",
         "FeedItemRemoteFeederConnectionExpired",
         "FeedItemRemoteFeederUnlocked",
@@ -807,6 +808,101 @@
       "possible_types": [],
       "enum_values": []
     },
+    "FeedItemPostcardGroup": {
+      "kind": "OBJECT",
+      "fields": {
+        "count": {
+          "kind": "NON_NULL",
+          "name": null,
+          "ofType": {
+            "name": "Int",
+            "kind": "SCALAR",
+            "ofType": null
+          }
+        },
+        "createdAt": {
+          "kind": "NON_NULL",
+          "name": null,
+          "ofType": {
+            "name": "DateTime",
+            "kind": "SCALAR",
+            "ofType": null
+          }
+        },
+        "endTime": {
+          "kind": "NON_NULL",
+          "name": null,
+          "ofType": {
+            "name": "DateTime",
+            "kind": "SCALAR",
+            "ofType": null
+          }
+        },
+        "id": {
+          "kind": "NON_NULL",
+          "name": null,
+          "ofType": {
+            "name": "ID",
+            "kind": "SCALAR",
+            "ofType": null
+          }
+        },
+        "postcards": {
+          "kind": "NON_NULL",
+          "name": null,
+          "ofType": {
+            "name": "FeedItemPostcardGroupPostcardConnection",
+            "kind": "OBJECT",
+            "ofType": null
+          }
+        },
+        "preview": {
+          "kind": "NON_NULL",
+          "name": null,
+          "ofType": {
+            "name": null,
+            "kind": "LIST",
+            "ofType": {
+              "name": null,
+              "kind": "NON_NULL",
+              "ofType": {
+                "name": "Media",
+                "kind": "INTERFACE",
+                "ofType": null
+              }
+            }
+          }
+        },
+        "species": {
+          "kind": "NON_NULL",
+          "name": null,
+          "ofType": {
+            "name": null,
+            "kind": "LIST",
+            "ofType": {
+              "name": null,
+              "kind": "NON_NULL",
+              "ofType": {
+                "name": "Species",
+                "kind": "INTERFACE",
+                "ofType": null
+              }
+            }
+          }
+        },
+        "startTime": {
+          "kind": "NON_NULL",
+          "name": null,
+          "ofType": {
+            "name": "DateTime",
+            "kind": "SCALAR",
+            "ofType": null
+          }
+        }
+      },
+      "possible_types": [],
+      "enum_values": []
+    },
     "FeedItemSpeciesSighting": {
       "kind": "OBJECT",
       "fields": {
@@ -876,6 +972,25 @@
       },
       "possible_types": [],
       "enum_values": []
+    },
+    "FeedLayout": {
+      "kind": "ENUM",
+      "fields": {},
+      "possible_types": [],
+      "enum_values": [
+        "DAYS",
+        "FLAT"
+      ]
+    },
+    "FeedVersion": {
+      "kind": "ENUM",
+      "fields": {},
+      "possible_types": [],
+      "enum_values": [
+        "FREE",
+        "LEGACY",
+        "PREMIUM"
+      ]
     },
     "Feeder": {
       "kind": "INTERFACE",
@@ -1460,6 +1575,15 @@
           "ofType": {
             "name": "FeederDeviceVersion",
             "kind": "ENUM",
+            "ofType": null
+          }
+        },
+        "video4kQualitySupported": {
+          "kind": "NON_NULL",
+          "name": null,
+          "ofType": {
+            "name": "Boolean",
+            "kind": "SCALAR",
             "ofType": null
           }
         },
@@ -2402,6 +2526,15 @@
                 "ofType": null
               }
             }
+          }
+        },
+        "feedVersion": {
+          "kind": "NON_NULL",
+          "name": null,
+          "ofType": {
+            "name": "FeedVersion",
+            "kind": "ENUM",
+            "ofType": null
           }
         },
         "notificationDisabled": {

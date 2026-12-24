@@ -11,7 +11,7 @@ if TYPE_CHECKING:
     from birdbuddy.visits import Visit, VisitMedia
 
 EVENT_SCHEMA_VERSION = 1
-EVENT_DATA_BUDGET_BYTES = 30_000
+EVENT_DATA_BUDGET_BYTES = 29_999
 POSTCARD_DETAIL_SERVICE = "birdbuddy.get_postcard_details"
 
 
@@ -87,7 +87,7 @@ def _delivery_context(
 def _bounded(payload: dict[str, Any], max_bytes: int) -> dict[str, Any]:
     """Compact a fresh DTO, declaring every omission and retaining detail routing."""
     if not 0 < max_bytes <= EVENT_DATA_BUDGET_BYTES:
-        raise ValueError("Event byte budget must be between 1 and 30000")
+        raise ValueError("Event byte budget must be between 1 and 29999")
     if event_data_size(payload) <= max_bytes:
         return payload
 

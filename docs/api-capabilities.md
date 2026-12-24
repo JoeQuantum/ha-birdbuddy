@@ -1,7 +1,7 @@
 # API capability and deferred-work register
 
-Reviewed 2026-11-13 against the production GraphQL schema and both repository
-histories. The schema has **51 queries, 115 mutations, one subscription and 568
+Reviewed 2026-12-24 against the production GraphQL schema and both repository
+histories. The schema has **51 queries, 115 mutations, one subscription and 579
 types**. A published field confirms a schema contract; it does not prove account
 permission, device support, transport behavior, retention or mutation idempotence.
 The integration remains cloud polling. This register describes the development
@@ -33,6 +33,34 @@ baseline; the implementation status below is the current development decision.
 | Remote feeders | 6 | Optional account-only connection metadata implemented. Never treated as owned hardware; connect/switch/disconnect remain explicit future work. |
 | Reports | 3 | Optional cached read-only vendor analytics implemented; unavailable results remain normal data. |
 | Species | 5 | Stable IDs and recognized/unknown species in core. Rich taxonomy/preferences reads implemented in account insights; no global ignore mutation from a sensor/notification filter. |
+
+## December schema and upstream review
+
+Unauthenticated introspection on December 24 added 11 types, 29 input or
+output fields, seven enum values and three union memberships relative to
+November 13. The 167 root signatures and their deprecation states are unchanged.
+All 26 client documents and the offline media-policy query validated against
+the [snapshot](https://github.com/JoeQuantum/pybirdbuddy/blob/9ac4a2228af5875252e033ddf672429a36e789c3/tests/fixtures/schema-provenance.json).
+The inventory lists their root references under `document_references`.
+
+Polling and historical backfill explicitly request `filter: {layout: FLAT}`.
+A daily group only previews some children. Its timestamp cannot safely advance
+a child checkpoint, so an unexpected group rejects the scan. The client uses
+nested member location, collection feeder and collected-postcard fields.
+Other additions include 4K capabilities, postcard moments, annual highlights
+and mystery visitor statistics. The Smart Energy description distinguishes
+the selected profile from the running profile. Hardware support remains open.
+
+[Upstream HA #117](https://github.com/jhansche/ha-birdbuddy/pull/117) closed
+[#116](https://github.com/jhansche/ha-birdbuddy/issues/116) by restoring ordered
+media. The regression for [#121](https://github.com/jhansche/ha-birdbuddy/issues/121)
+covers five images plus one video through events and the visitor callback,
+including a mystery visitor. Keep the recorder budget and complete detail route.
+For [#120](https://github.com/jhansche/ha-birdbuddy/issues/120), the client
+recognizes `V2_NOOK` while preserving role and capability checks.
+[Upstream client](https://github.com/jhansche/pybirdbuddy/tree/35e701a)
+already supports modern server selection. Identification remains an explicit
+action in this fork.
 
 ## Explicit exclusions and gates
 
