@@ -8,7 +8,7 @@ yearly review, feeder report and remote connection metadata.
 ## December 24 update
 
 This draft includes the core privacy and delivery fixes through HA 47de8a7.
-The client is pinned to `e0159363d30b17e7d31c2509500fe9c10393270c`.
+The client is pinned to `c66acb7b42903e76977fb47ec99bba9044e74a45`.
 Annual reviews now expose the premium flag, highlights, mystery count and
 fallback media. Hardware includes the feed version and owner 4K capability.
 Postcard detail can include first snow or first squabble with an optional

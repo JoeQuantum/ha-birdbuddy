@@ -14,9 +14,8 @@ from homeassistant.core import (
     SupportsResponse,
 )
 from homeassistant.exceptions import HomeAssistantError, ServiceValidationError
-import voluptuous as vol
 
-from .const import CONF_ACCOUNT_ID, CONF_CONFIG_ENTRY_ID, DOMAIN
+from .const import CONF_ACCOUNT_ID, CONF_CONFIG_ENTRY_ID, DOMAIN, Schema
 from .coordinator import BirdBuddyDataUpdateCoordinator
 from .hass_util import _resolve_coordinator
 
@@ -32,7 +31,7 @@ INSIGHT_KINDS = (
     "remote_connections",
 )
 # Preserve types until intent validation: true is not an integer page limit.
-_SERVICE_SCHEMA = vol.Schema(dict)
+_SERVICE_SCHEMA = Schema(dict)
 
 
 @dataclass(frozen=True)

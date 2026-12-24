@@ -6,6 +6,9 @@ from homeassistant.helpers import config_validation as cv
 import logging
 import voluptuous as vol
 
+# Follow HA’s validation engine (Voluptuous on older cores, Probatio on newer ones).
+Schema = type(cv.PLATFORM_SCHEMA)
+
 DOMAIN = "birdbuddy"
 LOGGER = logging.getLogger(__package__)
 MANUFACTURER = "Bird Buddy, Inc."
@@ -46,20 +49,20 @@ SERVICE_ACKNOWLEDGE_POSTCARD_RETRY = "acknowledge_postcard_retry"
 
 # Preserve raw values for policy validation. In particular, text "false" must
 # never become True through bool coercion, nor may a default opt into a policy.
-SERVICE_SCHEMA_COLLECT_POSTCARD = vol.Schema(dict)
+SERVICE_SCHEMA_COLLECT_POSTCARD = Schema(dict)
 _SERVICE_TARGETS = {
     vol.Optional(CONF_DEVICE_ID): cv.string,
     vol.Optional(CONF_CONFIG_ENTRY_ID): cv.string,
     vol.Optional(CONF_ACCOUNT_ID): cv.string,
     vol.Optional(CONF_FEEDER_ID): cv.string,
 }
-SERVICE_SCHEMA_POSTCARD_ID = vol.Schema(
+SERVICE_SCHEMA_POSTCARD_ID = Schema(
     {
         vol.Required("postcard_id"): vol.All(cv.string, vol.Length(min=1)),
         **_SERVICE_TARGETS,
     }
 )
-SERVICE_SCHEMA_BACKFILL = vol.Schema(
+SERVICE_SCHEMA_BACKFILL = Schema(
     {
         vol.Optional(CONF_CONFIG_ENTRY_ID): cv.string,
         vol.Optional(CONF_ACCOUNT_ID): cv.string,
@@ -68,14 +71,14 @@ SERVICE_SCHEMA_BACKFILL = vol.Schema(
         ),
     }
 )
-SERVICE_SCHEMA_RETRY_FEED_ITEMS = vol.Schema(
+SERVICE_SCHEMA_RETRY_FEED_ITEMS = Schema(
     {
         vol.Optional(CONF_CONFIG_ENTRY_ID): cv.string,
         vol.Optional(CONF_ACCOUNT_ID): cv.string,
         vol.Optional("postcard_id"): vol.All(cv.string, vol.Length(min=1)),
     }
 )
-SERVICE_SCHEMA_ACKNOWLEDGE_RETRY = vol.Schema(
+SERVICE_SCHEMA_ACKNOWLEDGE_RETRY = Schema(
     {
         vol.Optional(CONF_CONFIG_ENTRY_ID): cv.string,
         vol.Optional(CONF_ACCOUNT_ID): cv.string,

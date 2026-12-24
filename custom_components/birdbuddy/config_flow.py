@@ -17,6 +17,7 @@ from homeassistant.const import CONF_PASSWORD, CONF_EMAIL
 from homeassistant.core import callback
 
 from .const import (
+    Schema,
     CONF_ACCOUNT_ID,
     CONF_POLLING_INTERVAL,
     DEFAULT_POLLING_INTERVAL,
@@ -27,7 +28,7 @@ from .const import (
 from .hass_util import _account_id_for_entry
 
 
-STEP_USER_DATA_SCHEMA = vol.Schema(
+STEP_USER_DATA_SCHEMA = Schema(
     {
         vol.Required(CONF_EMAIL): str,
         vol.Required(CONF_PASSWORD): str,
@@ -119,7 +120,7 @@ class ConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
 
         return self.async_show_form(
             step_id="reauth_confirm",
-            data_schema=vol.Schema(
+            data_schema=Schema(
                 {
                     vol.Required(CONF_EMAIL, default=entry.data[CONF_EMAIL]): str,
                     vol.Required(CONF_PASSWORD): str,
@@ -176,7 +177,7 @@ class OptionsFlowHandler(config_entries.OptionsFlow):
         current = self.config_entry.options.get(
             CONF_POLLING_INTERVAL, DEFAULT_POLLING_INTERVAL
         )
-        schema = vol.Schema(
+        schema = Schema(
             {
                 vol.Required(CONF_POLLING_INTERVAL, default=current): vol.All(
                     vol.Coerce(int),

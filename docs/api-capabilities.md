@@ -42,7 +42,7 @@ November 13. The 167 root signatures and their deprecation states are unchanged.
 The December recheck matched the 0.2.0 snapshot byte for byte. All 26 core
 documents, eight optional queries and the offline media-policy query validated
 without deprecated selections against
-the [snapshot](https://github.com/JoeQuantum/pybirdbuddy/blob/e0159363d30b17e7d31c2509500fe9c10393270c/tests/fixtures/schema-provenance.json).
+the [snapshot](https://github.com/JoeQuantum/pybirdbuddy/blob/c66acb7b42903e76977fb47ec99bba9044e74a45/tests/fixtures/schema-provenance.json).
 The inventory lists their root references under `document_references`.
 
 Polling and historical backfill explicitly request `filter: {layout: FLAT}`.

@@ -16,7 +16,7 @@
   ],
   "requirements": [
     "python-graphql-client==0.4.3",
-    "pybirdbuddy@git+https://github.com/JoeQuantum/pybirdbuddy@e0159363d30b17e7d31c2509500fe9c10393270c"
+    "pybirdbuddy@git+https://github.com/JoeQuantum/pybirdbuddy@c66acb7b42903e76977fb47ec99bba9044e74a45"
   ],
   "ssdp": [],
   "version": "0.3.0",
