@@ -7,10 +7,22 @@ It deliberately omits account/feeder/postcard IDs, names, credentials, report to
 media URLs, location and raw API responses. Unknown exception names become `other`.
 Diagnostics work for an unloaded entry, with version information only.
 
-For a 0.4.0 recovery, restore the full pre-upgrade backup with its matching
-integration and Python environment. The old and new distributions supply
-the same Python module. A partial rollback can leave stale dependencies.
-0.3.0 can expose private media links in state and events again.
+## Upgrading the Python client in 0.4.0
+
+Let Home Assistant install the new dependency. Both `pybirdbuddy` and
+`pybirdbuddy-plus` provide the `birdbuddy` module. An in-place upgrade can
+leave both names in the package list. **Do not manually uninstall the old
+package.** An uninstall can delete the shared files even when a package
+manager still reports that `pybirdbuddy-plus` is installed.
+
+If `ModuleNotFoundError: No module named 'birdbuddy'` follows manual cleanup,
+restore the matching environment or recreate it from the pinned requirements.
+Use a fresh virtual environment for standalone development. Keep the existing
+integration entry so its identifiers and settings are preserved.
+
+For a rollback, restore the full pre-upgrade backup with its matching
+integration and Python environment. Version 0.3.0 can expose private media
+links in state and events again.
 
 ## Choose the right recovery
 

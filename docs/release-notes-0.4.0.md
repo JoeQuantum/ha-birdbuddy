@@ -32,8 +32,9 @@ Both sign-in forms mask the password. The package includes standard and
 high-resolution icons and light and dark logos for HA versions that support
 local branding. The Python client uses the separate
 `pybirdbuddy-plus==0.4.0` distribution with the existing `birdbuddy` import.
-Home Assistant manages the dependency. For standalone Python development
-use a clean environment to avoid conflicting copies of the module.
+Let Home Assistant manage the dependency. Manually uninstalling the old
+`pybirdbuddy` package after upgrading can delete files the new client needs.
+Use a clean environment for standalone Python development.
 
 ## Recovery
 

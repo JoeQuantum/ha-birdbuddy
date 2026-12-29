@@ -21,6 +21,12 @@ Repeat the matrix against the public index before releasing.
   proxy images rendered in the visit log. HA loaded six local brand assets.
   Reauthentication, restart and full backup restoration to 0.3.0 passed.
   Both recorded event types excluded URLs and neither replayed on restart.
+- On a copy of the 0.3.0 environment, HA 2026.12.3 installed the exact pin
+  from a local wheel. All 23 client files matched the wheel. The upgrade,
+  restart and full restore passed again. In a separate disposable environment,
+  manually uninstalling `pybirdbuddy` removed all 23 files while leaving
+  `pybirdbuddy-plus` metadata intact. Reinstalling the wheel restored the
+  files. See [upgrade guidance](diagnostics-and-restore.md#upgrading-the-python-client-in-040).
 
 These checks do not cover physical writes, actual phone delivery or
 restoration of an existing household installation.
