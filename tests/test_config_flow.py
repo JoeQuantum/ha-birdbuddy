@@ -5,6 +5,7 @@ from unittest.mock import PropertyMock, patch
 from birdbuddy.exceptions import AuthenticationFailedError, NoResponseError
 from birdbuddy.user import BirdBuddyUser
 from homeassistant import config_entries
+from homeassistant.helpers.selector import TextSelector, TextSelectorType
 from homeassistant.core import HomeAssistant
 from homeassistant.data_entry_flow import FlowResultType
 
@@ -18,6 +19,12 @@ async def test_form(hass: HomeAssistant) -> None:
     )
     assert result.get("type") == FlowResultType.FORM
     assert result.get("errors") is None
+    schema = result.get("data_schema")
+    assert schema is not None
+    password = schema.schema["password"]
+    assert isinstance(password, TextSelector)
+    assert password.config["type"] == TextSelectorType.PASSWORD
+    assert "old-password" not in str(password.serialize())
 
     with (
         patch(
@@ -59,7 +66,7 @@ async def test_form(hass: HomeAssistant) -> None:
     assert len(mock_setup_entry.mock_calls) == 1
 
 
-async def test_form_invalid_auth(hass: HomeAssistant) -> None:
+async def test_form_invalid_auth(hass: HomeAssistant, caplog) -> None:
     """Test we handle invalid auth."""
     result = await hass.config_entries.flow.async_init(
         DOMAIN, context={"source": config_entries.SOURCE_USER}
@@ -67,7 +74,7 @@ async def test_form_invalid_auth(hass: HomeAssistant) -> None:
 
     with patch(
         "birdbuddy.client.BirdBuddy.refresh",
-        side_effect=AuthenticationFailedError,
+        side_effect=AuthenticationFailedError("test-password"),
     ):
         result2 = await hass.config_entries.flow.async_configure(
             result["flow_id"],
@@ -79,6 +86,7 @@ async def test_form_invalid_auth(hass: HomeAssistant) -> None:
 
     assert result2.get("type") == FlowResultType.FORM
     assert result2.get("errors") == {"base": "invalid_auth"}
+    assert "test-password" not in str(result2) + caplog.text
 
 
 async def test_form_cannot_connect(hass: HomeAssistant) -> None:

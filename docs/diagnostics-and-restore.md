@@ -7,6 +7,11 @@ It deliberately omits account/feeder/postcard IDs, names, credentials, report to
 media URLs, location and raw API responses. Unknown exception names become `other`.
 Diagnostics work for an unloaded entry, with version information only.
 
+For a 0.4.0 recovery, restore the full pre-upgrade backup with its matching
+integration and Python environment. The old and new distributions supply
+the same Python module. A partial rollback can leave stale dependencies.
+0.3.0 can expose private media links in state and events again.
+
 ## Choose the right recovery
 
 | Symptom | Meaning and next step |
@@ -29,7 +34,7 @@ python3 scripts/package_release.py /tmp/birdbuddy-candidate.zip
 ```
 
 The archive contains `custom_components/birdbuddy/`, documentation and blueprints.
-The checker requires an exact 40-character client commit, validates Python/JSON,
+The checker requires an exact stable PyPI client pin and local branding, validates Python/JSON,
 and checks required files, nonempty integration files and SHA256 hashes. Hashes
 check file integrity; they do not authenticate a publisher. The build is local and
 does not publish, install or change Home Assistant. HACS continues to use the

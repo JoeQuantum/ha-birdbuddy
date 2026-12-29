@@ -1,12 +1,37 @@
 # Bird Buddy release validation
 
-## Core release and optional draft
+## 0.4.0 candidate
+
+The local matrix uses a clean build of the client from
+[pybirdbuddy PR 3](https://github.com/JoeQuantum/pybirdbuddy/pull/3).
+Repeat the matrix against the public index before releasing.
+[Release notes](release-notes-0.4.0.md) cover the compatibility changes.
+
+- Python 3.10.20 and 3.14.4 each passed 554 client tests on source, wheel and
+  source distribution. Dependency, metadata, formatting and type checks passed.
+- All 691 integration tests passed on each of Home Assistant 2025.1.4,
+  2026.7.1 and 2026.12.3 with the local wheel. The separate 2026.12.3
+  import and configuration smoke test also passed.
+- HA 2026.12.3 loaded a clean candidate and restarted under a read-only
+  gateway. Queries covered feed pagination, postcard details, image retrieval
+  and all eight insights. No device commands or postcard writes were allowed.
+  State, recorder and diagnostics checks found no signed Bird Buddy media links.
+- An isolated synthetic 0.3.0 upgrade preserved registry and entry identity,
+  disabled controls, interval, visitor history and device name. All five
+  proxy images rendered in the visit log. HA loaded six local brand assets.
+  Reauthentication, restart and full backup restoration to 0.3.0 passed.
+  Both recorded event types excluded URLs and neither replayed on restart.
+
+These checks do not cover physical writes, actual phone delivery or
+restoration of an existing household installation.
+
+## Previous releases
 
 [Home Assistant v0.2.0](https://github.com/JoeQuantum/ha-birdbuddy/releases/tag/v0.2.0)
 shipped on December 24 with the household migration risk disclosed. The core
 assessments below predate publication. A real household restore and live
 device actions remain unverified. Keep stock 0.1.11 disconnected during
-recovery. The 0.3.0 insights release remains a draft.
+recovery. The 0.3.0 insights release subsequently shipped.
 
 ## Migration and release review for 0.3.0 on December 24, 2026
 

@@ -203,7 +203,6 @@ class _BirdBuddyVisitorImage(BirdBuddyMixin, ImageEntity):
         self._cached_at = 0
         self._attr_image_url = None
         self._attr_image_last_updated = None
-        self._attr_entity_picture = None
         self._media_identity = None
         self._latest_media = None
         if not refresh:
@@ -244,7 +243,6 @@ class _BirdBuddyVisitorImage(BirdBuddyMixin, ImageEntity):
         self._media_identity = identity
         self._attr_image_url = url
         self._attr_image_last_updated = timestamp
-        self._attr_entity_picture = url
         self._needs_refresh = False
 
     def _update_from_visitors(self, visitors: RecentVisitors) -> None:

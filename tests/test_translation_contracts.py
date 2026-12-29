@@ -99,7 +99,15 @@ async def test_localized_ha_resources(hass, path):
     for text in (legacy, aliases):
         assert text.count("selection_policy: server") == 1
     assert EVENT_NEW_POSTCARD in legacy and "postcard_id" in legacy
-    for name in ("postcard.id", "postcard_id", "share_media", "share", "0.2", "0.3"):
+    for name in (
+        "postcard.id",
+        "postcard_id",
+        "share_media",
+        "share",
+        "0.2",
+        "0.3",
+        "0.4",
+    ):
         assert re.search(rf"\b{re.escape(name)}\b", aliases), name
     rendered = aliases.format(removal_version=LEGACY_ALIASES_REMOVE_IN)
     assert rendered.count(LEGACY_ALIASES_REMOVE_IN) == 1

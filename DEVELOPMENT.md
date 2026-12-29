@@ -16,8 +16,11 @@ Bird Buddy responses; they do not establish physical hardware compatibility.
 `tests/ha_targets.json` records these targets. Tests check the requirements,
 CI matrix, HACS minimum and development Python version against that table.
 A newer test lane does not automatically raise the supported minimum. The suite
-also checks the installed client's `direct_url.json` against the exact immutable
-manifest pin; editable/source overrides do not count as release validation.
+checks the installed `pybirdbuddy-plus` version and import location against
+the exact manifest pin. Use a fresh environment when switching from the old
+`pybirdbuddy` distribution. Both distributions supply the `birdbuddy` module.
+Editable and direct URL installs fail the pin check. A candidate wheel tested
+with `--find-links` still needs a separate clean install from public PyPI.
 
 ## Local checks
 

@@ -64,15 +64,16 @@ Back up Home Assistant first. This fork keeps the **Bird Buddy** name and
 `birdbuddy` domain to preserve existing entries. It cannot run alongside
 the original integration.
 
-**From 0.1.x**, disable old collection automations and follow the
-[migration guide](docs/automation-migration.md). **From 0.2.0**, update and
-restart with your existing entry. Insights stay idle until requested.
+**Upgrading to 0.4.0** keeps your entries and entity IDs. Replace templates
+that read media links from sensors or events with [image entities or the
+postcard action](docs/automation-migration.md#moving-to-040).
+From 0.1.x, disable old collection automations before upgrading.
 
 ## Help and reference
 
 [Entities and actions](docs/reference.md) ·
 [Collection blueprint](docs/reference.md#collection-blueprint) ·
-[Tested versions](DEVELOPMENT.md) · [Languages](docs/translation-audit.md) ·
+[Changelog](CHANGELOG.md) · [Tested versions](DEVELOPMENT.md) · [Languages](docs/translation-audit.md) ·
 [Report an issue](https://github.com/JoeQuantum/ha-birdbuddy/issues)
 
 Maintained by [@JoeQuantum](https://github.com/JoeQuantum). Based on

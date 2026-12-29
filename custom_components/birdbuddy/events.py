@@ -15,22 +15,25 @@ EVENT_DATA_BUDGET_BYTES = 29_999
 POSTCARD_DETAIL_SERVICE = "birdbuddy.get_postcard_details"
 
 
-def _media_data(media: VisitMedia | None) -> dict[str, Any] | None:
+def _media_data(
+    media: VisitMedia | None, *, include_urls: bool
+) -> dict[str, Any] | None:
     if media is None:
         return None
-    return {
+    data = {
         "id": media.id,
         "kind": media.kind,
         "created_at": media.created_at.isoformat() if media.created_at else None,
-        "content_url": media.content_url,
-        "thumbnail_url": media.thumbnail_url,
     }
+    if include_urls:
+        data.update(content_url=media.content_url, thumbnail_url=media.thumbnail_url)
+    return data
 
 
-def postcard_details(
-    visit: Visit, *, config_entry_id: str, account_id: str
+def _postcard_metadata(
+    visit: Visit, *, config_entry_id: str, account_id: str, include_urls: bool = False
 ) -> dict[str, Any]:
-    """Return every selected media/species field, without raw reports or tokens."""
+    """Build recorder-safe metadata unless an explicit detail read needs URLs."""
     for value in (visit.item_id, config_entry_id, account_id):
         if not isinstance(value, str) or not value:
             raise ValueError("Postcard, config entry and account IDs are required")
@@ -48,12 +51,18 @@ def postcard_details(
         "created_at": visit.created_at.isoformat() if visit.created_at else None,
         "kind": visit.kind,
         "species": [
-            {"id": species.id, "name": species.name, "icon_url": species.icon_url}
+            {
+                "id": species.id,
+                "name": species.name,
+                **({"icon_url": species.icon_url} if include_urls else {}),
+            }
             for species in visit.species
         ],
-        "medias": [_media_data(media) for media in visit.medias],
-        "media": _media_data(representative),
-        "preview_url": visit.preview_url,
+        "medias": [
+            _media_data(media, include_urls=include_urls) for media in visit.medias
+        ],
+        "media": _media_data(representative, include_urls=include_urls),
+        **({"preview_url": visit.preview_url} if include_urls else {}),
         "media_count": len(visit.medias),
         "species_count": len(visit.species),
         "medias_complete": True,
@@ -69,8 +78,17 @@ def postcard_details(
     }
 
 
+def postcard_details(
+    visit: Visit, *, config_entry_id: str, account_id: str
+) -> dict[str, Any]:
+    """Expose temporary links only to the caller of a response action."""
+    return _postcard_metadata(
+        visit, config_entry_id=config_entry_id, account_id=account_id, include_urls=True
+    )
+
+
 def event_data_size(payload: dict[str, Any]) -> int:
-    """Measure the UTF-8 encoding used by HA recorder, including signed URLs."""
+    """Measure the UTF-8 encoding used by HA recorder."""
     return len(json_bytes(payload))
 
 
@@ -98,29 +116,7 @@ def _bounded(payload: dict[str, Any], max_bytes: int) -> dict[str, Any]:
     if event_data_size(payload) <= max_bytes:
         return payload
 
-    # A single signed URL can exceed the entire recorder limit. Keep its ID
-    # and media kind, and expose the original URL through the detail response.
-    if payload["media"] is not None:
-        payload["media"]["content_url"] = None
-        payload["media"]["thumbnail_url"] = None
-        payload["media_complete"] = False
-        payload["omitted_fields"].extend(["media.content_url", "media.thumbnail_url"])
-    payload["preview_url"] = None
-    payload["omitted_fields"].append("preview_url")
-    for field in ("media_url", "thumbnail_url"):
-        if field in payload:
-            payload[field] = None
-            payload["omitted_fields"].append(field)
-    if event_data_size(payload) <= max_bytes:
-        return payload
-
-    for species in payload["species"]:
-        species["icon_url"] = None
     payload["species_complete"] = False
-    payload["omitted_fields"].append("species.icon_url")
-    if event_data_size(payload) <= max_bytes:
-        return payload
-
     payload["species"] = []
     payload["omitted_fields"].append("species")
     payload["media"] = None
@@ -143,7 +139,7 @@ def build_postcard_event(
     max_bytes: int = EVENT_DATA_BUDGET_BYTES,
 ) -> dict[str, Any]:
     """Build schema v1 for birdbuddy_new_postcard without changing canonical data."""
-    payload = postcard_details(
+    payload = _postcard_metadata(
         visit, config_entry_id=config_entry_id, account_id=account_id
     )
     _delivery_context(payload, event_id, source)
@@ -159,26 +155,12 @@ def build_legacy_feed_item_event(
     source: str = "live",
     max_bytes: int = EVENT_DATA_BUDGET_BYTES,
 ) -> dict[str, Any]:
-    """Retain the notification event's six fields plus the canonical contract.
-
-    This adapter does not recreate the obsolete postcard-sighting event.
-    A video's content URL is never substituted for the old image media_url.
-    """
-    payload = postcard_details(
+    """Retain the legacy identity aliases without private media links."""
+    payload = _postcard_metadata(
         visit, config_entry_id=config_entry_id, account_id=account_id
     )
     _delivery_context(payload, event_id, source)
-    image = visit.representative_image
-    payload.update(
-        {
-            "item_id": visit.item_id,
-            "type": visit.kind,
-            "media_url": image.content_url if image else None,
-            "thumbnail_url": payload["media"]["thumbnail_url"]
-            if payload["media"]
-            else None,
-        }
-    )
+    payload.update(item_id=visit.item_id, type=visit.kind)
     return _bounded(payload, max_bytes)
 
 

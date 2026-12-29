@@ -107,7 +107,7 @@
     },
     "deprecated_postcard_aliases": {
       "title": "Update Bird Buddy action field names",
-      "description": "Replace postcard.id with postcard_id and share_media with share. These equivalent aliases remain available through versions 0.2 and 0.3 and are scheduled for removal in {removal_version}. Keep selection_policy: server explicit."
+      "description": "Replace postcard.id with postcard_id and share_media with share. These equivalent aliases remain available in versions 0.2, 0.3 and 0.4 and are scheduled for removal in {removal_version}. Keep selection_policy: server explicit."
     },
     "postcard_intake": {
       "title": "Bird Buddy postcard delivery needs attention",

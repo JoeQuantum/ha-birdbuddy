@@ -101,4 +101,4 @@ changes, nullability, union members and enum values against stored provenance.
 Keep normal unit tests offline; an optional manual schema refresh must not become
 a network dependency of CI or the integration poll. Reopen a deferred item when
 new evidence or user priorities resolve its explicit gate, then add targeted
-fixtures and record the new immutable client revision.
+fixtures and record the exact client release.

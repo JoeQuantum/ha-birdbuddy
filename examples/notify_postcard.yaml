@@ -1,4 +1,7 @@
 alias: Bird Buddy visitor notification
+# The detail response contains private links. Keep it out of stored traces.
+trace:
+  stored_traces: 0
 mode: queued
 max: 20
 max_exceeded: warning
@@ -27,6 +30,16 @@ action:
       postcard_id: "{{ trigger.event.data.postcard_id }}"
     response_variable: postcard_details
   - variables:
+      # Match the visit before using a rotating carousel slot. Substitute your IDs.
+      photo_entity: >-
+        {%- set visits = state_attr('sensor.backyard_recent_visitor', 'visitors') or [] -%}
+        {%- set photo = 'image.backyard_recent_visitor_image' -%}
+        {%- for visit in visits[:5] -%}
+          {%- set slot = photo if loop.first else photo ~ '_' ~ loop.index -%}
+          {%- if visit.get('postcard_id') == trigger.event.data.postcard_id and has_value(slot) -%}
+            {{- slot -}}
+          {%- endif -%}
+        {%- endfor -%}
       visitor_name: >-
         {{ postcard_details.species | selectattr('name', 'string')
            | map(attribute='name') | join(', ') or 'Unidentified visitor' }}
@@ -39,7 +52,8 @@ action:
   - choose:
       - conditions: >-
           {{ postcard_details.preview_url is string
-             and postcard_details.preview_url | length > 0 }}
+             and postcard_details.preview_url | length > 0
+             and photo_entity is string and photo_entity.startswith('image.') }}
         sequence:
           - service: notify.mobile_app_your_phone
             data:
@@ -47,7 +61,7 @@ action:
               message: "{{ image_count }} photo(s), {{ video_count }} video(s)"
               data:
                 tag: "{{ trigger.event.data.event_id }}"
-                image: "{{ postcard_details.preview_url }}"
+                image: "/api/image_proxy/{{ photo_entity }}"
     default:
       - service: notify.mobile_app_your_phone
         data:

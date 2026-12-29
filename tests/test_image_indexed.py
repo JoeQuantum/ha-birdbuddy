@@ -23,7 +23,6 @@ def _make_indexed(index: int) -> BirdBuddyIndexedRecentVisitorImageEntity:
     entity._index = index
     entity._attr_image_url = None
     entity._attr_image_last_updated = None
-    entity._attr_entity_picture = None
     entity._cached_image = None
     entity.feeder = BirdBuddyDevice({"id": "f1", "name": "Backyard"})
     return entity
@@ -76,7 +75,6 @@ def test_indexed_entity_clears_when_position_unavailable() -> None:
     URL rather than retain a stale one from a busier period."""
     entity = _make_indexed(5)
     entity._attr_image_url = "https://cdn.example.com/stale.jpg"
-    entity._attr_entity_picture = entity._attr_image_url
 
     recent = [_entry("https://cdn.example.com/0.jpg", species="Cardinal")]
 

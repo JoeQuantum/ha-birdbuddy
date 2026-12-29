@@ -32,7 +32,7 @@ TRIGGER_TYPE_POSTCARD = "new_postcard"
 EVENT_NEW_POSTCARD_SIGHTING = f"{DOMAIN}_new_postcard_sighting"
 EVENT_NEW_POSTCARD = f"{DOMAIN}_new_postcard"
 EVENT_POSTCARD_BACKFILL = f"{DOMAIN}_postcard_backfill"
-LEGACY_ALIASES_REMOVE_IN = "0.4.0"
+LEGACY_ALIASES_REMOVE_IN = "0.5.0"
 # Compatibility notification event. No legacy report-token event is fabricated.
 EVENT_NEW_FEED_ITEM = f"{DOMAIN}_new_feed_item"
 

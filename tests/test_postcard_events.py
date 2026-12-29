@@ -62,15 +62,35 @@ def test_ordinary_events_retain_every_image_video_and_optional_field(name):
     }
 
 
-def test_video_only_preserves_video_and_exposes_only_thumbnail_as_preview():
+def test_video_only_keeps_video_id_and_defers_links_to_details():
     visit = normalize_visit(load_fixture("postcard_video_only.json"))
     payload = build_postcard_event(visit, **ACCOUNT)
     assert payload["media"]["kind"] == "MediaVideo"
-    assert payload["preview_url"] == visit.medias[0].thumbnail_url
-    assert payload["medias"][0]["content_url"] == visit.medias[0].content_url
-    legacy = build_legacy_feed_item_event(visit, **ACCOUNT)
-    assert legacy["media_url"] is None
-    assert legacy["thumbnail_url"] == visit.medias[0].thumbnail_url
+    assert payload["media"]["id"] == visit.medias[0].id
+    assert "preview_url" not in payload
+    assert "content_url" not in payload["medias"][0]
+    details = postcard_details(visit, **ACCOUNT)
+    assert details["preview_url"] == visit.medias[0].thumbnail_url
+    assert details["medias"][0]["content_url"] == visit.medias[0].content_url
+
+
+@pytest.mark.parametrize(
+    "builder", [build_postcard_event, build_legacy_feed_item_event]
+)
+@pytest.mark.parametrize("source", ["live", "backfill"])
+def test_recorder_never_sees_private_media_links(builder, source):
+    raw = load_fixture("postcard_complete.json")
+    secret = "https://cdn.example.invalid/file?Signature=canary"
+    for media in raw["medias"]:
+        media["contentUrl"] = media["thumbnailUrl"] = secret
+    raw["sightingReportPreview"]["sightings"][0]["species"]["iconUrl"] = secret
+    visit = normalize_visit(raw)
+    payload = builder(visit, **ACCOUNT, source=source)
+    stored = EventData.shared_data_bytes_from_event(Event("birdbuddy", payload), None)
+    assert stored != b"{}"
+    assert b"canary" not in stored and b"https:" not in stored and b"_url" not in stored
+    assert payload["media"]["id"] == visit.medias[0].id
+    assert postcard_details(visit, **ACCOUNT)["medias"][0]["content_url"] == secret
 
 
 @pytest.mark.parametrize(
@@ -90,10 +110,10 @@ def test_long_urls_are_bounded_using_actual_recorder_encoding(builder):
     )
     assert recorded != b"{}"
     assert len(recorded) == event_data_size(payload)
-    assert payload["details_required"] is True
-    assert payload["medias_complete"] is False
+    assert payload["details_required"] is False
+    assert payload["medias_complete"] is True
     assert payload["media_count"] == len(visit.medias)
-    assert "medias" in payload["omitted_fields"]
+    assert len(payload["medias"]) == len(visit.medias)
     assert payload["details"]["service"] == "birdbuddy.get_postcard_details"
     assert visit.raw == original
     assert len(full["medias"]) == len(visit.medias)
@@ -111,7 +131,7 @@ def test_one_huge_url_and_multibyte_species_are_declared_not_silently_lost():
     assert payload["species_complete"] is False
     assert "species" in payload["omitted_fields"]
     assert payload["media_complete"] is False
-    assert "media.content_url" in payload["omitted_fields"]
+    assert "media" in payload["omitted_fields"]
     assert postcard_details(visit, **ACCOUNT)["species"][0]["name"] == "鳥" * 20_000
 
 
@@ -142,8 +162,8 @@ def test_legacy_notification_fields_keep_identity_and_do_not_invent_sightings():
     assert event["item_id"] == visit.item_id
     assert event["type"] == visit.kind
     assert event["feeder_id"] == "feeder-a"
-    assert event["media_url"] == visit.medias[0].content_url
-    assert event["thumbnail_url"] == visit.medias[0].thumbnail_url
+    assert "media_url" not in event
+    assert "thumbnail_url" not in event
     assert "sighting" not in event
     assert len(event["medias"]) == 3
 
@@ -186,12 +206,17 @@ def test_stable_delivery_identity_and_backfill_source_are_inside_the_byte_budget
 ):
     visit = normalize_visit(load_fixture("postcard_long_urls.json"))
     result = builder(
-        visit, **ACCOUNT, event_id="birdbuddy:stable-id", source="backfill"
+        visit,
+        **ACCOUNT,
+        event_id="birdbuddy:stable-id",
+        source="backfill",
+        max_bytes=1300,
     )
     assert result["event_id"] == "birdbuddy:stable-id"
     assert result["source"] == "backfill"
     assert event_data_size(result) <= EVENT_DATA_BUDGET_BYTES
     assert result["details_required"] is True
+    assert "medias" in result["omitted_fields"]
 
 
 @pytest.mark.parametrize(

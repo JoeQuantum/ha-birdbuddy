@@ -5,6 +5,25 @@ explicit `selection_policy: server`. It does not reproduce the old
 `recognized`, `best_guess`, `mystery`, or numeric confidence policies. Review
 that difference before enabling automatic collection.
 
+## Moving to 0.4.0
+
+Keep your existing config entry, entity IDs and event filters. Live, legacy
+and backfill events keep schema version 1, IDs, species, counts and timestamps.
+Update templates that read links before enabling them.
+
+| Old reference | Replacement |
+| --- | --- |
+| `visitors[n].media_url` or the visitor sensor picture | Use the [matching image entity](../examples/recent_visitors.yaml) and Home Assistant's image proxy. Match `postcard_id` before using a rotating slot. |
+| Event `preview_url`, `media_url`, `thumbnail_url` or nested media links | Call [get_postcard_details](postcard-events.md#size-and-complete-details) with the original account and postcard ID. Read `preview_url` or `medias` from its response. |
+| Event species `icon_url` | Request details and check the corresponding species. |
+| Phone notification attachment | Use the [updated example](../examples/notify_postcard.yaml) with your sensor and image entity IDs. |
+
+Treat action responses as private. URLs can grant access until expiry.
+Keep them out of traces, logs, state and events. Upgrading does not erase
+older recorder rows, backups or traces. Protect those until they expire.
+Review custom user automations separately. Stored blueprints and YAML
+are never rewritten during an upgrade.
+
 ## Moving from 0.2.0 to 0.3.0
 
 Keep the existing config entry, storage and automation IDs. No insight is
@@ -27,18 +46,18 @@ templates and notification targets. Trace the services each rule calls, includin
 calls through scripts. Save the original configuration and disable old consumers
 before testing replacements. Never test an account write from the trace editor.
 
-| Previous dependency | Migration for 0.2 and 0.3 |
+| Previous dependency | Migration for current versions |
 | --- | --- |
 | `birdbuddy_new_postcard_sighting` | This event is retired. Use `birdbuddy_new_postcard` with `schema_version: 1` and `source: live`. |
 | Device trigger `new_postcard` | The type stays the same. Update templates in the actions to use the new payload. |
 | `trigger.event.data.postcard.id` | Read `trigger.event.data.postcard_id`. |
 | `trigger.event.data.sighting` or a report token | Remove the dependency. There is no equivalent token. Review any inference or confidence rule separately. |
 | `birdbuddy_new_feed_item` | This channel also includes other visit kinds. A new postcard can reach both channels with the same `event_id`. Use one trigger per intended effect. |
-| Feed event `item_id`, `type`, `media_url` or `thumbnail_url` | On the new event use `postcard_id`, `kind` and `preview_url`. A preview may be absent. |
-| `postcard.id` or `share_media` service inputs | Use `postcard_id` or `share`. Compatibility is scheduled to end in 0.4.0. |
+| Feed event `item_id`, `type`, `media_url` or `thumbnail_url` | On the new event use `postcard_id` and `kind`. Read previews from the detail response. |
+| `postcard.id` or `share_media` service inputs | Use `postcard_id` or `share`. Compatibility is scheduled to end in 0.5.0. |
 
 The [notification example](../examples/notify_postcard.yaml) listens to one
-event channel. Replace the entry, feeder and notification service placeholders.
+event channel. Replace the entry, feeder, image, sensor and notification service placeholders.
 It reads full details even when the recorded event is compacted. Repeated polls
 of the same item should produce one notification. A crash replay can send a
 second notification with the same replacement tag. Check client support before
@@ -74,7 +93,7 @@ preserve its response on that release. Keep the collection blueprint queued.
 ## Keep dashboard templates safe
 
 The recent visitor sensor retains its newest-first `visitors` list and
-`species`, `media_url`, `created_at` fields. A species or image may be absent.
+`species` and `created_at` fields. It now includes `postcard_id` and `media_id`. A species or image may be absent.
 Avoid indexing an empty list. Substitute the actual sensor entity ID in this
 template and check the dashboard before and after restart.
 

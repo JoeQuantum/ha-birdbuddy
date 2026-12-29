@@ -107,7 +107,7 @@
     },
     "deprecated_postcard_aliases": {
       "title": "Veldnamen van Bird Buddy-acties bijwerken",
-      "description": "Vervang postcard.id door postcard_id en share_media door share. Deze gelijkwaardige aliassen blijven beschikbaar in versies 0.2 en 0.3 en worden naar verwachting verwijderd in {removal_version}. Geef selection_policy: server expliciet op."
+      "description": "Vervang postcard.id door postcard_id en share_media door share. Deze gelijkwaardige aliassen blijven beschikbaar in versies 0.2, 0.3 en 0.4 en worden naar verwachting verwijderd in {removal_version}. Geef selection_policy: server expliciet op."
     },
     "postcard_intake": {
       "title": "De bezorging van Bird Buddy-ansichtkaarten vereist aandacht",

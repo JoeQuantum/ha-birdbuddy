@@ -68,6 +68,8 @@ async def test_one_notification_across_compatibility_events_and_repeated_poll(
     account.client.get_feed_item.assert_awaited_once_with("card-a")
     canonical = next(e for e in events if e.event_type == EVENT_NEW_POSTCARD)
     assert messages[0]["data"]["tag"] == canonical.data["event_id"]
+    assert "image" not in messages[0]["data"]  # No matching carousel entity.
+    assert "https:" not in str(messages)
     # Crash replay can deliver a second message. Replacement uses the same tag.
     hass.bus.async_fire(EVENT_NEW_POSTCARD, dict(canonical.data))
     await hass.async_block_till_done()

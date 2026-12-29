@@ -91,7 +91,7 @@ async def test_other_visit_kinds_only_emit_the_feed_notification(
     account.assert_no_mutations()
 
 
-async def test_video_only_event_keeps_video_and_uses_thumbnail_for_preview(
+async def test_video_only_event_keeps_video_metadata_private_links_out(
     hass, accounts_factory
 ):
     hass.set_state(CoreState.running)
@@ -105,9 +105,9 @@ async def test_video_only_event_keeps_video_and_uses_thumbnail_for_preview(
     modern = events[EVENT_NEW_POSTCARD][0].data
     legacy = events[EVENT_NEW_FEED_ITEM][0].data
     assert modern["medias"][0]["kind"] == "MediaVideo"
-    assert modern["preview_url"] == raw["medias"][0]["thumbnailUrl"]
-    assert legacy["media_url"] is None
-    assert legacy["thumbnail_url"] == modern["preview_url"]
+    for payload in (modern, legacy):
+        assert "_url" not in str(payload)
+        assert payload["media"]["id"] == raw["medias"][0]["id"]
     account.assert_no_mutations()
 
 
@@ -126,9 +126,10 @@ async def test_actual_published_event_fits_recorder_with_explicit_detail_route(
         encoded = EventData.shared_data_bytes_from_event(event, None)
         assert encoded != b"{}"
         assert len(encoded) < MAX_EVENT_DATA_BYTES
-        assert event.data["details_required"] is True
+        assert b"_url" not in encoded
+        assert event.data["details_required"] is False
         assert event.data["media_count"] == 25
-        assert event.data["medias_complete"] is False
+        assert event.data["medias_complete"] is True
         assert (
             event.data["details"]["data"]["config_entry_id"] == account.entry.entry_id
         )
@@ -145,6 +146,8 @@ async def test_backfill_is_separate_from_live_automation_events(hass, accounts_f
     await hass.async_block_till_done()
     assert result == {"queued": 5, "delivered": 5, "pending": 0}
     assert len(events[EVENT_POSTCARD_BACKFILL]) == 5
+    for event in events[EVENT_POSTCARD_BACKFILL]:
+        assert b"_url" not in EventData.shared_data_bytes_from_event(event, None)
     assert all(
         event.data["source"] == "backfill" for event in events[EVENT_POSTCARD_BACKFILL]
     )

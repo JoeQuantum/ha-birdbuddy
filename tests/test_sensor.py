@@ -20,8 +20,6 @@ def _make_sensor() -> BirdBuddyRecentVisitorEntity:
     seed the attributes the callback touches.
     """
     sensor = object.__new__(BirdBuddyRecentVisitorEntity)
-    sensor._latest_media = None
-    sensor._attr_entity_picture = None
     sensor._attr_native_value = None
     sensor._recent_visitors = []
     return sensor
@@ -43,8 +41,8 @@ def _visitors(media, species, recent: list | None = None) -> MagicMock:
     return v
 
 
-def test_state_and_picture_update_together_on_recognized_postcard() -> None:
-    """Baseline: when a recognized bird arrives, both update to that sighting."""
+def test_recognized_postcard_keeps_picture_private() -> None:
+    """Only the image entities may provide previews."""
     sensor = _make_sensor()
     with patch.object(BirdBuddyRecentVisitorEntity, "async_write_ha_state"):
         sensor._on_recent_visitor(
@@ -53,26 +51,14 @@ def test_state_and_picture_update_together_on_recognized_postcard() -> None:
             )
         )
     assert sensor._attr_native_value == "Cardinal"
-    assert sensor._attr_entity_picture == "https://cdn.example.invalid/cardinal.jpg"
+    assert sensor.entity_picture is None
 
 
 def test_state_clears_with_new_media_when_species_unrecognized() -> None:
-    """Regression for upstream #95.
-
-    The previous behavior was: if a new postcard arrives but the bird is
-    unrecognized (no unlocked / recognized / suggested species), the visitor
-    handler sets `latest_species` to None. The sensor used to update
-    `entity_picture` from the new media but skip the state update (`if species:`
-    guard), so state showed the **previous** sighting's species while the
-    picture already showed the new one — the "off by one" lag.
-
-    After the fix, state and entity_picture must always describe the same
-    sighting. When the new sighting is unrecognized, state becomes None
-    rather than going stale.
-    """
+    """Upstream #95. An unknown sighting clears the previous species."""
     sensor = _make_sensor()
 
-    # Sighting 1: recognized bird → both populated.
+    # A recognized bird followed by an unknown bird.
     with patch.object(BirdBuddyRecentVisitorEntity, "async_write_ha_state"):
         sensor._on_recent_visitor(
             _visitors(
@@ -80,7 +66,7 @@ def test_state_clears_with_new_media_when_species_unrecognized() -> None:
             )
         )
     assert sensor._attr_native_value == "Cardinal"
-    assert sensor._attr_entity_picture == "https://cdn.example.invalid/cardinal.jpg"
+    assert sensor.entity_picture is None
 
     # Sighting 2: new image but no species detected.
     with patch.object(BirdBuddyRecentVisitorEntity, "async_write_ha_state"):
@@ -88,11 +74,7 @@ def test_state_clears_with_new_media_when_species_unrecognized() -> None:
             _visitors(_media("https://cdn.example.invalid/blurry.jpg"), None)
         )
 
-    # Picture must be the new sighting's image (this already worked).
-    assert sensor._attr_entity_picture == "https://cdn.example.invalid/blurry.jpg"
-    # State must NOT still be "Cardinal" — that would be the #95 lag bug.
-    # It can be None ("we saw something but don't know what"); the contract
-    # this test enforces is that state and picture describe the same sighting.
+    assert sensor.entity_picture is None
     assert sensor._attr_native_value is None
 
 
@@ -112,36 +94,39 @@ def test_species_only_update_clears_previous_picture() -> None:
         sensor._on_recent_visitor(_visitors(None, _species("Goldfinch")))
 
     assert sensor._attr_native_value == "Goldfinch"
-    assert sensor._attr_entity_picture is None
+    assert sensor.entity_picture is None
 
 
 def test_empty_visitors_clears_previous_state() -> None:
     """An empty canonical history clears species and picture together."""
     sensor = _make_sensor()
     sensor._attr_native_value = "Previous"
-    sensor._attr_entity_picture = "https://cdn.example.invalid/previous.jpg"
 
     with patch.object(BirdBuddyRecentVisitorEntity, "async_write_ha_state"):
         sensor._on_recent_visitor(_visitors(None, None))
 
     assert sensor._attr_native_value is None
-    assert sensor._attr_entity_picture is None
+    assert sensor.entity_picture is None
 
 
 def _recent_entry(species: str | None, url: str, when: datetime) -> RecentVisitor:
     return RecentVisitor(
         media=Media(
-            {"__typename": "MediaImage", "contentUrl": url, "thumbnailUrl": url}
+            {
+                "__typename": "MediaImage",
+                "id": f"media-{when.hour}",
+                "contentUrl": url,
+                "thumbnailUrl": url,
+            }
         ),
         species=Species({"name": species}) if species else None,
         created_at=when,
+        visit_id=f"visit-{when.hour}",
     )
 
 
 def test_visitors_attribute_populated_from_recent_list() -> None:
-    """The carousel surface: sensor must expose `visitors` (list of
-    `{species, media_url, created_at}`) so dashboards/templates can read
-    the full last-N feed without subscribing to each indexed image entity."""
+    """Every carousel slot retains identifiers, species and time without URLs."""
     sensor = _make_sensor()
     base = datetime(2026, 5, 30, 12, 0, 0, tzinfo=timezone.utc)
     recent = [
@@ -160,17 +145,20 @@ def test_visitors_attribute_populated_from_recent_list() -> None:
     assert attrs["visitors"] == [
         {
             "species": "Cardinal",
-            "media_url": "https://cdn.example.com/0.jpg",
+            "media_id": "media-12",
+            "postcard_id": "visit-12",
             "created_at": base.isoformat(),
         },
         {
             "species": "Goldfinch",
-            "media_url": "https://cdn.example.com/1.jpg",
+            "media_id": "media-11",
+            "postcard_id": "visit-11",
             "created_at": base.replace(hour=11).isoformat(),
         },
         {
             "species": None,  # unrecognized sighting in the feed
-            "media_url": "https://cdn.example.com/2.jpg",
+            "media_id": "media-10",
+            "postcard_id": "visit-10",
             "created_at": base.replace(hour=10).isoformat(),
         },
     ]

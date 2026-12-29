@@ -107,7 +107,7 @@
     },
     "deprecated_postcard_aliases": {
       "title": "Eguneratu Bird Buddy ekintzen eremuen izenak",
-      "description": "Erabili postcard_id postcard.id eremuaren ordez, eta share share_media eremuaren ordez. Izen zaharrak 0.2 eta 0.3 bertsioetan erabil daitezke. {removal_version} bertsioan kentzea aurreikusten da. Adierazi beti selection_policy: server."
+      "description": "Erabili postcard_id postcard.id eremuaren ordez, eta share share_media eremuaren ordez. Izen zaharrak 0.2, 0.3 eta 0.4 bertsioetan erabil daitezke. {removal_version} bertsioan kentzea aurreikusten da. Adierazi beti selection_policy: server."
     },
     "postcard_intake": {
       "title": "Berrikusi Bird Buddy postalen entrega",

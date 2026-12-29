@@ -13,6 +13,7 @@ from birdbuddy.exceptions import (
 from birdbuddy.user import BirdBuddyUser
 from birdbuddy.feed import Feed
 from homeassistant import config_entries
+from homeassistant.helpers.selector import TextSelector, TextSelectorType
 from homeassistant.data_entry_flow import FlowResultType
 from homeassistant.exceptions import ConfigEntryAuthFailed, ConfigEntryNotReady
 from homeassistant.helpers import device_registry as dr, entity_registry as er
@@ -128,6 +129,12 @@ async def test_reauth_never_rebinds_an_existing_entry(
         data=entry.data,
     )
     assert result["step_id"] == "reauth_confirm"
+    schema = result.get("data_schema")
+    assert schema is not None
+    password = schema.schema["password"]
+    assert isinstance(password, TextSelector)
+    assert password.config["type"] == TextSelectorType.PASSWORD
+    assert "old-password" not in str(password.serialize())
 
     with (
         patch("birdbuddy.client.BirdBuddy.refresh", new=AsyncMock(return_value=True)),
@@ -179,7 +186,7 @@ async def test_reauth_never_rebinds_an_existing_entry(
         (NoResponseError(), "cannot_connect"),
     ],
 )
-async def test_failed_reauth_keeps_original_credentials(hass, error, message):
+async def test_failed_reauth_keeps_original_credentials(hass, error, message, caplog):
     entry = ha_test_common.MockConfigEntry(
         domain=DOMAIN,
         unique_id="old@example.invalid",
@@ -197,9 +204,12 @@ async def test_failed_reauth_keeps_original_credentials(hass, error, message):
     )
     with patch("birdbuddy.client.BirdBuddy.refresh", new=AsyncMock(side_effect=error)):
         result = await hass.config_entries.flow.async_configure(
-            result["flow_id"], {"email": "old@example.invalid", "password": "wrong"}
+            result["flow_id"],
+            {"email": "old@example.invalid", "password": "synthetic-rejected-password"},
         )
     assert result["errors"] == {"base": message}
+    for password in ("old-password", "synthetic-rejected-password"):
+        assert password not in str(result) + caplog.text
     assert entry.data["password"] == "old-password"
 
 

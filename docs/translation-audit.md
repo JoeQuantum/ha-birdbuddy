@@ -1,4 +1,4 @@
-# Translation audit for 0.3.0
+# Translation audit for 0.4.0
 
 The seven shipped locales each cover all 49 entries in `strings.json`.
 Home Assistant loaded all 343 localized values on 2025.1.4, 2026.7.1 and
