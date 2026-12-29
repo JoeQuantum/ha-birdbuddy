@@ -5,7 +5,6 @@ from collections.abc import Mapping
 from datetime import datetime
 from typing import Any
 
-from birdbuddy.media import Media
 from birdbuddy.feeder import MetricState
 
 from homeassistant.components.sensor import (
@@ -31,7 +30,6 @@ from .entity import BirdBuddyMixin
 from .platform import async_register_feeder_entities
 from .device import BirdBuddyDevice
 from .visitors import RecentVisitor, RecentVisitors
-from .util import media_preview_url
 
 
 async def async_setup_entry(
@@ -121,8 +119,6 @@ class BirdBuddyRecentVisitorEntity(BirdBuddyMixin, RestoreSensor):
     _attr_icon = "mdi:bird"
     _attr_name = "Recent Visitor"
 
-    _latest_media: Media | None = None
-
     def __init__(
         self,
         feeder: BirdBuddyDevice,
@@ -134,16 +130,13 @@ class BirdBuddyRecentVisitorEntity(BirdBuddyMixin, RestoreSensor):
 
     @property
     def extra_state_attributes(self) -> Mapping[str, Any]:
-        """Expose the recent-visitor carousel as a list attribute.
-
-        Kept minimal (species, media_url, created_at) so the recorded
-        attribute payload stays well under HA's recorder cap.
-        """
+        """Expose visit metadata without persisting private media links."""
         return {
             "visitors": [
                 {
                     "species": entry.species.name if entry.species else None,
-                    "media_url": media_preview_url(entry.media),
+                    "postcard_id": entry.visit_id,
+                    "media_id": entry.media.get("id") if entry.media else None,
                     "created_at": (
                         entry.created_at.isoformat()
                         if isinstance(entry.created_at, datetime)
@@ -164,10 +157,6 @@ class BirdBuddyRecentVisitorEntity(BirdBuddyMixin, RestoreSensor):
         )
 
     @property
-    def entity_picture(self) -> str | None:
-        return media_preview_url(self._latest_media)
-
-    @property
     def native_value(self) -> str | None:
         if attr := super().native_value:
             # Postcard listener set the attribute directly, use it
@@ -177,10 +166,7 @@ class BirdBuddyRecentVisitorEntity(BirdBuddyMixin, RestoreSensor):
     @callback
     def _on_recent_visitor(self, visitors: RecentVisitors) -> None:
         self._recent_visitors = list(visitors.recent)
-        media = visitors.latest_media
         species = visitors.latest_species
-        self._latest_media = media
-        self._attr_entity_picture = media_preview_url(media)
         self._attr_native_value = species.name if species else None
         self.async_write_ha_state()
 

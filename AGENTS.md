@@ -13,9 +13,9 @@ The integration lives in `custom_components/birdbuddy`. Its client is
   Run `make deps PYTHON=python3.14` and `make check`, then verify the
   minimum, modern and current HA lanes and import smoke test before release.
   The November matrix covered 2025.1.4, 2026.7.1 and 2026.11.1.
-- Keep manifest.json and requirements.txt aligned. Check the installed
-  client's direct_url.json against the immutable pin. A sibling editable
-  checkout can help diagnose a problem but cannot establish release compatibility.
+- Keep manifest.json and requirements.txt aligned. Verify that the installed
+  pybirdbuddy-plus distribution matches the exact PyPI pin and owns the
+  birdbuddy import. Verify public index installation before release.
 
 ## Preserve behavior and privacy
 

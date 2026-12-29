@@ -41,6 +41,14 @@ async def test_notification_example_reads_details_and_handles_media_branches(
     )
     # Compaction never requires an unsafe inference call to retrieve details.
     event.update(medias=[], species=[], details_required=True)
+    hass.states.async_set(
+        "sensor.backyard_recent_visitor",
+        "Robin",
+        {"visitors": [{"postcard_id": "other"}, {"postcard_id": visit.item_id}]},
+    )
+    hass.states.async_set(
+        "image.backyard_recent_visitor_image_2", "2026-12-01T00:00:00Z"
+    )
     reads, notifications = [], []
 
     async def read(call):
@@ -84,7 +92,11 @@ async def test_notification_example_reads_details_and_handles_media_branches(
     assert notification["message"] == f"{images} photo(s), {videos} video(s)"
     assert notification["data"]["tag"] == "stable-event"
     if detail["preview_url"]:
-        assert notification["data"]["image"] == detail["preview_url"]
+        assert (
+            notification["data"]["image"]
+            == "/api/image_proxy/image.backyard_recent_visitor_image_2"
+        )
+        assert detail["preview_url"] not in str(notification)
     else:
         assert "image" not in notification["data"]
 

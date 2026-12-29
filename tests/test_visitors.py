@@ -135,9 +135,17 @@ async def test_same_species_different_feeders_and_no_sole_feeder_guess(hass):
 async def test_recognized_unknown_and_same_species_consumers_stay_coherent(hass):
     manager = _manager(hass)
     sensor, image, second = _consumers(hass, manager)
+    image.entity_id = "image.backyard_recent_visitor_image"
+    second.entity_id = "image.backyard_recent_visitor_image_2"
     manager.apply_visits([_visit("recognized")])
+    assert URL not in str(sensor.extra_state_attributes)
+    assert image.entity_picture is not None
+    assert image.entity_picture.startswith(
+        "/api/image_proxy/image.backyard_recent_visitor_image?token="
+    )
     assert sensor.native_value == "Robin"
-    assert image.image_url == sensor.entity_picture == URL
+    assert sensor.entity_picture is None
+    assert image.image_url == URL
     manager.apply_visits(
         [
             _visit(
@@ -150,21 +158,17 @@ async def test_recognized_unknown_and_same_species_consumers_stay_coherent(hass)
         ]
     )
     assert sensor.native_value is None
-    assert (
-        image.image_url
-        == sensor.entity_picture
-        == "https://cdn.example.invalid/unknown.jpg"
+    assert image.image_url == "https://cdn.example.invalid/unknown.jpg"
+    assert second.entity_picture is not None
+    assert second.entity_picture.startswith(
+        "/api/image_proxy/image.backyard_recent_visitor_image_2?token="
     )
     assert second.image_url == URL
     manager.apply_visits(
         [_visit("repeat", minute=2, url="https://cdn.example.invalid/repeat.jpg")]
     )
     assert sensor.native_value == "Robin"
-    assert (
-        image.image_url
-        == sensor.entity_picture
-        == "https://cdn.example.invalid/repeat.jpg"
-    )
+    assert image.image_url == "https://cdn.example.invalid/repeat.jpg"
     assert image.image_last_updated == manager.recent[0].created_at
     assert image.image_last_updated is not None
     assert (
@@ -199,7 +203,7 @@ async def test_media_free_visit_clears_its_image_without_erasing_other_history(h
     assert image.image_url is None
     assert second.image_url == URL
     assert len(manager.recent) == 2
-    assert sensor.extra_state_attributes["visitors"][0]["media_url"] is None
+    assert sensor.extra_state_attributes["visitors"][0]["media_id"] is None
 
 
 @pytest.mark.parametrize("thumbnail", [URL, None])
@@ -215,7 +219,8 @@ async def test_video_only_visit_preserves_time_without_returning_video_as_image(
     manager.apply_visits([normalize_visit(raw)])
     assert manager.latest_media.is_video
     assert manager.recent[0].created_at == STAMP
-    assert image.image_url == sensor.entity_picture == thumbnail
+    assert sensor.entity_picture is None
+    assert image.image_url == thumbnail
     assert image.image_url != "https://cdn.example.invalid/video.mp4"
 
 
@@ -336,7 +341,8 @@ async def test_newer_poll_or_reset_wins_inflight_detail_race(hass, reset):
         if reset
         else manager.latest_media.content_url == URL
     )
-    assert image.image_url == sensor.entity_picture == (None if reset else URL)
+    assert sensor.entity_picture is None
+    assert image.image_url == (None if reset else URL)
 
 
 async def test_transient_error_preserves_identity_and_valid_media(hass):

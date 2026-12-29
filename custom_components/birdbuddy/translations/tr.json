@@ -107,7 +107,7 @@
     },
     "deprecated_postcard_aliases": {
       "title": "Bird Buddy eylemlerinin alan adlarını güncelleyin",
-      "description": "postcard.id yerine postcard_id, share_media yerine share kullanın. Eski adlar 0.2 ve 0.3 sürümlerinde kullanılabilir. Bu adların {removal_version} sürümünde kaldırılması planlanıyor. selection_policy: server ayarını açıkça belirtin."
+      "description": "postcard.id yerine postcard_id, share_media yerine share kullanın. Eski adlar 0.2, 0.3 ve 0.4 sürümlerinde kullanılabilir. Bu adların {removal_version} sürümünde kaldırılması planlanıyor. selection_policy: server ayarını açıkça belirtin."
     },
     "postcard_intake": {
       "title": "Bird Buddy kartpostal teslimini kontrol edin",

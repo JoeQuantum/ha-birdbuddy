@@ -23,7 +23,7 @@ def report_legacy_postcard_contract(hass: HomeAssistant) -> None:
 
 
 def report_legacy_aliases(hass: HomeAssistant) -> None:
-    """Keep equivalent ID/share aliases usable during two modern minor releases."""
+    """Keep equivalent ID/share aliases usable during the media migration."""
     ir.async_create_issue(
         hass,
         DOMAIN,

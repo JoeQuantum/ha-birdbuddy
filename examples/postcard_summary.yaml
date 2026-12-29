@@ -2,6 +2,8 @@
 birdbuddy_postcard_summary:
   alias: Bird Buddy postcard summary
   # HA 2025.1.4 drops response data in queued scripts. Keep calls read-only.
+  trace:
+    stored_traces: 0
   mode: parallel
   max: 3
   fields:

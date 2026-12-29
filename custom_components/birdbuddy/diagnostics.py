@@ -14,7 +14,7 @@ from .const import DOMAIN
 
 def _versions() -> dict[str, str]:
     result = {"python": platform.python_version()}
-    for package in ("homeassistant", "pybirdbuddy", "python-graphql-client"):
+    for package in ("homeassistant", "pybirdbuddy-plus", "python-graphql-client"):
         try:
             result[package] = version(package)
         except PackageNotFoundError:

@@ -26,6 +26,12 @@ REQUIRED = {
         "events.py",
         "postcard_policy.py",
         "services.yaml",
+        "brand/icon.png",
+        "brand/icon@2x.png",
+        "brand/logo.png",
+        "brand/logo@2x.png",
+        "brand/dark_logo.png",
+        "brand/dark_logo@2x.png",
         "strings.json",
     )
 }
@@ -37,7 +43,7 @@ def _safe_name(name: str) -> bool:
     return not path.is_absolute() and ".." not in path.parts and "\\" not in name
 
 
-def _validate_files(files: dict[str, bytes]) -> None:
+def _validate_files(files: dict[str, bytes]) -> str:
     if not REQUIRED.issubset(files):
         raise ValueError(
             "Release is missing required integration files; reinstall the complete package"
@@ -56,16 +62,22 @@ def _validate_files(files: dict[str, bytes]) -> None:
     manifest = json.loads(files[PREFIX + "manifest.json"])
     if manifest.get("domain") != "birdbuddy" or not manifest.get("version"):
         raise ValueError("Invalid integration manifest")
-    pins = [
-        value
-        for value in manifest.get("requirements", [])
-        if value.startswith("pybirdbuddy@")
-    ]
-    if len(pins) != 1 or not re.fullmatch(
-        r"pybirdbuddy@git\+https://github\.com/JoeQuantum/pybirdbuddy@[a-f0-9]{40}",
-        pins[0],
+    requirements = manifest.get("requirements", [])
+    pins = [value for value in requirements if value.startswith("pybirdbuddy")]
+    if (
+        len(pins) != 1
+        or not re.fullmatch(r"pybirdbuddy-plus==\d+\.\d+\.\d+", pins[0])
+        or any("@" in value or "://" in value for value in requirements)
     ):
-        raise ValueError("Release requires exactly one immutable pybirdbuddy revision")
+        raise ValueError("Release requires one exact pybirdbuddy-plus PyPI version")
+    for suffix, size in (("", 256), ("@2x", 512)):
+        icon = files[f"{PREFIX}brand/icon{suffix}.png"]
+        if (
+            not icon.startswith(b"\x89PNG\r\n\x1a\n")
+            or icon[16:24] != size.to_bytes(4, "big") * 2
+        ):
+            raise ValueError(f"Expected {size}px PNG icon")
+    return pins[0]
 
 
 def build(root: Path, output: Path) -> dict:
@@ -86,7 +98,7 @@ def build(root: Path, output: Path) -> dict:
                 files[path.relative_to(root).as_posix()] = path.read_bytes()
     for name in ("archive_postcard.py", "ha_runtime_smoke.py", "package_release.py"):
         files[f"scripts/{name}"] = (root / "scripts" / name).read_bytes()
-    for name in ("README.md", "DEVELOPMENT.md", "LICENSE", "hacs.json"):
+    for name in ("README.md", "CHANGELOG.md", "DEVELOPMENT.md", "LICENSE", "hacs.json"):
         if (path := root / name).is_file():
             files[name] = path.read_bytes()
     _validate_files(files)
@@ -121,13 +133,13 @@ def verify(path: Path) -> dict:
     actual = {name: sha256(data).hexdigest() for name, data in files.items()}
     if expected != actual:
         raise ValueError("Package checksum mismatch; reinstall the complete package")
-    _validate_files(files)
+    client = _validate_files(files)
     manifest = json.loads(files[PREFIX + "manifest.json"])
     return {
         "version": manifest["version"],
         "files": len(files),
         "sha256": sha256(path.read_bytes()).hexdigest(),
-        "client": manifest["requirements"][-1],
+        "client": client,
     }
 
 

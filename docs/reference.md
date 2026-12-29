@@ -20,8 +20,7 @@ Invited accounts may see fewer fields and lack owner controls. You can
 sign in before accepting a feeder. If your login expires, sign in with
 the same account. You do not need to reset or re-pair the feeder.
 
-[Version 0.3.0](https://github.com/JoeQuantum/ha-birdbuddy/releases/tag/v0.3.0)
-passed its integration suite on Home Assistant 2025.1.4, 2026.7.1 and
+The [test matrix](../DEVELOPMENT.md) covers Home Assistant 2025.1.4, 2026.7.1 and
 2026.12.3. The [seven languages](translation-audit.md) are Basque, Dutch,
 English, German, Spanish, Swedish and Turkish. Some labels and instructions
 remain in English. Basque, Spanish and Turkish await native-speaker review.
@@ -66,7 +65,7 @@ on your [hardware, account role and subscription](hardware-and-roles.md).
 ## Recent images and media browser
 
 The `visitors` list is newest first. Each entry contains `species`,
-`media_url` and `created_at`. An unidentified visitor has a null species.
+`postcard_id`, `media_id` and `created_at`. An unidentified visitor has a null species.
 Previews can appear before collection. Video-only visits use a thumbnail
 when available, never a video URL as an image.
 
@@ -110,8 +109,8 @@ stable `event_id` against IDs you have already handled before repeating
 an external action. See [delivery and retries](durable-intake.md#delivery-retries-and-limits).
 
 The [postcard payload](postcard-events.md) includes `postcard_id`, account
-and feeder identifiers, recognized `species`, typed `medias` and a
-`preview_url`. Unknown feeder attribution stays null. If `details_required`
+and feeder identifiers, recognized `species` and typed `medias`.
+Use the detail action for temporary URLs. Unknown feeder attribution stays null. If `details_required`
 is true, request the complete details before relying on the media list.
 
 ## Actions
@@ -168,8 +167,8 @@ to collect one postcard without identification or sharing. Review
 [server selection](postcard-selection-policy.md) before replacing a
 recognized-only, mystery or confidence-based rule. These policies have no
 verified equivalent. The legacy feed notification and `postcard.id` and
-`share_media` aliases remain available through 0.3, with removal planned
-for 0.4.0.
+`share_media` aliases remain available through 0.4, with removal planned
+for 0.5.0.
 
 ### Collection blueprint
 

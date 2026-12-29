@@ -26,7 +26,6 @@ def _make_image_entity(
     entity._latest_media = None
     entity._attr_image_url = None
     entity._attr_image_last_updated = None
-    entity._attr_entity_picture = None
     entity._cached_image = None
     entity.coordinator = coordinator or MagicMock()
     entity.feeder = BirdBuddyDevice({"id": feeder_id, "name": "Backyard"})
@@ -43,7 +42,6 @@ def test_handle_coordinator_update_clears_expired_url() -> None:
     400/403."""
     entity = _make_image_entity()
     entity._attr_image_url = "https://cdn.example.com/bird.jpg?Expires=1"
-    entity._attr_entity_picture = entity._attr_image_url
     entity._attr_image_last_updated = IMAGE_TIME
 
     with (
@@ -64,7 +62,6 @@ def test_handle_coordinator_update_keeps_fresh_url() -> None:
     entity = _make_image_entity()
     fresh_url = "https://cdn.example.com/bird.jpg?Expires=99999999999"
     entity._attr_image_url = fresh_url
-    entity._attr_entity_picture = fresh_url
     entity._attr_image_last_updated = IMAGE_TIME
 
     with (
@@ -76,7 +73,7 @@ def test_handle_coordinator_update_keeps_fresh_url() -> None:
         entity._handle_coordinator_update()
 
     assert entity._attr_image_url == fresh_url
-    assert entity._attr_entity_picture == fresh_url
+    assert entity._attr_entity_picture is None
     assert entity._attr_image_last_updated == IMAGE_TIME
 
 
@@ -127,7 +124,6 @@ def test_update_url_clears_expired_url_without_new_media() -> None:
     """A visitor event without a replacement must still clear an expired URL."""
     entity = _make_image_entity()
     entity._attr_image_url = "https://cdn.example.com/bird.jpg?Expires=1"
-    entity._attr_entity_picture = entity._attr_image_url
     entity._attr_image_last_updated = IMAGE_TIME
 
     with patch(
@@ -164,7 +160,7 @@ def test_async_added_to_hass_seeds_from_existing_coordinator_state() -> None:
         asyncio.run(entity.async_added_to_hass())
 
     assert entity._attr_image_url == fresh_url
-    assert entity._attr_entity_picture == fresh_url
+    assert entity._attr_entity_picture is None
     assert entity._attr_image_last_updated == IMAGE_TIME
     coordinator.add_visitor_listener.assert_called_once()
 

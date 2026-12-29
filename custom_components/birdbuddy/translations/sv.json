@@ -107,7 +107,7 @@
     },
     "deprecated_postcard_aliases": {
       "title": "Uppdatera fältnamn för Bird Buddy-åtgärder",
-      "description": "Ersätt postcard.id med postcard_id och share_media med share. Dessa likvärdiga alias finns kvar i versionerna 0.2 och 0.3 och planeras att tas bort i {removal_version}. Ange fortfarande selection_policy: server uttryckligen."
+      "description": "Ersätt postcard.id med postcard_id och share_media med share. Dessa likvärdiga alias finns kvar i versionerna 0.2, 0.3 och 0.4 och planeras att tas bort i {removal_version}. Ange fortfarande selection_policy: server uttryckligen."
     },
     "postcard_intake": {
       "title": "Leveransen av Bird Buddy-vykort behöver åtgärdas",
